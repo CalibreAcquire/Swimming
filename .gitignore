@@ -16,3 +16,4 @@ projects/*/exports/*.ass
 brand/outros/cache/
 *.part
 projects/*/graphics/pack/
+projects/*/exports/**/*.ass
