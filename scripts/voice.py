@@ -134,7 +134,7 @@ def measure(path):
             float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)[-1]))
 
 
-def loudnorm(path_in, path_out, chain, sr=48000, target=-14.0, ceiling=-1.6):
+def loudnorm(path_in, path_out, chain, sr=48000, target=-14.0, ceiling=-2.0):  # -2.0: PCM camera audio overshoots to -0.8 dBTP after AAC at -1.6 (30 Nov 2026)
     """Apply chain, then a plain gain to the target loudness and a peak limiter.
 
     No dynamic loudness processing: what the chain did to the dynamics is what you hear.
