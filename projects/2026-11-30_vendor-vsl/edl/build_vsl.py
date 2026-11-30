@@ -239,6 +239,25 @@ STYLES = {
     "minimal": dict(zoom={"wide": 1.0, "tight": 1.08, "every": 8.0}, max_gap=0.4, pops=False, mark="plain",
                     push=True, music=443, edl=dict(caption_scale=0.62, key_colour="white", reveal="phrase",
                                                    caption_base=1048)),
+    # third round (Jake: "luxurious"): white only, serif emphasis, soft fades, steady camera, slow push-ins
+    # G: all serif, Cormorant italic throughout, figures larger
+    "lux_serif": dict(zoom={"wide": 1.0, "tight": 1.06, "every": 8.0}, max_gap=0.4, pops=False, mark="lux",
+                      push=True, music=184, edl=dict(
+                          reveal="phrase", caption_fade=True, key_colour="white", caption_base=1048,
+                          caption_map={"bold": "italic", "italic": "italic", "key": "card_italic"},
+                          caption_sizes={"italic": 74, "card_italic": 104})),
+    # H: light sans (Montserrat Medium) with Cormorant italic for the key words and figures
+    "lux_light": dict(zoom={"wide": 1.0, "tight": 1.06, "every": 8.0}, max_gap=0.4, pops=False, mark="lux",
+                      push=True, music=770, edl=dict(
+                          reveal="phrase", caption_fade=True, key_colour="white", caption_base=1048,
+                          caption_map={"bold": "card_plain", "italic": "italic", "key": "card_italic"},
+                          caption_sizes={"card_plain": 54, "italic": 70, "card_italic": 100})),
+    # I: letter-spaced small capitals (like the labels on your cards) with Cormorant italic emphasis
+    "lux_label": dict(zoom={"wide": 1.0, "tight": 1.06, "every": 8.0}, max_gap=0.4, pops=False, mark="lux",
+                      push=True, music=443, edl=dict(
+                          reveal="phrase", caption_fade=True, key_colour="white", caption_base=1048,
+                          caption_map={"bold": "card_label", "italic": "italic", "key": "card_italic"},
+                          caption_sizes={"card_label": 40, "italic": 70, "card_italic": 98})),
 }
 SAMPLE = ["H1", "T2a", "T6a"]
 
@@ -249,6 +268,9 @@ CUTS = {
     "sample_d": dict(blocks=SAMPLE, tail=[], style="sleek", selects="sample"),
     "sample_e": dict(blocks=SAMPLE, tail=[], style="serif", selects="sample"),
     "sample_f": dict(blocks=SAMPLE, tail=[], style="minimal", selects="sample"),
+    "sample_g": dict(blocks=SAMPLE, tail=[], style="lux_serif", selects="sample"),
+    "sample_h": dict(blocks=SAMPLE, tail=[], style="lux_light", selects="sample"),
+    "sample_i": dict(blocks=SAMPLE, tail=[], style="lux_label", selects="sample"),
     "page":     dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9A"], tail=TAIL),
     "followup": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9B"], tail=TAIL),
     "thankyou": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ"], tail=TAIL),
@@ -316,6 +338,10 @@ def build(name):
                        not _re.search(r"\d", mo.group(1)) else mo.group(1)) + "*", house(caps))
     elif st["mark"] == "plain":
         pass
+    elif st["mark"] == "lux":  # key words keep their brackets (bigger serif), in sentence case
+        import re as _re
+        caps = _re.sub(r"\[([^\]]*)\]", lambda mo: "[" + _re.sub(r"\b[A-Z]{2,}\b", lambda w: w.group(0).lower(),
+                       mo.group(1)) + "]", house(caps))
     edl = {
         "title": f"Vendor VSL v3.1 ({name})",
         "source": spec["out"], "transcript": spec["out"] + ".json",

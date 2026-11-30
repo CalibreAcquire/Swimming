@@ -753,12 +753,20 @@ def caption_events(edit, card_spans):
     base = edit.cfg.get("caption_base", F["cap_base"])
     phrase = edit.cfg.get("reveal", "word") == "phrase"
     shadow = r"\bord3\3c&H000000&\3a&H90&\blur4"
+    if edit.cfg.get("caption_fade"):  # soft fade in/out per phrase (luxury samples)
+        shadow += r"\fad(110,0)"  # fade in only: phrases are short, a fade out flickers
+    # "caption_map": token style -> FONT_STYLES name (e.g. plain words in Montserrat Medium, key words in
+    # Cormorant italic); "caption_sizes": px for the mapped styles (scaled by caption_scale)
+    cmap = edit.cfg.get("caption_map")
+    style_of = (lambda st: cmap.get(st, CAPTION_STYLES.get(st))) if cmap else CAPTION_STYLES.get
+    for k, v in edit.cfg.get("caption_sizes", {}).items():
+        sizes[k] = v * cs
     ev, timed = [], []
     for ch in chunk(toks):
         if any(edit.in_kept(t["s"]) or edit.in_kept(t["e"]) for t in ch):
             timed.append(ch)
     for n, ch in enumerate(timed):
-        lines = stack(layout_lines(ch, CAPTION_STYLES.get, sizes, W * F["cap_maxw"]), base)
+        lines = stack(layout_lines(ch, style_of, sizes, W * F["cap_maxw"]), base)
         order = [t for ln in lines for t in ln.toks]
         reveal_at = [edit.out_time(t["s"]) for t in order]
         start = reveal_at[0]
