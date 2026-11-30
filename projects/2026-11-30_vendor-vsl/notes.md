@@ -3,7 +3,7 @@
 Type: VSL (landing page / ads). Script: `script/Vendor_VSL_v3.1_Teleprompter_Main.txt` (read) and
 `script/Calibre_Acquire_Vendor_VSL_Script_v3.pdf` (cues, cut list, editor notes). Graphics: Jake's pack, Drive
 "Vendor VSL v3 – Graphics pack (shoot Sat 28 Nov)", copied to `graphics/pack/` (not in git).
-Footage: Drive 00 Inbox – To File › C0411S03.MP4 (1.6 GB, 25:16, 1280x720 25 fps). Both link-shared on 30 Nov with
+Footage: Drive 00 Inbox – To File › C0411S03.MP4 (1.6 GB, 25:16, 1280x720 25 fps): the camera's **proxy**; the full clip is C0411.MP4 (PRIVATE/M4ROOT/CLIP). v1 is cut from the proxy; the EDLs re-render unchanged from the full clip. Both link-shared on 30 Nov with
 Jake's OK; Jake to set them back to Restricted.
 
 ## Build
@@ -23,6 +23,6 @@ Jake's OK; Jake to set them back to Restricted.
 - Ad cuts H2 and H3: hooks weren't filmed separately, the proof reads 6b/6c are the same words.
 
 ## Open
-- Spoken slip: "an ongoing concern" (should be "a going concern"). Captions and graphic say "a going concern".
-- 720p footage: fine for the website at 1080p, soft in 4:5 and too soft for a 9:16 reel crop.
+- Spoken slip: "an ongoing concern" (should be "a going concern"). Captions and graphic say "a going concern". Jake: keep it (30 Nov).
+- Proxy footage (720p): fine for the website at 1080p, soft in 4:5. Asked Jake for C0411.MP4 to re-render all six cuts at full resolution.
 - Not filmed: X1 keyword, IG-1, buyer reel B1-B5.
