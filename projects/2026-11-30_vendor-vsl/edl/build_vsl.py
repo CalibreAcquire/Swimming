@@ -180,8 +180,10 @@ CUTS = {
 def build(name):
     cut = CUTS[name]
     keep = [[a, b, lab] for blk in cut["blocks"] for a, b, lab in BLOCKS[blk]]
-    spec = {"source": "../raw/C0411S03.MP4", "transcript": "../transcript/phrases_large.json",
-            "out": f"../work/selects_{name}.mkv", "keep": keep}
+    # v2: the camera original (3840x2160), strung together at 2560x1440 to fit the disk; v1 used the
+    # proxy C0411S03.MP4 (1280x720, same timeline to the millisecond)
+    spec = {"source": "../raw/C0411.MP4", "transcript": "../transcript/phrases_large.json",
+            "out": f"../work/selects_{name}.mkv", "keep": keep, "scale": [2560, 1440], "crf": 12}
     sp = os.path.join(HERE, f"selects_{name}.json")
     json.dump(spec, open(sp, "w"), indent=1)
     sel = os.path.join(HERE, spec["out"])
@@ -211,7 +213,7 @@ def build(name):
         "source": spec["out"], "transcript": spec["out"] + ".json",
         "format": cut.get("fmt", "16x9"), "look": "warm",
         "max_gap": 0.3, "silence_db": "auto", "pad": [0.06, 0.12],
-        "anchor": [640, 260], "zoom": {"wide": 1.0, "tight": 1.12, "every": 6.0},
+        "anchor": [1280, 520], "zoom": {"wide": 1.0, "tight": 1.12, "every": 6.0},
         "audio": {"preset": "full"},
         "music": {"track": 443, "start": 0, "bed": -30},
         "broll": broll, "overlays": overlays, "tail": cut["tail"], "outro": False,

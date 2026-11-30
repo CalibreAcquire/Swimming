@@ -8,7 +8,8 @@ in an earlier take (or the edit reorders blocks), build a selects file first and
 
 spec = {"source": "../raw/C0411S03.MP4", "transcript": "../transcript/phrases_large.json",
         "out": "../work/selects_page.mkv",
-        "keep": [[a, b, "label"], ...]}           source seconds, in output order
+        "keep": [[a, b, "label"], ...],          source seconds, in output order
+        "scale": [w, h], "crf": n}              optional: downsize a 4K original, intermediate quality
 
 Each boundary is nudged (within 0.25 s) to the quietest 20 ms in the source audio, so a cut
 lands in a pause, and the pieces get 10 ms audio fades. Writes:
@@ -57,16 +58,18 @@ def main(spec_path):
     # one seeked input per piece: trimming many ranges from a single input makes ffmpeg buffer the
     # decoded video between them (ran out of memory on a 25-minute source, 30 Nov 2026)
     fc, n, ins = "", len(keep), []
+    # "scale": [w, h] downsizes a 4K original for the intermediate (disk space); "crf" sets its quality
+    scale = f",scale={spec['scale'][0]}:{spec['scale'][1]}:flags=lanczos" if spec.get("scale") else ""
     for k, (a, b, _) in enumerate(keep):
         ss = max(0.0, a - 2.0)
         ins += ["-ss", f"{ss:.3f}", "-t", f"{b - ss + 0.5:.3f}", "-i", src]
-        fc += (f"[{k}:v]trim=start={a - ss:.3f}:end={b - ss:.3f},setpts=PTS-STARTPTS,fps={FPS}[v{k}];"
+        fc += (f"[{k}:v]trim=start={a - ss:.3f}:end={b - ss:.3f},setpts=PTS-STARTPTS,fps={FPS}{scale}[v{k}];"
                f"[{k}:a]atrim=start={a - ss:.3f}:end={b - ss:.3f},asetpts=PTS-STARTPTS,"
                f"afade=t=in:d=0.01,afade=t=out:st={b - a - 0.01:.3f}:d=0.01[a{k}];")
     fc += "".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-                    "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", "-pix_fmt", "yuv420p",
+                    "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", str(spec.get("crf", 10)), "-pix_fmt", "yuv420p",
                     "-c:a", "pcm_s16le", "-ar", str(SR), out], check=True)
 
     words = [w for s in json.load(open(p(spec["transcript"])))["segments"] for w in s["words"]]
