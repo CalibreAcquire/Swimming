@@ -30,6 +30,14 @@ Edit file keys (times are SOURCE seconds unless noted):
                                "zoom": z, "move": "push"|"pull"|"pan"|"none", "dir": 1|-1}]  property footage / photos over the
                              talking head while he speaks (video: "start" into the clip; image:
                              slow push-in to "zoom")
+                             "graphic": true marks a full-screen designed graphic (PNG or moving
+                             MP4): fitted inside the frame on "pad" (default white), held on its last
+                             frame if the line runs long, captions and watermark hidden while it shows
+  overlays                   [{"from": t, "to": t, "file": png, "dy": px}] transparent PNG overlays (lower thirds,
+                             report pointers) over the talking head; 16:9 art is fitted to the frame
+                             width and sits at the bottom on other formats
+  tail                       [{"file": path, "dur": s}] graphics after the last word (proof roll, end
+                             card): no captions, music carries on and lifts by music "tail_lift" dB (default 9)
   broll_shade                0-1: dark fade over the bottom half of B-roll so captions read on
                              bright photos (0.45 suits white interiors; off by default)
   look                       "house" (default: VIDEO_STYLE.md) or "warm" (STYLE_WARM.md, Jake's
@@ -68,6 +76,10 @@ FORMATS = {
                  italic=134, bold=92, key=220, card_plain=84, card_italic=176, card_key=96, card_label=40,
                  wm=64, wm_margin=56,
                  wcap=68, wcap_base=1130, wcard_label=30, wcard_body=54, wcard_head=88, wcard_num=210),
+    "4x5": dict(W=1080, H=1350, cap_base=1110, cap_maxw=0.84,
+                italic=112, bold=78, key=180, card_plain=74, card_italic=150, card_key=84, card_label=36,
+                wm=60, wm_margin=48,
+                wcap=60, wcap_base=1090, wcard_label=28, wcard_body=50, wcard_head=84, wcard_num=190),
 }
 
 # style -> (ASS family, ttf file, bold, italic)
@@ -456,6 +468,10 @@ class Edit:
         return best
 
     # -- timeline mapping
+    @property
+    def tail_dur(self):
+        return sum(t["dur"] for t in self.cfg.get("tail", []))
+
     def out_time(self, t):
         o = 0.0
         for sg in self.segments:
@@ -1076,6 +1092,8 @@ def render_audio(edit, tmp):
         p[:fade] *= ramp
         p[-fade:] *= ramp[::-1]
         parts.append(p)
+    if edit.tail_dur:
+        parts.append(np.zeros((round(edit.tail_dur * SR), 2), np.float32))
     cut = os.path.join(tmp, "cut.wav")
     with wave.open(cut, "wb") as w:
         w.setnchannels(2)
@@ -1087,7 +1105,11 @@ def render_audio(edit, tmp):
     voice.process(cut, out, a.get("preset", "clean"), a.get("pitch", 0))
     if edit.cfg.get("music"):
         mixed = os.path.join(tmp, "mix.wav")
-        voice.mix_music(out, mixed, edit.cfg["music"])
+        m = dict(edit.cfg["music"])
+        if edit.tail_dur:
+            m.setdefault("tail_lift", 9.0)
+            m["lift_at"] = edit.duration
+        voice.mix_music(out, mixed, m)
         out = mixed
     return out
 
@@ -1116,6 +1138,19 @@ def render_broll(edit, i, a, dur, b, tmp, draft):
     out = os.path.join(tmp, f"broll{i:03d}.mp4")
     cover = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase:flags=lanczos,"
              f"crop={W * 2}:{H * 2}:(iw-{W * 2})*{fx}:(ih-{H * 2})*{fy}")
+    if b.get("graphic"):  # designed full-screen art: fit, never crop; hold the last frame
+        pad = b.get("pad", "white")
+        fit = (f"scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,"
+               f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color={pad},setsar=1")
+        if src.lower().endswith(IMAGE_EXT):
+            cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", src]
+            vf = f"{fit},format=yuv420p"
+        else:
+            cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(b.get("start", 0)), "-i", src, "-an"]
+            vf = f"fps={FPS},{fit},tpad=stop_mode=clone:stop_duration={dur + 1:.2f},format=yuv420p"
+        run(cmd + ["-vf", vf, "-frames:v", str(n), "-c:v", "libx264",
+                   "-preset", "ultrafast" if draft else "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", out])
+        return out
     if src.lower().endswith(IMAGE_EXT):
         move = b.get("move", "push")
         z1 = 1.0 if move == "none" else b.get("zoom", 1.08)
@@ -1155,6 +1190,15 @@ def render_broll(edit, i, a, dur, b, tmp, draft):
     return out
 
 
+def tail_files(edit, tmp, draft):
+    """Graphics after the last word (proof roll, end card), each rendered at the output size."""
+    out = []
+    for k, t in enumerate(edit.cfg.get("tail", [])):
+        b = dict(t, graphic=True)
+        out.append(render_broll(edit, 900 + k, 0, t["dur"], b, tmp, draft))
+    return out
+
+
 def render(edit_path, out, draft=False):
     edit = Edit(edit_path)
     F = edit.F
@@ -1174,12 +1218,15 @@ def render(edit_path, out, draft=False):
         cards, spans = card_events(edit)
         ass = os.path.join(tmp, "subs.ass")
         ti = edit.cfg.get("title_card")
-        hide = [(a, b) for a, b, _ in spans] + ([(0, ti.get("dur", 3.0))] if ti else [])
+        gspans = [(a, a + d) for a, d, b in brolls if b.get("graphic")]
+        hide = [(a, b) for a, b, _ in spans] + gspans + ([(0, ti.get("dur", 3.0))] if ti else [])
         open(ass, "w").write(ass_header(F["W"], F["H"]) + caption_events(edit, hide) + cards + title_events(edit))
         shutil.copy(ass, os.path.splitext(out)[0] + ".ass")
 
         def when(style=None):
             sel = [(a, b) for a, b, s in spans if style is None or s == style]
+            if style is None:
+                sel += gspans + [(edit.duration, edit.duration + 9999)]  # no watermark over graphics or the tail
             return "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in sel) or "0"
 
         W, H = F["W"], F["H"]
@@ -1195,11 +1242,34 @@ def render(edit_path, out, draft=False):
               f"[3:v]scale={round(wm * 0.8)}:-1[cw];[4:v]scale={round(wm * 0.8)}:-1[cb];"
               f"[s][wm]overlay={W - wm - m}:{m}:enable='eq(0,{when()})'[a];"
               f"[a][cw]overlay=(W-w)/2:H-h-{m + 20}:enable='{when('black')}'[b];"
-              f"[b][cb]overlay=(W-w)/2:H-h-{m + 20}:enable='{when('white')}'[v]")
+              f"[b][cb]overlay=(W-w)/2:H-h-{m + 20}:enable='{when('white')}'[v0]")
+        cur = "v0"
+        # transparent overlays (lower thirds, pointers) on top of captions
+        ov = []
+        for k, o_ in enumerate(edit.cfg.get("overlays", [])):
+            a, e = edit.out_time(o_["from"]), edit.out_time(o_["to"])
+            ov.append((a, e, edit._p(o_["file"]), o_.get("dy", 0)))
+        n_in = 5 + len(broll_files)
+        for k, (a, e, f, dy) in enumerate(ov):
+            fc += (f";[{n_in + k}:v]scale={W}:-1:flags=lanczos,format=rgba[ov{k}];"
+                   f"[{cur}][ov{k}]overlay=0:H-h+({dy}):enable='between(t,{a:.3f},{e:.3f})'[vo{k}]")
+            cur = f"vo{k}"
+        n_in += len(ov)
+        tail = tail_files(edit, tmp, draft)
+        D = edit.duration
+        for k, f in enumerate(tail):
+            fc += f";[{n_in + k}:v]setsar=1,fps={FPS},format=yuv420p[tl{k}]"
+        if tail:
+            fc += f";[{cur}]trim=duration={D:.3f},setpts=PTS-STARTPTS[vb];" + \
+                  "".join(f"[{x}]" for x in ["vb"] + [f"tl{k}" for k in range(len(tail))]) + \
+                  f"concat=n={len(tail) + 1}:v=1:a=0[vt]"
+            cur = "vt"
+            D += edit.tail_dur
+        fc += f";[{cur}]null[v]"
+        n_in += len(tail)
         maps, outro_in = ["-map", "[v]", "-map", "1:a"], []
         if edit.cfg.get("outro", True):
-            o = 5 + len(broll_files)
-            D = edit.duration
+            o = n_in
             fc += (f";[v]trim=duration={D:.3f},setpts=PTS-STARTPTS[vm];"
                    f"[1:a]atrim=duration={D:.3f},asetpts=PTS-STARTPTS[am];"
                    f"[vm][am][{o}:v][{o}:a]concat=n=2:v=1:a=1[vo][ao]")
@@ -1208,7 +1278,9 @@ def render(edit_path, out, draft=False):
              "-i", os.path.join(LOGOS, "monogram-white.png"),
              "-i", os.path.join(LOGOS, "monogram-white.png"),
              "-i", os.path.join(LOGOS, "monogram-black.png"),
-             *[x for f in broll_files for x in ("-i", f)], *outro_in,
+             *[x for f in broll_files for x in ("-i", f)],
+             *[x for _, _, f, _ in ov for x in ("-loop", "1", "-framerate", str(FPS), "-i", f)],
+             *[x for f in tail for x in ("-i", f)], *outro_in,
              "-filter_complex", fc, *maps,
              "-c:v", "libx264", "-preset", "veryfast" if draft else "slow", "-crf", "20" if draft else "17",
              "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "320k", "-ar", "48000",

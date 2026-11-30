@@ -1,0 +1,27 @@
+{
+ "source": "../raw/C0411S03.MP4",
+ "transcript": "../transcript/phrases_large.json",
+ "out": "../work/selects_ad_h1.mkv",
+ "keep": [
+  [
+   57.75,
+   65.1,
+   "H1 take 3"
+  ],
+  [
+   47.4,
+   50.85,
+   "H1 take 2, last line"
+  ],
+  [
+   133.1,
+   149.95,
+   "take 2, third read"
+  ],
+  [
+   1317.6,
+   1334.25,
+   "ending 9A, first read"
+  ]
+ ]
+}

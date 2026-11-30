@@ -15,3 +15,4 @@ brand/music/cache/
 projects/*/exports/*.ass
 brand/outros/cache/
 *.part
+projects/*/graphics/pack/

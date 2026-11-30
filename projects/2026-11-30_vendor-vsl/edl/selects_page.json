@@ -1,0 +1,122 @@
+{
+ "source": "../raw/C0411S03.MP4",
+ "transcript": "../transcript/phrases_large.json",
+ "out": "../work/selects_page.mkv",
+ "keep": [
+  [
+   57.75,
+   65.1,
+   "H1 take 3"
+  ],
+  [
+   47.4,
+   50.85,
+   "H1 take 2, last line"
+  ],
+  [
+   133.1,
+   149.95,
+   "take 2, third read"
+  ],
+  [
+   173.7,
+   185.25,
+   "take 3, second read"
+  ],
+  [
+   248.25,
+   268.8,
+   "take 4, second read"
+  ],
+  [
+   312.8,
+   320.85,
+   "take 5, first read"
+  ],
+  [
+   479.95,
+   506.9,
+   "takes 6a-6c, last read"
+  ],
+  [
+   716.8,
+   750.45,
+   "plan, third read (to registered buyers)"
+  ],
+  [
+   797.45,
+   817.35,
+   "plan, last read (open market to Monday)"
+  ],
+  [
+   823.15,
+   834.35,
+   "plan, last read (funding to the rest)"
+  ],
+  [
+   1186.55,
+   1190.15,
+   "FAQ intro, third read"
+  ],
+  [
+   1199.9,
+   1207.35,
+   "FAQ 1"
+  ],
+  [
+   1208.25,
+   1228.3,
+   "FAQ 2"
+  ],
+  [
+   1229.05,
+   1248.1,
+   "FAQ 3"
+  ],
+  [
+   1250.0,
+   1255.8,
+   "FAQ 4 question and fee"
+  ],
+  [
+   945.65,
+   958.6,
+   "FAQ 4 costs, first read (only read with the 75p)"
+  ],
+  [
+   1273.4,
+   1278.6,
+   "FAQ 5"
+  ],
+  [
+   1279.25,
+   1284.45,
+   "FAQ 6"
+  ],
+  [
+   1286.1,
+   1292.5,
+   "FAQ 7"
+  ],
+  [
+   1294.55,
+   1296.9,
+   "FAQ 7 end, after the restart"
+  ],
+  [
+   1297.45,
+   1303.3,
+   "FAQ 8"
+  ],
+  [
+   1303.4,
+   1306.75,
+   "FAQ 9"
+  ],
+  [
+   1317.6,
+   1334.25,
+   "ending 9A, first read"
+  ]
+ ]
+}

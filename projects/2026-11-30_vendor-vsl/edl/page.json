@@ -1,0 +1,266 @@
+{
+ "title": "Vendor VSL v3.1 (page)",
+ "source": "../work/selects_page.mkv",
+ "transcript": "../work/selects_page.mkv.json",
+ "format": "16x9",
+ "look": "warm",
+ "max_gap": 0.3,
+ "silence_db": "auto",
+ "pad": [
+  0.06,
+  0.12
+ ],
+ "anchor": [
+  640,
+  260
+ ],
+ "zoom": {
+  "wide": 1.0,
+  "tight": 1.12,
+  "every": 6.0
+ },
+ "audio": {
+  "preset": "full"
+ },
+ "music": {
+  "track": 443,
+  "start": 0,
+  "bed": -30
+ },
+ "broll": [
+  {
+   "from": 7.63,
+   "to": 13.6,
+   "file": "../graphics/pack/VSL_16x9/Anim_Hook_One_Letter_One_Sale.mp4",
+   "graphic": true
+  },
+  {
+   "from": 70.35,
+   "to": 73.55,
+   "file": "../../2026-11-26_brand-reel-rebuild/raw/Pinned Instagram Post.mp4",
+   "start": 182.6,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "move": "none"
+  },
+  {
+   "from": 73.55,
+   "to": 77.45,
+   "file": "../graphics/pack/VSL_16x9/Anim_Deal_02_339-343_Commercial_Road.mp4",
+   "graphic": true
+  },
+  {
+   "from": 77.45,
+   "to": 81.25,
+   "file": "../../2026-11-26_brand-reel-rebuild/raw/611-613 Roman Road.mp4",
+   "start": 5.0,
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "move": "none"
+  },
+  {
+   "from": 81.25,
+   "to": 85.1,
+   "file": "../graphics/pack/VSL_16x9/Anim_Deal_06_611_Roman_Road.mp4",
+   "graphic": true
+  },
+  {
+   "from": 85.1,
+   "to": 91.1,
+   "file": "../graphics/pack/VSL_16x9/Anim_Deal_08_372_High_Road_Woodford_Green.mp4",
+   "graphic": true
+  },
+  {
+   "from": 91.1,
+   "to": 95.85,
+   "file": "../graphics/pack/VSL_16x9/Anim_H3_VAT_Saving_82000.mp4",
+   "graphic": true
+  },
+  {
+   "from": 97.45,
+   "to": 107.35,
+   "file": "../graphics/pack/VSL_16x9/Anim_Valuation_Income_Condition_Location_Evidence.mp4",
+   "graphic": true
+  },
+  {
+   "from": 112.2,
+   "to": 116.3,
+   "file": "../graphics/pack/VSL_16x9/Anim_Process_Step_2_of_7.mp4",
+   "graphic": true
+  },
+  {
+   "from": 116.95,
+   "to": 117.52,
+   "file": "../graphics/pack/VSL_16x9/Brochure_0_of_4.png",
+   "graphic": true
+  },
+  {
+   "from": 117.52,
+   "to": 118.14,
+   "file": "../graphics/pack/VSL_16x9/Brochure_1_of_4.png",
+   "graphic": true
+  },
+  {
+   "from": 118.14,
+   "to": 118.8,
+   "file": "../graphics/pack/VSL_16x9/Brochure_2_of_4.png",
+   "graphic": true
+  },
+  {
+   "from": 118.8,
+   "to": 119.58,
+   "file": "../graphics/pack/VSL_16x9/Brochure_3_of_4.png",
+   "graphic": true
+  },
+  {
+   "from": 119.58,
+   "to": 122.95,
+   "file": "../graphics/pack/VSL_16x9/Brochure_4_of_4.png",
+   "graphic": true
+  },
+  {
+   "from": 123.3,
+   "to": 133.02,
+   "file": "../graphics/pack/VSL_16x9/Anim_Registered_Buyers_First_3_Weeks.mp4",
+   "graphic": true
+  },
+  {
+   "from": 133.92,
+   "to": 143.92,
+   "file": "../graphics/pack/VSL_16x9/Anim_Wider_Launch.mp4",
+   "graphic": true
+  },
+  {
+   "from": 144.87,
+   "to": 149.82,
+   "file": "../graphics/pack/VSL_16x9/Anim_Monday_Update.mp4",
+   "graphic": true
+  },
+  {
+   "from": 150.16,
+   "to": 157.36,
+   "file": "../graphics/pack/VSL_16x9/Anim_Offer_Checks_to_Completion.mp4",
+   "graphic": true
+  },
+  {
+   "from": 165.75,
+   "to": 167.9,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_01.mp4",
+   "graphic": true
+  },
+  {
+   "from": 173.58,
+   "to": 175.58,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_02.mp4",
+   "graphic": true
+  },
+  {
+   "from": 178.08,
+   "to": 193.28,
+   "file": "../graphics/pack/VSL_16x9/Anim_Quick_Sale_vs_Standard.mp4",
+   "graphic": true
+  },
+  {
+   "from": 194.06,
+   "to": 196.06,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_03.mp4",
+   "graphic": true
+  },
+  {
+   "from": 212.89,
+   "to": 214.89,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_04.mp4",
+   "graphic": true
+  },
+  {
+   "from": 214.89,
+   "to": 231.61,
+   "file": "../graphics/pack/VSL_16x9/Anim_What_It_Costs.mp4",
+   "graphic": true
+  },
+  {
+   "from": 232.17,
+   "to": 234.17,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_05.mp4",
+   "graphic": true
+  },
+  {
+   "from": 237.5,
+   "to": 239.5,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_06.mp4",
+   "graphic": true
+  },
+  {
+   "from": 242.99,
+   "to": 245.74,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_07.mp4",
+   "graphic": true
+  },
+  {
+   "from": 252.3,
+   "to": 254.3,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_08.mp4",
+   "graphic": true
+  },
+  {
+   "from": 258.25,
+   "to": 260.21,
+   "file": "../graphics/pack/VSL_16x9/Anim_FAQ_09.mp4",
+   "graphic": true
+  }
+ ],
+ "overlays": [
+  {
+   "from": 0.26,
+   "to": 3.36,
+   "file": "../graphics/pack/VSL_16x9/LT_02_Fabian_House.png",
+   "dy": -230
+  },
+  {
+   "from": 28.21,
+   "to": 31.36,
+   "file": "../graphics/pack/VSL_16x9/LT_01_Jake_Benson.png",
+   "dy": 0
+  },
+  {
+   "from": 264.29,
+   "to": 278.24,
+   "file": "../graphics/pack/VSL_16x9/Overlay_9A_Request_Report.png",
+   "dy": 0
+  }
+ ],
+ "tail": [
+  {
+   "file": "../graphics/pack/VSL_16x9/Anim_Proof_Roll_All_8_Sales.mp4",
+   "dur": 13.8
+  },
+  {
+   "file": "../graphics/pack/VSL_16x9/Anim_End_Card.mp4",
+   "dur": 3.0
+  }
+ ],
+ "outro": false,
+ "captions": "We sold | Fabian House | on Cannon Street Road | for £4,775,000. | Two shops | and nine flats. | The owner | hadn't planned to sell | until they replied | to one of our letters. | If you own | a mixed-use building, | a block of flats | or a commercial property | in London | or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | we'd sell it. | I'll cover | who sees it first, | what it costs, | how quickly it sells | and the one thing | we don't do | to win your instruction. | I'm Jake, | the founder | of Calibre Acquire. | We're based in London. | I've worked in property | for 14 years, | and we sell | mixed-use buildings, | blocks of flats | and commercial property, | often with the tenants | still in place. | Most owners | who get in touch | are on the fence. | Often the building's | in their own name | and taxed heavily, | or it's earning less | since mortgage rates | went up. | They want to know | what it's worth, | without it sitting | on the open market | for months | while the price | comes down. | It's a big decision, | and nobody knows | when the prices | will move, | so it helps | to know where you stand | before you decide | anything. | Our job | is to put your building | in front of buyers | who are ready to buy, | at a price | the evidence supports, | with as little | disruption | as possible. | Here's what | that looks like. | 339 to 343 | Commercial Road. | Three shops | and eight flats. | Sold for £3,600,000. | 611 Roman Road, | a former bank | in Mile End. | Sold for £1,200,000 | to a buyer | who found it | on Instagram. | 372 High Road | in Woodford Green, | a freehold opticians. | Sold for £410,000. | We sold it | as a going concern, | which saved the buyer | £82,000 in VAT. | Here's how it works. | First, | we value it | on the income, | the condition, | the location | and what similar buildings | have actually sold for. | If the evidence | doesn't support a number, | we won't quote it, | even if | another agent does. | That's the one thing | we won't do | to win an instruction. | Then you instruct us | online | and do a quick | identity check, | which the law requires. | We arrange the photos, | floorplan, | video and brochure, | all included, | and you approve them | before anyone | sees them. | Our registered buyers | get it first | for three weeks. | These are investors | who have already told us | exactly what they want. | If you'd rather | go straight | to the open market, | we can do that too. | If there's no offer | by then, | we go wider | with social media adverts, | letters to owners | of similar buildings | nearby, | the major | property platforms | and a relaunch | to our full database. | You get an update | every Monday | with viewings, | feedback | and the response | to our letters. | We check | every buyer's funding | before the offer | reaches you, | and once you | agree a sale, | we work with | both solicitors | through to completion. | You approve | the brochure | and decide on the offers. | We do the rest. | A few questions | come up | on almost every call. | Do I need the building | empty to sell it? | No. | A lot of what we sell | is let, | and plenty of buyers | prefer that, | because the income's | already there. | How quickly | can it sell? | It depends whether | speed or price | matters more to you. | The Deanswift, | a derelict pub | on Deancross Street, | was priced | to sell quickly, | and it exchanged | within a week | at £1,250,000. | This isn't typical, | and it usually means | accepting less. | A standard sale | takes four to eight weeks | to agree, | and completes | two to three months later. | What should I | tell my tenants? | We'd always suggest | being honest with them. | News of a sale | travels, | and it's better | they hear it from you. | You can always be frank | that whoever buys | the building | will most likely | want to keep them, | because a building | with good tenants | already in place | is what most buyers | are looking for. | We arrange | every viewing | around them. | What does it cost? | Our fee is paid | when the sale completes, | out of the proceeds | through your solicitor. | The only upfront costs | are the identity checks | and an EPC | if you need one, | and £180.75 | including VAT | for a For Sale board | if you'd like one. | If it doesn't sell, | you don't pay us a fee. | Am I tied in? | You can ask us | to stop marketing | at any time. | There's no | withdrawal fee. | Do you buy | buildings yourselves? | No, | we act for you, | the owner, | and our job | is to find you | the right buyer. | It's already | with another agent. | Can you help? | Just let us know | before you sign anything, | as you may well | still be tied to them, | and we'll work out | the best way | forward together. | What if I only want | to know what it's worth? | That's fine. | A lot of owners | start there, | and it doesn't | commit you | to anything. | Which areas | do you cover? | London | and the Home Counties. | If you'd like to know | what your building | is worth, | fill in the form | on this page, | and our team | will send you | a personalised report | within 48 hours. | There's no obligation, | and if you're not | ready to sell yet, | that's completely fine. | I read every one | myself, | and if you'd like | to talk it through, | now or later, | I'm happy to help.",
+ "srt_terms": [
+  "Fabian House",
+  "Cannon Street Road",
+  "Calibre Acquire",
+  "Home Counties",
+  "Commercial Road",
+  "Roman Road",
+  "Mile End",
+  "Woodford Green",
+  "Deanswift",
+  "Deancross Street",
+  "VAT",
+  "EPC",
+  "For Sale",
+  "Instagram",
+  "London",
+  "Monday"
+ ]
+}

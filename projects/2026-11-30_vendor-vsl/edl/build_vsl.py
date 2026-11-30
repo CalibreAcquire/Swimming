@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Vendor VSL v3.1 (filmed 30 Nov 2026, C0411S03): builds the selects files and EDLs for every cut.
+
+    python3 build_vsl.py [cut ...]      cuts: page followup thankyou ad_h1 ad_h2 ad_h3 (default: all)
+
+Takes chosen in takes.md. Every range is in SOURCE seconds; scripts/selects.py strings them
+together (some lines come from earlier takes), and the graphics are placed by source time
+and mapped onto the selects timeline. Graphics are Jake's pack (graphics/pack, README there).
+"""
+import json, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, "../../.."))
+G = "../graphics/pack/VSL_16x9/"
+BR = "../../2026-11-26_brand-reel-rebuild/raw/"
+
+# ---------------------------------------------------------------- takes (source seconds)
+BLOCKS = {
+    # hook H1: first sentence from take 3 (take 2 says "sold a Fabian House"), last line from
+    # take 2 (take 3 says "received" for "replied"). The cut sits under the hook animation.
+    "H1": [(57.75, 65.10, "H1 take 3"), (47.40, 50.85, "H1 take 2, last line")],
+    "T2": [(133.10, 149.95, "take 2, third read")],
+    "T3": [(173.70, 185.25, "take 3, second read")],
+    "T4": [(248.25, 268.80, "take 4, second read")],
+    "T5": [(312.80, 320.85, "take 5, first read")],
+    "T6": [(479.95, 506.90, "takes 6a-6c, last read")],
+    "T7": [(716.80, 750.45, "plan, third read (to registered buyers)"),
+           (797.45, 817.35, "plan, last read (open market to Monday)"),
+           (823.15, 834.35, "plan, last read (funding to the rest)")],
+    "FAQ": [(1186.55, 1190.15, "FAQ intro, third read"),
+            (1199.90, 1207.35, "FAQ 1"),
+            (1208.25, 1228.30, "FAQ 2"),
+            (1229.05, 1248.10, "FAQ 3"),
+            (1250.00, 1255.80, "FAQ 4 question and fee"),
+            (945.65, 958.60, "FAQ 4 costs, first read (only read with the 75p)"),
+            (1273.40, 1278.60, "FAQ 5"),
+            (1279.25, 1284.45, "FAQ 6"),
+            (1286.10, 1292.50, "FAQ 7"),
+            (1294.55, 1296.90, "FAQ 7 end, after the restart"),
+            (1297.45, 1303.30, "FAQ 8"),
+            (1303.40, 1306.75, "FAQ 9")],
+    "9A": [(1317.60, 1334.25, "ending 9A, first read")],
+    "9B": [(1484.55, 1500.90, "ending 9B, last read")],
+    # ad hooks H2 and H3 were not filmed: the proof takes 6b and 6c say the same lines
+    "H2": [(488.40, 495.60, "6b as hook H2")],
+    "H3": [(496.10, 506.90, "6c as hook H3")],
+}
+
+# ---------------------------------------------------------------- captions (as spoken)
+CAPS = {
+    "H1": "We sold | Fabian House | on Cannon Street Road | for £4,775,000. | Two shops | and nine flats. | "
+          "The owner | hadn't planned to sell | until they replied | to one of our letters.",
+    "T2": "If you own | a mixed-use building, | a block of flats | or a commercial property | in London | "
+          "or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | "
+          "we'd sell it. | I'll cover | who sees it first, | what it costs, | how quickly it sells | "
+          "and the one thing | we don't do | to win your instruction.",
+    "T3": "I'm Jake, | the founder | of Calibre Acquire. | We're based in London. | I've worked in property | "
+          "for 14 years, | and we sell | mixed-use buildings, | blocks of flats | and commercial property, | "
+          "often with the tenants | still in place.",
+    "T4": "Most owners | who get in touch | are on the fence. | Often the building's | in their own name | "
+          "and taxed heavily, | or it's earning less | since mortgage rates | went up. | They want to know | "
+          "what it's worth, | without it sitting | on the open market | for months | while the price | "
+          "comes down. | It's a big decision, | and nobody knows | when the prices | will move, | so it helps | "
+          "to know where you stand | before you decide | anything.",
+    "T5": "Our job | is to put your building | in front of buyers | who are ready to buy, | at a price | "
+          "the evidence supports, | with as little | disruption | as possible.",
+    "T6": "Here's what | that looks like. | 339 to 343 | Commercial Road. | Three shops | and eight flats. | "
+          "Sold for £3,600,000. | 611 Roman Road, | a former bank | in Mile End. | Sold for £1,200,000 | "
+          "to a buyer | who found it | on Instagram. | 372 High Road | in Woodford Green, | a freehold opticians. | "
+          "Sold for £410,000. | We sold it | as a going concern, | which saved the buyer | £82,000 in VAT.",
+    "T7": "Here's how it works. | First, | we value it | on the income, | the condition, | the location | "
+          "and what similar buildings | have actually sold for. | If the evidence | doesn't support a number, | "
+          "we won't quote it, | even if | another agent does. | That's the one thing | we won't do | "
+          "to win an instruction. | Then you instruct us | online | and do a quick | identity check, | "
+          "which the law requires. | We arrange the photos, | floorplan, | video and brochure, | all included, | "
+          "and you approve them | before anyone | sees them. | Our registered buyers | get it first | "
+          "for three weeks. | These are investors | who have already told us | exactly what they want. | "
+          "If you'd rather | go straight | to the open market, | we can do that too. | If there's no offer | "
+          "by then, | we go wider | with social media adverts, | letters to owners | of similar buildings | "
+          "nearby, | the major | property platforms | and a relaunch | to our full database. | "
+          "You get an update | every Monday | with viewings, | feedback | and the response | to our letters. | "
+          "We check | every buyer's funding | before the offer | reaches you, | and once you | agree a sale, | "
+          "we work with | both solicitors | through to completion. | You approve | the brochure | "
+          "and decide on the offers. | We do the rest.",
+    "FAQ": "A few questions | come up | on almost every call. | Do I need the building | empty to sell it? | "
+           "No. | A lot of what we sell | is let, | and plenty of buyers | prefer that, | because the income's | "
+           "already there. | How quickly | can it sell? | It depends whether | speed or price | matters more to you. | "
+           "The Deanswift, | a derelict pub | on Deancross Street, | was priced | to sell quickly, | "
+           "and it exchanged | within a week | at £1,250,000. | This isn't typical, | and it usually means | "
+           "accepting less. | A standard sale | takes four to eight weeks | to agree, | and completes | "
+           "two to three months later. | What should I | tell my tenants? | We'd always suggest | "
+           "being honest with them. | News of a sale | travels, | and it's better | they hear it from you. | "
+           "You can always be frank | that whoever buys | the building | will most likely | want to keep them, | "
+           "because a building | with good tenants | already in place | is what most buyers | are looking for. | "
+           "We arrange | every viewing | around them. | What does it cost? | Our fee is paid | "
+           "when the sale completes, | out of the proceeds | through your solicitor. | The only upfront costs | "
+           "are the identity checks | and an EPC | if you need one, | and £180.75 | including VAT | "
+           "for a For Sale board | if you'd like one. | If it doesn't sell, | you don't pay us a fee. | "
+           "Am I tied in? | You can ask us | to stop marketing | at any time. | There's no | withdrawal fee. | "
+           "Do you buy | buildings yourselves? | No, | we act for you, | the owner, | and our job | "
+           "is to find you | the right buyer. | It's already | with another agent. | Can you help? | "
+           "Just let us know | before you sign anything, | as you may well | still be tied to them, | "
+           "and we'll work out | the best way | forward together. | What if I only want | to know what it's worth? | "
+           "That's fine. | A lot of owners | start there, | and it doesn't | commit you | to anything. | "
+           "Which areas | do you cover? | London | and the Home Counties.",
+    "9A": "If you'd like to know | what your building | is worth, | fill in the form | on this page, | "
+          "and our team | will send you | a personalised report | within 48 hours. | There's no obligation, | "
+          "and if you're not | ready to sell yet, | that's completely fine. | I read every one | myself, | "
+          "and if you'd like | to talk it through, | now or later, | I'm happy to help.",
+    "9B": "Hopefully the report | has given you | a clear idea | of what your building | could be worth. | "
+          "If you'd like | a more accurate figure, | I'm happy | to come and see it, | because the condition, | "
+          "the leases | and the tenants | all affect the price. | There's no obligation. | "
+          "Just reply | to this message | whenever you're ready, | and we'll find a time | that suits you.",
+    "H2": "611 Roman Road, | a former bank | in Mile End. | Sold for £1,200,000 | to a buyer | who found it | "
+          "on Instagram.",
+    "H3": "372 High Road | in Woodford Green, | a freehold opticians. | Sold for £410,000. | We sold it | "
+          "as a going concern, | which saved the buyer | £82,000 in VAT.",
+}
+
+# ---------------------------------------------------------------- graphics (source seconds)
+# full-screen: (from, to, file)  -- "to" is where the talking head comes back
+# FAQ cards run at least ~1.6 s on screen (the question text takes 0.8 s to appear), into the answer if needed
+GFX = {
+    "H1": [(47.55, 135.6, G + "Anim_Hook_One_Letter_One_Sale.mp4")],  # 6.5 s: runs on into take 2's first words
+    "T6": [(484.55, 488.45, G + "Anim_Deal_02_339-343_Commercial_Road.mp4"),
+           (492.25, 496.10, G + "Anim_Deal_06_611_Roman_Road.mp4"),
+           (496.10, 502.10, G + "Anim_Deal_08_372_High_Road_Woodford_Green.mp4"),
+           (502.10, 506.85, G + "Anim_H3_VAT_Saving_82000.mp4")],
+    "T7": [(718.05, 727.95, G + "Anim_Valuation_Income_Condition_Location_Evidence.mp4"),
+           (732.80, 736.90, G + "Anim_Process_Step_2_of_7.mp4"),
+           (737.55, 738.12, G + "Brochure_0_of_4.png"), (738.12, 738.74, G + "Brochure_1_of_4.png"),
+           (738.74, 739.40, G + "Brochure_2_of_4.png"), (739.40, 740.18, G + "Brochure_3_of_4.png"),
+           (740.18, 743.55, G + "Brochure_4_of_4.png"),
+           (743.90, 800.50, G + "Anim_Registered_Buyers_First_3_Weeks.mp4"),  # covers the open-market line
+           (801.40, 811.40, G + "Anim_Wider_Launch.mp4"),
+           (812.35, 817.30, G + "Anim_Monday_Update.mp4"),
+           (823.20, 830.40, G + "Anim_Offer_Checks_to_Completion.mp4")],
+    "FAQ": [(1199.95, 1202.10, G + "Anim_FAQ_01.mp4"),
+            (1208.30, 1210.30, G + "Anim_FAQ_02.mp4"),
+            (1212.80, 1228.00, G + "Anim_Quick_Sale_vs_Standard.mp4"),
+            (1229.10, 1231.10, G + "Anim_FAQ_03.mp4"),
+            (1250.05, 1252.05, G + "Anim_FAQ_04.mp4"),
+            (1252.05, 958.45, G + "Anim_What_It_Costs.mp4"),  # spans the cut to the first read
+            (1273.45, 1275.45, G + "Anim_FAQ_05.mp4"),
+            (1279.30, 1281.30, G + "Anim_FAQ_06.mp4"),
+            (1286.15, 1288.90, G + "Anim_FAQ_07.mp4"),
+            (1297.50, 1299.50, G + "Anim_FAQ_08.mp4"),
+            (1303.45, 1305.45, G + "Anim_FAQ_09.mp4")],
+    "H2": [(492.25, 495.60, G + "Anim_Deal_06_611_Roman_Road.mp4")],
+    "H3": [(496.10, 502.10, G + "Anim_Deal_08_372_High_Road_Woodford_Green.mp4"),
+           (502.10, 506.85, G + "Anim_H3_VAT_Saving_82000.mp4")],
+}
+# B-roll of the buildings as they're named: (from, to, file, start in clip, focus)
+BROLL = {
+    "T6": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5]),   # 339-343 Commercial Road
+           (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],    # 611 Roman Road
+    "H2": [(488.40, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
+}
+# transparent overlays: (from, to, file[, dy]); LT_02 sits on the caption line, so it is lifted 230 px
+OVER = {
+    "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", -230)],
+    "T3": [(173.85, 177.0, G + "LT_01_Jake_Benson.png")],
+    "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png")],
+    "9B": [(1497.35, 1500.85, G + "Overlay_9B_Contact.png")],
+}
+TAIL = [{"file": G + "Anim_Proof_Roll_All_8_Sales.mp4", "dur": 13.8},
+        {"file": G + "Anim_End_Card.mp4", "dur": 3.0}]
+
+CUTS = {
+    "page":     dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9A"], tail=TAIL),
+    "followup": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9B"], tail=TAIL),
+    "thankyou": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ"], tail=TAIL),
+    "ad_h1":    dict(blocks=["H1", "T2", "9A"], fmt="4x5", tail=TAIL[1:]),
+    "ad_h2":    dict(blocks=["H2", "T2", "9A"], fmt="4x5", tail=TAIL[1:]),
+    "ad_h3":    dict(blocks=["H3", "T2", "9A"], fmt="4x5", tail=TAIL[1:]),
+}
+
+
+def build(name):
+    cut = CUTS[name]
+    keep = [[a, b, lab] for blk in cut["blocks"] for a, b, lab in BLOCKS[blk]]
+    spec = {"source": "../raw/C0411S03.MP4", "transcript": "../transcript/phrases_large.json",
+            "out": f"../work/selects_{name}.mkv", "keep": keep}
+    sp = os.path.join(HERE, f"selects_{name}.json")
+    json.dump(spec, open(sp, "w"), indent=1)
+    sel = os.path.join(HERE, spec["out"])
+    if not os.path.exists(sel) or os.path.getmtime(sel) < os.path.getmtime(__file__):
+        subprocess.run([sys.executable, os.path.join(REPO, "scripts/selects.py"), sp], check=True)
+    mp = json.load(open(sel + ".map.json"))
+
+    def m(t, near=None):
+        """source time -> selects time (the piece containing t; ties go to the piece nearest 'near')"""
+        hits = [(off + t - a) for a, b, off, _ in mp if a - 0.15 <= t <= b + 0.15]
+        if not hits:
+            raise SystemExit(f"{name}: {t} is not in any kept range")
+        return round(hits[0], 3)
+
+    blocks = cut["blocks"]
+    broll, overlays = [], []
+    for blk in blocks:
+        for a, b, f in GFX.get(blk, []):
+            broll.append({"from": m(a), "to": m(b), "file": f, "graphic": True})
+        for a, b, f, st, fo in BROLL.get(blk, []):
+            broll.append({"from": m(a), "to": m(b), "file": f, "start": st, "focus": fo, "move": "none"})
+        for a, b, f, *dy in OVER.get(blk, []):
+            overlays.append({"from": m(a), "to": m(b), "file": f, "dy": dy[0] if dy else 0})
+    broll.sort(key=lambda x: x["from"])
+    edl = {
+        "title": f"Vendor VSL v3.1 ({name})",
+        "source": spec["out"], "transcript": spec["out"] + ".json",
+        "format": cut.get("fmt", "16x9"), "look": "warm",
+        "max_gap": 0.3, "silence_db": "auto", "pad": [0.06, 0.12],
+        "anchor": [640, 260], "zoom": {"wide": 1.0, "tight": 1.12, "every": 6.0},
+        "audio": {"preset": "full"},
+        "music": {"track": 443, "start": 0, "bed": -30},
+        "broll": broll, "overlays": overlays, "tail": cut["tail"], "outro": False,
+        "captions": " | ".join(CAPS[b] for b in blocks),
+        "srt_terms": ["Fabian House", "Cannon Street Road", "Calibre Acquire", "Home Counties", "Commercial Road",
+                      "Roman Road", "Mile End", "Woodford Green", "Deanswift", "Deancross Street", "VAT", "EPC",
+                      "For Sale", "Instagram", "London", "Monday"],
+    }
+    json.dump(edl, open(os.path.join(HERE, f"{name}.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"{name}: {len(keep)} pieces, {len(broll)} graphics/B-roll, {len(overlays)} overlays")
+
+
+if __name__ == "__main__":
+    for n in sys.argv[1:] or list(CUTS):
+        build(n)

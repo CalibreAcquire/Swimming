@@ -1,0 +1,28 @@
+# Vendor VSL v3.1 (30 Nov 2026)
+
+Type: VSL (landing page / ads). Script: `script/Vendor_VSL_v3.1_Teleprompter_Main.txt` (read) and
+`script/Calibre_Acquire_Vendor_VSL_Script_v3.pdf` (cues, cut list, editor notes). Graphics: Jake's pack, Drive
+"Vendor VSL v3 – Graphics pack (shoot Sat 28 Nov)", copied to `graphics/pack/` (not in git).
+Footage: Drive 00 Inbox – To File › C0411S03.MP4 (1.6 GB, 25:16, 1280x720 25 fps). Both link-shared on 30 Nov with
+Jake's OK; Jake to set them back to Restricted.
+
+## Build
+- `edl/takes.md`: every take choice and why.
+- `edl/build_vsl.py` writes, per cut, a selects spec, runs `scripts/selects.py` (strings the chosen takes together in
+  any order: FAQ 4's "£180.75" line comes from the first read, the rest from the third) and writes the EDL.
+- Render: `calibre_edit.py render edl/<cut>.json exports/...` (new in calibre_edit: "graphic" inserts, "overlays",
+  "tail", 4x5 format).
+
+## Decisions
+- Look: warm style (standing instruction) for the grade and the one-line DM Sans captions; every card is Jake's pack
+  (white, burgundy, Cormorant), as the script's editor notes ask. Captions and watermark hidden over full-screen cards.
+- No outro: the script's end card (Anim_End_Card) closes every 16:9 cut, after the proof roll.
+- Music: Serene View (443), bed -30 LUFS under speech, lifted under the proof roll.
+- B-roll: 339-343 Commercial Road (outlined drone shot from the pinned Instagram post) and 611 Roman Road (drone,
+  outlined) as each is named. Woodford Green (TOGC RAW.mp4) is not shared, so its deal card carries that beat.
+- Ad cuts H2 and H3: hooks weren't filmed separately, the proof reads 6b/6c are the same words.
+
+## Open
+- Spoken slip: "an ongoing concern" (should be "a going concern"). Captions and graphic say "a going concern".
+- 720p footage: fine for the website at 1080p, soft in 4:5 and too soft for a 9:16 reel crop.
+- Not filmed: X1 keyword, IG-1, buyer reel B1-B5.

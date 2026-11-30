@@ -197,7 +197,8 @@ def mix_music(voice_wav, out_wav, music):
     """Lay a music bed under the processed voice.
 
     music = {"track": <library id>, "start": seconds into the track,
-             "bed": LUFS of the bed before ducking (default -30), "duck": dB-ish strength}
+             "bed": LUFS of the bed before ducking (default -30), "duck": dB-ish strength,
+             "lift_at": s, "tail_lift": dB}  (optional: bed raised after lift_at)
     The bed dips under speech (sidechain compression), fades in/out, and the
     finished mix is normalised to -14 LUFS.
     """
@@ -212,8 +213,13 @@ def mix_music(voice_wav, out_wav, music):
     gain = music.get("bed", -30.0) - integrated_lufs(src, start, min(dur, track_len - start, 120) if track_len else min(dur, 120))
     fade_out = min(3.0, dur / 4)
     premix = out_wav + ".premix.wav"
+    # "lift_at"/"tail_lift": raise the bed by tail_lift dB from lift_at (graphics after the last word)
+    lift = ""
+    if music.get("lift_at") is not None:
+        T, G = music["lift_at"], music.get("tail_lift", 9.0)
+        lift = f"volume=volume='pow(10,{G / 20:.4f}*clip((t-{T:.3f})/1.2,0,1))':eval=frame,"
     fc = (f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{dur:.3f},asetpts=N/SR/TB,"
-          f"volume={gain:.2f}dB,afade=t=in:d=0.8,afade=t=out:st={dur - fade_out:.3f}:d={fade_out:.3f}[m];"
+          f"volume={gain:.2f}dB,{lift}afade=t=in:d=0.8,afade=t=out:st={dur - fade_out:.3f}:d={fade_out:.3f}[m];"
           f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][sc];"
           f"[m][sc]sidechaincompress=threshold=0.1:ratio={music.get('duck', 2.5)}:attack=50:release=600:knee=4[md];"
           f"[v][md]amix=inputs=2:normalize=0:duration=first")
