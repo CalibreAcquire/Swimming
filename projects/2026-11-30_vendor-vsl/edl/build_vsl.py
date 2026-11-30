@@ -227,6 +227,18 @@ STYLES = {
     "punchy": dict(zoom={"wide": 1.0, "tight": 1.32, "every": 3.0}, max_gap=0.25, pops=True, mark=True,
                    push=True),
     "calm": dict(zoom={"wide": 1.0, "tight": 1.15, "every": 7.0}, max_gap=0.4, pops=False, mark="figures"),
+    # second round (Jake: "more options, more sleek and professional")
+    # D: the house stack, smaller, each phrase shown whole, only figures in yellow, slow push-ins, no pops
+    "sleek": dict(zoom={"wide": 1.0, "tight": 1.12, "every": 6.0}, max_gap=0.35, pops=False, mark="figures",
+                  push=True, music=770, edl=dict(caption_scale=0.78, reveal="phrase")),
+    # E: serif key words (Cormorant italic, white) to match the graphics pack, no yellow
+    "serif": dict(zoom={"wide": 1.0, "tight": 1.12, "every": 6.0}, max_gap=0.35, pops=False, mark="serif",
+                  push=True, music=443, edl=dict(caption_scale=0.8, italic_scale=1.35, key_colour="white",
+                                                 reveal="phrase")),
+    # F: minimal, cinematic: small white phrase captions low in frame, wide framing, long holds
+    "minimal": dict(zoom={"wide": 1.0, "tight": 1.08, "every": 8.0}, max_gap=0.4, pops=False, mark="plain",
+                    push=True, music=443, edl=dict(caption_scale=0.62, key_colour="white", reveal="phrase",
+                                                   caption_base=1048)),
 }
 SAMPLE = ["H1", "T2a", "T6a"]
 
@@ -234,6 +246,9 @@ CUTS = {
     "sample_a": dict(blocks=SAMPLE, tail=[], style="house", selects="sample"),
     "sample_b": dict(blocks=SAMPLE, tail=[], style="punchy", selects="sample"),
     "sample_c": dict(blocks=SAMPLE, tail=[], style="calm", selects="sample"),
+    "sample_d": dict(blocks=SAMPLE, tail=[], style="sleek", selects="sample"),
+    "sample_e": dict(blocks=SAMPLE, tail=[], style="serif", selects="sample"),
+    "sample_f": dict(blocks=SAMPLE, tail=[], style="minimal", selects="sample"),
     "page":     dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9A"], tail=TAIL),
     "followup": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9B"], tail=TAIL),
     "thankyou": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ"], tail=TAIL),
@@ -295,6 +310,12 @@ def build(name):
         caps = house(caps)
         import re as _re  # keep only figures and numbers as key words
         caps = _re.sub(r"\[([^\]£\d]*)\]", lambda mo: mo.group(1).lower() if mo.group(1).isupper() else mo.group(1), caps)
+    elif st["mark"] == "serif":  # key words and figures become Cormorant italic, in sentence case
+        import re as _re
+        caps = _re.sub(r"\[([^\]]*)\]", lambda mo: "*" + (mo.group(1).lower() if mo.group(1).isupper() and
+                       not _re.search(r"\d", mo.group(1)) else mo.group(1)) + "*", house(caps))
+    elif st["mark"] == "plain":
+        pass
     edl = {
         "title": f"Vendor VSL v3.1 ({name})",
         "source": spec["out"], "transcript": spec["out"] + ".json",
@@ -302,9 +323,9 @@ def build(name):
         "max_gap": st["max_gap"], "silence_db": "auto", "pad": [0.06, 0.12],
         "anchor": [1280, 520], "zoom": st["zoom"], "shots": shots,
         "audio": {"preset": "full"},
-        "music": {"track": 770, "start": 0, "bed": -30},
+        "music": {"track": st.get("music", 770), "start": 0, "bed": -30},
         "broll": broll, "overlays": overlays, "tail": cut["tail"], "outro": False,
-        "captions": caps,
+        "captions": caps, **st.get("edl", {}),
         "srt_terms": ["Fabian House", "Cannon Street Road", "Calibre Acquire", "Home Counties", "Commercial Road",
                       "Roman Road", "Mile End", "Woodford Green", "Deanswift", "Deancross Street", "VAT", "EPC",
                       "For Sale", "Instagram", "London", "Monday"],

@@ -745,15 +745,20 @@ def caption_events(edit, card_spans):
     toks = align(parse_markup(edit.cfg.get("captions", "")), edit.kept_words)
     if not toks:
         return ""
-    sizes = dict(italic=F["italic"], bold=F["bold"], key=F["key"])
-    colours = dict(key=rf"\1c{YELLOW}")
+    # options (30 Nov, VSL style samples): caption_scale, italic_scale, key_colour ("yellow"/"white"),
+    # reveal ("word" builds word by word; "phrase" shows each chunk at once), caption_base (baseline px)
+    cs = edit.cfg.get("caption_scale", 1.0)
+    sizes = dict(italic=F["italic"] * cs * edit.cfg.get("italic_scale", 1.0), bold=F["bold"] * cs, key=F["key"] * cs)
+    colours = dict(key=rf"\1c{YELLOW}") if edit.cfg.get("key_colour", "yellow") == "yellow" else {}
+    base = edit.cfg.get("caption_base", F["cap_base"])
+    phrase = edit.cfg.get("reveal", "word") == "phrase"
     shadow = r"\bord3\3c&H000000&\3a&H90&\blur4"
     ev, timed = [], []
     for ch in chunk(toks):
         if any(edit.in_kept(t["s"]) or edit.in_kept(t["e"]) for t in ch):
             timed.append(ch)
     for n, ch in enumerate(timed):
-        lines = stack(layout_lines(ch, CAPTION_STYLES.get, sizes, W * F["cap_maxw"]), F["cap_base"])
+        lines = stack(layout_lines(ch, CAPTION_STYLES.get, sizes, W * F["cap_maxw"]), base)
         order = [t for ln in lines for t in ln.toks]
         reveal_at = [edit.out_time(t["s"]) for t in order]
         start = reveal_at[0]
@@ -761,8 +766,10 @@ def caption_events(edit, card_spans):
         # hold briefly after the last word, but never past the start of the next caption
         end = min(max(edit.out_time(ch[-1]["e"]) + 0.7, start + 0.35), nxt)
         for k in range(len(order)):
+            if phrase and k:
+                break
             s = max(start, reveal_at[k])
-            e = reveal_at[k + 1] if k + 1 < len(order) else end
+            e = end if phrase else (reveal_at[k + 1] if k + 1 < len(order) else end)
             e = max(min(e, end), s)
             for a, b in card_spans:  # no captions over cards
                 if s < b and e > a:
@@ -775,8 +782,8 @@ def caption_events(edit, card_spans):
             seen = 0
             for ln in lines:
                 cnt = len(ln.toks)
-                revealed = max(0, min(cnt, k + 1 - seen))
-                new = k - seen if 0 <= k - seen < cnt else -1
+                revealed = cnt if phrase else max(0, min(cnt, k + 1 - seen))
+                new = -1 if phrase else (k - seen if 0 <= k - seen < cnt else -1)
                 if revealed:
                     ev.append(line_event(ln, W / 2, revealed, new, s, e, 1, "Cap", shadow, colours))
                 seen += cnt
