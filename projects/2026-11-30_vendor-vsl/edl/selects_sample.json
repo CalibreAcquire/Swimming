@@ -1,0 +1,32 @@
+{
+ "source": "../raw/C0411.MP4",
+ "transcript": "../transcript/phrases_large.json",
+ "out": "../work/selects_sample.mkv",
+ "keep": [
+  [
+   57.75,
+   65.1,
+   "H1 take 3"
+  ],
+  [
+   47.4,
+   50.85,
+   "H1 take 2, last line"
+  ],
+  [
+   133.1,
+   142.8,
+   "take 2, first sentence"
+  ],
+  [
+   479.95,
+   488.35,
+   "proof 6a"
+  ]
+ ],
+ "scale": [
+  2560,
+  1440
+ ],
+ "crf": 12
+}

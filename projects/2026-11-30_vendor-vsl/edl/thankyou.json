@@ -11,8 +11,8 @@
   0.12
  ],
  "anchor": [
-  640,
-  260
+  1280,
+  520
  ],
  "zoom": {
   "wide": 1.0,
@@ -141,74 +141,74 @@
    "graphic": true
   },
   {
-   "from": 150.16,
-   "to": 157.36,
+   "from": 150.08,
+   "to": 157.28,
    "file": "../graphics/pack/VSL_16x9/Anim_Offer_Checks_to_Completion.mp4",
    "graphic": true
   },
   {
-   "from": 165.75,
-   "to": 167.9,
+   "from": 165.63,
+   "to": 167.78,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_01.mp4",
    "graphic": true
   },
   {
-   "from": 173.58,
-   "to": 175.58,
+   "from": 173.46,
+   "to": 175.46,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_02.mp4",
    "graphic": true
   },
   {
-   "from": 178.08,
-   "to": 193.28,
+   "from": 177.96,
+   "to": 193.16,
    "file": "../graphics/pack/VSL_16x9/Anim_Quick_Sale_vs_Standard.mp4",
    "graphic": true
   },
   {
-   "from": 194.06,
-   "to": 196.06,
+   "from": 193.94,
+   "to": 195.94,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_03.mp4",
    "graphic": true
   },
   {
-   "from": 212.89,
-   "to": 214.89,
+   "from": 212.93,
+   "to": 214.93,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_04.mp4",
    "graphic": true
   },
   {
-   "from": 214.89,
-   "to": 231.61,
+   "from": 214.93,
+   "to": 231.65,
    "file": "../graphics/pack/VSL_16x9/Anim_What_It_Costs.mp4",
    "graphic": true
   },
   {
-   "from": 232.17,
-   "to": 234.17,
+   "from": 232.21,
+   "to": 234.21,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_05.mp4",
    "graphic": true
   },
   {
-   "from": 237.5,
-   "to": 239.5,
+   "from": 237.54,
+   "to": 239.54,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_06.mp4",
    "graphic": true
   },
   {
-   "from": 242.99,
-   "to": 245.74,
+   "from": 243.07,
+   "to": 245.82,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_07.mp4",
    "graphic": true
   },
   {
-   "from": 252.3,
-   "to": 254.3,
+   "from": 252.38,
+   "to": 254.38,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_08.mp4",
    "graphic": true
   },
   {
-   "from": 258.25,
-   "to": 260.21,
+   "from": 258.05,
+   "to": 260.05,
    "file": "../graphics/pack/VSL_16x9/Anim_FAQ_09.mp4",
    "graphic": true
   }

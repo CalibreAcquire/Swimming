@@ -43,6 +43,9 @@ BLOCKS = {
     "9B": [(1484.55, 1500.90, "ending 9B, last read")],
     # ad hooks H2 and H3 were not filmed: the proof takes 6b and 6c say the same lines
     "H2": [(488.40, 495.60, "6b as hook H2")],
+    # style samples (30 Nov): the first sentence of take 2 and proof 6a only
+    "T2a": [(133.10, 142.80, "take 2, first sentence")],
+    "T6a": [(479.95, 488.35, "proof 6a")],
     "H3": [(496.10, 506.90, "6c as hook H3")],
 }
 
@@ -111,6 +114,11 @@ CAPS = {
           "If you'd like | a more accurate figure, | I'm happy | to come and see it, | because the condition, | "
           "the leases | and the tenants | all affect the price. | There's no obligation. | "
           "Just reply | to this message | whenever you're ready, | and we'll find a time | that suits you.",
+    "T2a": "If you own | a mixed-use building, | a block of flats | or a commercial property | in London | "
+           "or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | "
+           "we'd sell it.",
+    "T6a": "Here's what | that looks like. | 339 to 343 | Commercial Road. | Three shops | and eight flats. | "
+           "Sold for £3,600,000.",
     "H2": "611 Roman Road, | a former bank | in Mile End. | Sold for £1,200,000 | to a buyer | who found it | "
           "on Instagram.",
     "H3": "372 High Road | in Woodford Green, | a freehold opticians. | Sold for £410,000. | We sold it | "
@@ -147,6 +155,7 @@ GFX = {
             (1297.50, 1299.50, G + "Anim_FAQ_08.mp4"),
             (1303.45, 1305.45, G + "Anim_FAQ_09.mp4")],
     "H2": [(492.25, 495.60, G + "Anim_Deal_06_611_Roman_Road.mp4")],
+    "T6a": [(484.55, 488.35, G + "Anim_Deal_02_339-343_Commercial_Road.mp4")],
     "H3": [(496.10, 502.10, G + "Anim_Deal_08_372_High_Road_Woodford_Green.mp4"),
            (502.10, 506.85, G + "Anim_H3_VAT_Saving_82000.mp4")],
 }
@@ -155,19 +164,76 @@ BROLL = {
     "T6": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5]),   # 339-343 Commercial Road
            (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],    # 611 Roman Road
     "H2": [(488.40, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
+    "T6a": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5])],
 }
 # transparent overlays: (from, to, file, {format: dy}); the pack's lower thirds and pointers sit on the caption
 # line, so they are lifted clear of it (on 4:5 the art is scaled to the width and sits below the captions)
 OVER = {
-    "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", {"16x9": -230, "4x5": -310})],
-    "T3": [(173.85, 177.0, G + "LT_01_Jake_Benson.png", {"16x9": -60})],
-    "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png", {"16x9": -165})],
-    "9B": [(1497.35, 1500.85, G + "Overlay_9B_Contact.png", {"16x9": -150})],
+    "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", {"16x9": -330, "4x5": 0})],
+    "T3": [(173.85, 177.0, G + "LT_01_Jake_Benson.png", {"16x9": -330})],
+    "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png", {"16x9": -790})],  # top of frame
+    "9B": [(1497.35, 1500.85, G + "Overlay_9B_Contact.png", {"16x9": -330})],
 }
 TAIL = [{"file": G + "Anim_Proof_Roll_All_8_Sales.mp4", "dur": 13.8},
         {"file": G + "Anim_End_Card.mp4", "dur": 3.0}]
 
+# ---------------------------------------------------------------- house style (Jake, 30 Nov: "our style")
+# caption markup: [KEY] = Montserrat Black caps in yellow, *soft* = Cormorant italic (VIDEO_STYLE.md)
+MARK = [("£4,775,000", "[£4,775,000]"), ("nine flats", "[NINE FLATS]"), ("replied", "*replied*"),
+        ("we'd sell it.", "we'd [SELL IT.]"), ("who sees it first", "who sees it [FIRST]"),
+        ("what it costs", "what it [COSTS]"), ("how quickly it sells", "how [QUICKLY] it sells"),
+        ("the one thing", "the [ONE THING]"), ("for 14 years", "for [14 YEARS]"), ("tenants |", "*tenants* |"),
+        ("on the fence", "on the [FENCE]"), ("and taxed heavily", "and [TAXED HEAVILY]"),
+        ("earning less", "*earning less*"), ("for months", "for [MONTHS]"), ("comes down.", "*comes down.*"),
+        ("It's a big decision,", "It's a [BIG DECISION,]"), ("where you stand", "*where you stand*"),
+        ("ready to buy,", "[READY TO BUY,]"), ("the evidence supports", "the [EVIDENCE] supports"),
+        ("| disruption |", "| [DISRUPTION] |"), ("339 to 343", "[339 TO 343]"), ("Three shops", "[THREE SHOPS]"),
+        ("£3,600,000", "[£3,600,000]"), ("611 Roman Road,", "[611] Roman Road,"), ("a former bank", "a former *bank*"),
+        ("£1,200,000", "[£1,200,000]"), ("on Instagram.", "on [INSTAGRAM.]"), ("372 High Road", "[372] High Road"),
+        ("£410,000", "[£410,000]"), ("£82,000 in VAT", "[£82,000] in VAT"), ("| First, |", "| [FIRST,] |"),
+        ("on the income,", "on the [INCOME,]"), ("the condition,", "the [CONDITION,]"),
+        ("the location |", "the [LOCATION] |"), ("we won't quote it,", "we [WON'T] quote it,"),
+        ("| online |", "| [ONLINE] |"), ("all included,", "[ALL INCLUDED,]"), ("for three weeks.", "for [THREE WEEKS.]"),
+        ("we go wider", "we go [WIDER]"), ("every Monday", "every [MONDAY]"),
+        ("every buyer's funding", "every buyer's [FUNDING]"), ("through to completion.", "through to [COMPLETION.]"),
+        ("We do the rest.", "We do [THE REST.]"), ("| No. |", "| [NO.] |"), ("is let,", "is [LET,]"),
+        ("speed or price", "[SPEED] or [PRICE]"), ("within a week", "within [A WEEK]"), ("£1,250,000", "[£1,250,000]"),
+        ("accepting less.", "*accepting less.*"), ("takes four to eight weeks", "takes [FOUR TO EIGHT WEEKS]"),
+        ("two to three months later.", "[TWO TO THREE MONTHS] later."),
+        ("being honest with them.", "being [HONEST] with them."), ("want to keep them,", "want to [KEEP THEM,]"),
+        ("when the sale completes,", "when the sale [COMPLETES,]"), ("£180.75", "[£180.75]"),
+        ("you don't pay us a fee.", "you don't pay us [A FEE.]"), ("at any time.", "at [ANY TIME.]"),
+        ("withdrawal fee.", "[WITHDRAWAL FEE.]"), ("the right buyer.", "the [RIGHT BUYER.]"),
+        ("before you sign anything,", "before you [SIGN] anything,"), ("That's fine.", "That's [FINE.]"),
+        ("| London | and the Home Counties.", "| [LONDON] | and the [HOME COUNTIES.]"),
+        ("fill in the form", "[FILL IN THE FORM]"), ("within 48 hours.", "within [48 HOURS.]"),
+        ("There's no obligation", "There's [NO OBLIGATION]"), ("completely fine.", "*completely fine.*"),
+        ("I'm happy to help.", "I'm *happy to help.*"), ("a more accurate figure,", "a more [ACCURATE] figure,"),
+        ("all affect the price.", "all affect [THE PRICE.]"), ("| Just reply |", "| Just [REPLY] |")]
+
+
+def house(text):
+    for a, b in MARK:
+        text = text.replace(a, b)
+    return text
+
+
+# zoom pops on key lines (source time of the word): the hook figure, the promise, the ask
+POPS = [61.27, 142.17, 317.85, 1201.87, 1320.32]
+
+# three takes on the house style for Jake to choose from before the full render (30 Nov)
+STYLES = {
+    "house": dict(zoom={"wide": 1.0, "tight": 1.28, "every": 5.0}, max_gap=0.35, pops=True, mark=True),
+    "punchy": dict(zoom={"wide": 1.0, "tight": 1.32, "every": 3.0}, max_gap=0.25, pops=True, mark=True,
+                   push=True),
+    "calm": dict(zoom={"wide": 1.0, "tight": 1.15, "every": 7.0}, max_gap=0.4, pops=False, mark="figures"),
+}
+SAMPLE = ["H1", "T2a", "T6a"]
+
 CUTS = {
+    "sample_a": dict(blocks=SAMPLE, tail=[], style="house", selects="sample"),
+    "sample_b": dict(blocks=SAMPLE, tail=[], style="punchy", selects="sample"),
+    "sample_c": dict(blocks=SAMPLE, tail=[], style="calm", selects="sample"),
     "page":     dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9A"], tail=TAIL),
     "followup": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9B"], tail=TAIL),
     "thankyou": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ"], tail=TAIL),
@@ -182,12 +248,14 @@ def build(name):
     keep = [[a, b, lab] for blk in cut["blocks"] for a, b, lab in BLOCKS[blk]]
     # v2: the camera original (3840x2160), strung together at 2560x1440 to fit the disk; v1 used the
     # proxy C0411S03.MP4 (1280x720, same timeline to the millisecond)
+    sn = cut.get("selects", name)
     spec = {"source": "../raw/C0411.MP4", "transcript": "../transcript/phrases_large.json",
-            "out": f"../work/selects_{name}.mkv", "keep": keep, "scale": [2560, 1440], "crf": 12}
-    sp = os.path.join(HERE, f"selects_{name}.json")
+            "out": f"../work/selects_{sn}.mkv", "keep": keep, "scale": [2560, 1440], "crf": 12}
+    sp = os.path.join(HERE, f"selects_{sn}.json")
+    old = json.load(open(sp)) if os.path.exists(sp) else None
     json.dump(spec, open(sp, "w"), indent=1)
     sel = os.path.join(HERE, spec["out"])
-    if not os.path.exists(sel) or os.path.getmtime(sel) < os.path.getmtime(__file__):
+    if not os.path.exists(sel) or old != spec:  # rebuild only when the takes change
         subprocess.run([sys.executable, os.path.join(REPO, "scripts/selects.py"), sp], check=True)
     mp = json.load(open(sel + ".map.json"))
 
@@ -208,16 +276,35 @@ def build(name):
         for a, b, f, dy in OVER.get(blk, []):
             overlays.append({"from": m(a), "to": m(b), "file": f, "dy": dy.get(cut.get("fmt", "16x9"), 0)})
     broll.sort(key=lambda x: x["from"])
+    st = STYLES[cut.get("style", "house")]
+    shots = []
+    if st.get("pops"):
+        for t in POPS:
+            try:
+                shots.append({"at": m(t), "zoom": 1.0, "move": "pop", "to": 1.22})
+            except SystemExit:
+                pass
+    if st.get("push"):  # slow push-in through the first line of each block
+        for blk in blocks:
+            a = BLOCKS[blk][0][0]
+            shots.append({"at": m(a + 0.2), "zoom": 1.0, "move": "push", "to": 1.08})
+    caps = " | ".join(CAPS[b] for b in blocks)
+    if st["mark"] is True:
+        caps = house(caps)
+    elif st["mark"] == "figures":
+        caps = house(caps)
+        import re as _re  # keep only figures and numbers as key words
+        caps = _re.sub(r"\[([^\]£\d]*)\]", lambda mo: mo.group(1).lower() if mo.group(1).isupper() else mo.group(1), caps)
     edl = {
         "title": f"Vendor VSL v3.1 ({name})",
         "source": spec["out"], "transcript": spec["out"] + ".json",
-        "format": cut.get("fmt", "16x9"), "look": "warm",
-        "max_gap": 0.3, "silence_db": "auto", "pad": [0.06, 0.12],
-        "anchor": [1280, 520], "zoom": {"wide": 1.0, "tight": 1.12, "every": 6.0},
+        "format": cut.get("fmt", "16x9"), "look": "house",
+        "max_gap": st["max_gap"], "silence_db": "auto", "pad": [0.06, 0.12],
+        "anchor": [1280, 520], "zoom": st["zoom"], "shots": shots,
         "audio": {"preset": "full"},
-        "music": {"track": 443, "start": 0, "bed": -30},
+        "music": {"track": 770, "start": 0, "bed": -30},
         "broll": broll, "overlays": overlays, "tail": cut["tail"], "outro": False,
-        "captions": " | ".join(CAPS[b] for b in blocks),
+        "captions": caps,
         "srt_terms": ["Fabian House", "Cannon Street Road", "Calibre Acquire", "Home Counties", "Commercial Road",
                       "Roman Road", "Mile End", "Woodford Green", "Deanswift", "Deancross Street", "VAT", "EPC",
                       "For Sale", "Instagram", "London", "Monday"],

@@ -1,0 +1,98 @@
+{
+ "title": "Vendor VSL v3.1 (sample_a)",
+ "source": "../work/selects_sample.mkv",
+ "transcript": "../work/selects_sample.mkv.json",
+ "format": "16x9",
+ "look": "house",
+ "max_gap": 0.35,
+ "silence_db": "auto",
+ "pad": [
+  0.06,
+  0.12
+ ],
+ "anchor": [
+  1280,
+  520
+ ],
+ "zoom": {
+  "wide": 1.0,
+  "tight": 1.28,
+  "every": 5.0
+ },
+ "shots": [
+  {
+   "at": 3.63,
+   "zoom": 1.0,
+   "move": "pop",
+   "to": 1.22
+  },
+  {
+   "at": 20.17,
+   "zoom": 1.0,
+   "move": "pop",
+   "to": 1.22
+  }
+ ],
+ "audio": {
+  "preset": "full"
+ },
+ "music": {
+  "track": 770,
+  "start": 0,
+  "bed": -30
+ },
+ "broll": [
+  {
+   "from": 7.63,
+   "to": 13.6,
+   "file": "../graphics/pack/VSL_16x9/Anim_Hook_One_Letter_One_Sale.mp4",
+   "graphic": true
+  },
+  {
+   "from": 22.39,
+   "to": 25.59,
+   "file": "../../2026-11-26_brand-reel-rebuild/raw/Pinned Instagram Post.mp4",
+   "start": 182.6,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "move": "none"
+  },
+  {
+   "from": 25.59,
+   "to": 29.39,
+   "file": "../graphics/pack/VSL_16x9/Anim_Deal_02_339-343_Commercial_Road.mp4",
+   "graphic": true
+  }
+ ],
+ "overlays": [
+  {
+   "from": 0.26,
+   "to": 3.36,
+   "file": "../graphics/pack/VSL_16x9/LT_02_Fabian_House.png",
+   "dy": -330
+  }
+ ],
+ "tail": [],
+ "outro": false,
+ "captions": "We sold | Fabian House | on Cannon Street Road | for [£4,775,000]. | Two shops | and [NINE FLATS]. | The owner | hadn't planned to sell | until they *replied* | to one of our letters. | If you own | a mixed-use building, | a block of flats | or a commercial property | in London | or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | we'd [SELL IT.] | Here's what | that looks like. | [339 TO 343] | Commercial Road. | [THREE SHOPS] | and eight flats. | Sold for [£3,600,000].",
+ "srt_terms": [
+  "Fabian House",
+  "Cannon Street Road",
+  "Calibre Acquire",
+  "Home Counties",
+  "Commercial Road",
+  "Roman Road",
+  "Mile End",
+  "Woodford Green",
+  "Deanswift",
+  "Deancross Street",
+  "VAT",
+  "EPC",
+  "For Sale",
+  "Instagram",
+  "London",
+  "Monday"
+ ]
+}
