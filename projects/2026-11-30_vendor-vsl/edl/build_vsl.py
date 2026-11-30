@@ -156,12 +156,13 @@ BROLL = {
            (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],    # 611 Roman Road
     "H2": [(488.40, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
 }
-# transparent overlays: (from, to, file[, dy]); LT_02 sits on the caption line, so it is lifted 230 px
+# transparent overlays: (from, to, file, {format: dy}); the pack's lower thirds and pointers sit on the caption
+# line, so they are lifted clear of it (on 4:5 the art is scaled to the width and sits below the captions)
 OVER = {
-    "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", -230)],
-    "T3": [(173.85, 177.0, G + "LT_01_Jake_Benson.png")],
-    "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png")],
-    "9B": [(1497.35, 1500.85, G + "Overlay_9B_Contact.png")],
+    "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", {"16x9": -230, "4x5": -310})],
+    "T3": [(173.85, 177.0, G + "LT_01_Jake_Benson.png", {"16x9": -60})],
+    "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png", {"16x9": -165})],
+    "9B": [(1497.35, 1500.85, G + "Overlay_9B_Contact.png", {"16x9": -150})],
 }
 TAIL = [{"file": G + "Anim_Proof_Roll_All_8_Sales.mp4", "dur": 13.8},
         {"file": G + "Anim_End_Card.mp4", "dur": 3.0}]
@@ -202,8 +203,8 @@ def build(name):
             broll.append({"from": m(a), "to": m(b), "file": f, "graphic": True})
         for a, b, f, st, fo in BROLL.get(blk, []):
             broll.append({"from": m(a), "to": m(b), "file": f, "start": st, "focus": fo, "move": "none"})
-        for a, b, f, *dy in OVER.get(blk, []):
-            overlays.append({"from": m(a), "to": m(b), "file": f, "dy": dy[0] if dy else 0})
+        for a, b, f, dy in OVER.get(blk, []):
+            overlays.append({"from": m(a), "to": m(b), "file": f, "dy": dy.get(cut.get("fmt", "16x9"), 0)})
     broll.sort(key=lambda x: x["from"])
     edl = {
         "title": f"Vendor VSL v3.1 ({name})",

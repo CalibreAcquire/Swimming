@@ -224,13 +224,13 @@
    "from": 28.21,
    "to": 31.36,
    "file": "../graphics/pack/VSL_16x9/LT_01_Jake_Benson.png",
-   "dy": 0
+   "dy": -60
   },
   {
    "from": 264.29,
    "to": 278.24,
    "file": "../graphics/pack/VSL_16x9/Overlay_9A_Request_Report.png",
-   "dy": 0
+   "dy": -165
   }
  ],
  "tail": [
