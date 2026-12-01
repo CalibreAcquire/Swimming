@@ -401,6 +401,46 @@ class Edit:
                         r[1] = new
         return res
 
+    def _restore_words(self, out, kept):
+        """A transcript word whose middle falls in a gap the edit drops is either a breath whisper
+        stretched a word over (drop it) or a soft word under the pause threshold ("A standard sale",
+        "I read every one", 1 Dec 2026: keep it). Breaths sit above the pause threshold (that's why
+        word timing kept them in); a soft word sits below it but above the room. So a dropped word
+        whose span is quiet (under 0.1 s at breath level, nothing louder than the threshold + 3 dB)
+        yet holds sound is put back, from just before that sound. Loud breaths stay out.
+        (Checking with whisper doesn't work: it fills in the missing "a" from context.)"""
+        db, thr = self._levels(self.cfg.get("silence_db"))
+        floor = float(np.percentile(db, 10))
+        lvl = lambda t: float(db[min(max(int(round(t * 100)), 0), len(db) - 1)])
+        cuts = self.cfg.get("cuts", [])
+        joins = self.cfg.get("joins", [])
+        res = [list(r) for r in out]
+        for n in range(len(res) - 1):
+            b0, a1 = res[n][1], res[n + 1][0]
+            if any(b0 - 0.02 <= j <= a1 + 0.02 for j in joins) or any(ca < a1 and cb > b0 for ca, cb in cuts):
+                continue  # a join between takes or a removed take
+            for w in kept:
+                if not b0 <= (w["s"] + w["e"]) / 2 <= a1:
+                    continue
+                lo = max(w["s"], b0)
+                ts = [lo + i / 100 for i in range(int((min(w["e"], a1 - 0.02) - lo) * 100))]  # the dropped part
+                if not ts:
+                    continue
+                breath = sum(lvl(t) > thr - 2 for t in ts) / 100  # seconds at breath level
+                loudest = max(lvl(t) for t in ts)
+                run, on = 0, None
+                for t in ts:
+                    run = run + 1 if lvl(t) > floor + 4 else 0
+                    if run >= 4:
+                        on = t - 0.04
+                        break
+                if on is not None and breath < 0.1 and loudest < thr + 3:  # quiet: keep it as filmed
+                    new = max(b0, snap(on - 0.05))
+                    print(f"edge: {a1:.2f} -> {new:.2f} (keeps the soft '{w['w']}')", file=sys.stderr)
+                    res[n + 1][0] = new
+                    break
+        return res
+
     def _in_silence(self, t):
         for a, b in self.silences:
             if a < t < b:
@@ -493,6 +533,7 @@ class Edit:
                 out.append([a, b])
         if c.get("silence_db") is not None and c.get("edge_snap", True):
             out = self._snap_edges(out, kept)
+            out = self._restore_words(out, kept)
         self.kept_words = kept
         if c.get("silence_db") is not None:  # sound left out between kept ranges, outside cuts
             for (_, b0), (a1, _) in zip(out, out[1:]):
