@@ -169,9 +169,9 @@ BROLL = {
 # transparent overlays: (from, to, file, {format: dy}); the pack's lower thirds and pointers sit on the caption
 # line, so they are lifted clear of it (on 4:5 the art is scaled to the width and sits below the captions)
 OVER = {
-    "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", {"16x9": -330, "4x5": 0})],
+    "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", {"16x9": -330, "4x5": -360})],
     "T3": [(173.85, 177.0, G + "LT_01_Jake_Benson.png", {"16x9": -330})],
-    "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png", {"16x9": -790})],  # top of frame
+    "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png", {"16x9": -790, "4x5": -1160})],  # top of frame
     "9B": [(1497.35, 1500.85, G + "Overlay_9B_Contact.png", {"16x9": -330})],
 }
 TAIL = [{"file": G + "Anim_Proof_Roll_All_8_Sales.mp4", "dur": 13.8},
@@ -271,12 +271,13 @@ CUTS = {
     "sample_g": dict(blocks=SAMPLE, tail=[], style="lux_serif", selects="sample"),
     "sample_h": dict(blocks=SAMPLE, tail=[], style="lux_light", selects="sample"),
     "sample_i": dict(blocks=SAMPLE, tail=[], style="lux_label", selects="sample"),
-    "page":     dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9A"], tail=TAIL),
-    "followup": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9B"], tail=TAIL),
-    "thankyou": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ"], tail=TAIL),
-    "ad_h1":    dict(blocks=["H1", "T2", "9A"], fmt="4x5", tail=TAIL[1:]),
-    "ad_h2":    dict(blocks=["H2", "T2", "9A"], fmt="4x5", tail=TAIL[1:]),
-    "ad_h3":    dict(blocks=["H3", "T2", "9A"], fmt="4x5", tail=TAIL[1:]),
+    # Jake chose sample H ("lux_light") on 1 Dec 2026
+    "page":     dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9A"], tail=TAIL, style="lux_light"),
+    "followup": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ", "9B"], tail=TAIL, style="lux_light"),
+    "thankyou": dict(blocks=["H1", "T2", "T3", "T4", "T5", "T6", "T7", "FAQ"], tail=TAIL, style="lux_light"),
+    "ad_h1":    dict(blocks=["H1", "T2", "9A"], fmt="4x5", tail=TAIL[1:], style="lux_light"),
+    "ad_h2":    dict(blocks=["H2", "T2", "9A"], fmt="4x5", tail=TAIL[1:], style="lux_light"),
+    "ad_h3":    dict(blocks=["H3", "T2", "9A"], fmt="4x5", tail=TAIL[1:], style="lux_light"),
 }
 
 
@@ -352,6 +353,7 @@ def build(name):
         "music": {"track": st.get("music", 770), "start": 0, "bed": -30},
         "broll": broll, "overlays": overlays, "tail": cut["tail"], "outro": False,
         "captions": caps, **st.get("edl", {}),
+        **({"caption_base": 1290} if cut.get("fmt") == "4x5" and "caption_base" in st.get("edl", {}) else {}),
         "srt_terms": ["Fabian House", "Cannon Street Road", "Calibre Acquire", "Home Counties", "Commercial Road",
                       "Roman Road", "Mile End", "Woodford Green", "Deanswift", "Deancross Street", "VAT", "EPC",
                       "For Sale", "Instagram", "London", "Monday"],

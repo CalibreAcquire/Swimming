@@ -1,5 +1,5 @@
 {
- "source": "../raw/C0411S03.MP4",
+ "source": "../raw/C0411.MP4",
  "transcript": "../transcript/phrases_large.json",
  "out": "../work/selects_ad_h1.mkv",
  "keep": [
@@ -23,5 +23,10 @@
    1334.25,
    "ending 9A, first read"
   ]
- ]
+ ],
+ "scale": [
+  2560,
+  1440
+ ],
+ "crf": 12
 }
