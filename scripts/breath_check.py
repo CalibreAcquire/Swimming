@@ -11,6 +11,11 @@ Prints, in output time:
   BREATH  non-speech stretches with --loud seconds or more of loud sound (12 dB over the room)
   WORD    kept words whose span starts 0.3 s or more before the voice (fix the word start and
           start the take just before the voice; check by re-transcribing from the new start)
+  INHALE  a cut that opens on breath: sound 10 dB over the room's floor before the voice starts
+          (the silence threshold sits above a quiet breath, so PAUSE/BREATH miss it; 1 Dec 2026)
+  CLIP    a cut that ends while the voice is still going (whisper ends words early, so "instruction"
+          lost its last syllable at word end + pad; 1 Dec 2026): move the cut to where the level
+          falls back to the room
 The VAD's onset is often 0.1-0.2 s late: a short BREATH right before a word is usually the word.
 """
 import argparse, json, os, subprocess, sys
@@ -80,6 +85,28 @@ def main():
         elif loud >= a.loud:
             print(f"BREATH  {fmt(i / 100)}  {d:.2f}s ({loud:.2f}s loud)  {where}")
         i = j
+    floor = float(np.percentile(db, 10))
+    lvl = lambda t: db[min(max(int(round(t * 100)), 0), len(db) - 1)]
+    segs = e.segments
+    for n, s in enumerate(segs):
+        # opening breath: from the cut to the voice, any stretch over floor + 10 dB
+        if n == 0 or abs(segs[n - 1]["b"] - s["a"]) > 0.02:
+            k = np.searchsorted(en, s["a"], side="right")
+            on = st[k] if k < len(st) else s["b"]
+            on = max(on, s["a"]) if not speech(s["a"]) else s["a"]
+            loud = sum(1 for i in range(int(s["a"] * 100), int(min(on, s["b"]) * 100)) if lvl(i / 100) > floor + 10) / 100
+            if loud >= 0.12:
+                print(f"INHALE  {fmt(e.out_time(s['a']))}  {loud:.2f}s of breath before the voice at {on:.2f}"
+                      f"  (cut at {s['a']:.2f})")
+        # clipped ending: voice still going in the 20 ms after the cut
+        if n == len(segs) - 1 or abs(segs[n + 1]["a"] - s["b"]) > 0.02:
+            after = max(lvl(s["b"] + d / 100) for d in range(0, 3))
+            if after > thr and speech(s["b"] + 0.02):
+                end = s["b"]
+                while end < s["b"] + 0.6 and lvl(end) > floor + 10:
+                    end += 0.01
+                print(f"CLIP    {fmt(e.out_time(s['b']))}  cut at {s['b']:.2f} with the voice at {after:.0f} dB"
+                      f" (threshold {thr:.0f}); sound runs on to {end:.2f}")
     for w in e.kept_words:
         seg = next((s for s in e.segments if s["a"] <= w["s"] < s["b"]), None)
         if not seg:

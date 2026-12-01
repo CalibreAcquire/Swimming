@@ -212,8 +212,12 @@ MARK = [("£4,775,000", "[£4,775,000]"), ("nine flats", "[NINE FLATS]"), ("repl
         ("all affect the price.", "all affect [THE PRICE.]"), ("| Just reply |", "| Just [REPLY] |")]
 
 
-def house(text):
+def house(text, keep_case=False):
+    """keep_case: brackets keep the script's own casing ("Home Counties", "a fee", "No.") instead of caps"""
+    import re as _re
     for a, b in MARK:
+        if keep_case:
+            b = _re.sub(r"\[([^\]]*)\]", lambda mo: "[" + a[a.lower().index(mo.group(1).lower()):][:len(mo.group(1))] + "]", b)
         text = text.replace(a, b)
     return text
 
@@ -339,10 +343,8 @@ def build(name):
                        not _re.search(r"\d", mo.group(1)) else mo.group(1)) + "*", house(caps))
     elif st["mark"] == "plain":
         pass
-    elif st["mark"] == "lux":  # key words keep their brackets (bigger serif), in sentence case
-        import re as _re
-        caps = _re.sub(r"\[([^\]]*)\]", lambda mo: "[" + _re.sub(r"\b[A-Z]{2,}\b", lambda w: w.group(0).lower(),
-                       mo.group(1)) + "]", house(caps))
+    elif st["mark"] == "lux":  # key words keep their brackets (bigger serif), in the script's own casing
+        caps = house(caps, keep_case=True)
     edl = {
         "title": f"Vendor VSL v3.1 ({name})",
         "source": spec["out"], "transcript": spec["out"] + ".json",
@@ -352,6 +354,7 @@ def build(name):
         "audio": {"preset": "full"},
         "music": {"track": st.get("music", 770), "start": 0, "bed": -30},
         "broll": broll, "overlays": overlays, "tail": cut["tail"], "outro": False,
+        "joins": [off for a, b, off, _ in mp[1:]],  # piece boundaries: edge snapping never runs past one
         "captions": caps, **st.get("edl", {}),
         **({"caption_base": 1290} if cut.get("fmt") == "4x5" and "caption_base" in st.get("edl", {}) else {}),
         "srt_terms": ["Fabian House", "Cannon Street Road", "Calibre Acquire", "Home Counties", "Commercial Road",

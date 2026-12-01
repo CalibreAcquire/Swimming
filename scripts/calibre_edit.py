@@ -294,7 +294,12 @@ class Edit:
             return True
         db, thr = self._levels(mode)
         seg = db[max(0, int(a * 100)):int(b * 100)]
-        return len(seg) == 0 or (seg > thr + 10).mean() < 0.35
+        if len(seg) == 0 or (seg > thr + 10).mean() < 0.35:
+            return True
+        # a loud breath fills the gap with sound but no voice (VAD): still a pause (1 Dec 2026)
+        if self.cfg.get("edge_snap", True):
+            return not any(x < b - 0.1 and y > a + 0.1 for x, y in self._vad())
+        return False
 
     def _speech(self, a, b):
         """True when [a, b] holds speech-level sound (only with measured levels)."""
@@ -304,6 +309,90 @@ class Edit:
         db, thr = self._levels(mode)
         seg = db[max(0, int(a * 100)):int(b * 100)]
         return len(seg) > 0 and (seg > thr + 14).sum() >= 8  # 80 ms above speech level
+
+    def _vad(self):
+        """Voice-activity spans (Silero, bundled with faster-whisper), cached in work/. Breaths
+        count as non-speech. Shared with breath_check.py (same cache)."""
+        work = os.path.join(self.dir, "..", "work")
+        cache = os.path.join(work if os.path.isdir(work) else os.path.dirname(self.src),
+                             os.path.basename(self.src) + ".vad.json")
+        if os.path.exists(cache):
+            return json.load(open(cache))
+        from faster_whisper.vad import get_speech_timestamps, VadOptions
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", self.src, "-ac", "1", "-ar", "16000",
+                              "-f", "s16le", "-"], capture_output=True).stdout
+        x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+        ts = get_speech_timestamps(x, VadOptions(threshold=0.5, min_silence_duration_ms=150,
+                                                 speech_pad_ms=30, min_speech_duration_ms=100))
+        sp = [(t["start"] / 16000, t["end"] / 16000) for t in ts]
+        json.dump(sp, open(cache, "w"))
+        return sp
+
+    def _snap_edges(self, out, kept):
+        """Move each cut onto the voice itself (1 Dec 2026: the Vendor VSL kept a heavy breath at
+        a take's start and clipped the end of "instruction"). Whisper stretches a take's first
+        word back over the breath before it and ends words early, and a quiet breath sits above
+        the pause threshold, so word times alone leave breaths in and clip tails.
+          start: if the stretch before the VAD's voice onset holds breath (8 dB over the room's
+                 floor), start 0.06 s before the voice (walked back over a soft consonant).
+          end:   if sound is still over the pause threshold - 2 dB after the cut, run on until it falls back,
+                 up to 0.35 s and no further than the VAD's speech span, never into the next kept
+                 word, a removed take or a "joins" point (selects piece boundaries).
+        "edge_snap": false in the EDL turns this off."""
+        db, thr = self._levels(self.cfg.get("silence_db"))
+        floor = float(np.percentile(db, 10))
+        lvl = lambda t: float(db[min(max(int(round(t * 100)), 0), len(db) - 1)])
+        sp = self._vad()
+        vst = np.array([a for a, _ in sp]); ven = np.array([b for _, b in sp])
+
+        voice = float(np.percentile(db, 90))  # typical speech level
+
+        joins = sorted(self.cfg.get("joins", []))
+        cuts = self.cfg.get("cuts", [])
+        starts = sorted(w["s"] for w in self.words)
+        res = [list(r) for r in out]
+        for n, r in enumerate(res):
+            a, b = r
+            if n == 0 or res[n - 1][1] < a - 0.001:
+                k = np.searchsorted(vst, a)  # the next VAD onset: the jump from breath to voice
+                if k < len(vst) and vst[k] < b and (k == 0 or ven[k - 1] < a + 0.1):
+                    on = vst[k]
+                    while on > vst[k] - 0.12 and lvl(on - 0.01) > voice - 12:  # onset of a soft consonant
+                        on -= 0.01
+                    new = snap(on - 0.05)
+                    if new > a + 0.04 and \
+                            sum(lvl(a + i / 100) > floor + 8 for i in range(int((new - a) * 100))) >= 8:
+                        print(f"edge: {a:.2f} -> {new:.2f} (breath before the voice)", file=sys.stderr)
+                        r[0] = new
+            if n == len(res) - 1 or res[n + 1][0] > b + 0.001:
+                k = np.searchsorted(ven, b - 0.05)  # the VAD span the cut ends in: stop with the voice
+                lim = min(b + 0.35, ven[k] + 0.04) if k < len(vst) and vst[k] < b else b
+                lim = min([lim] + [j for j in joins if j > b - 0.02] + [ca for ca, cb in cuts if ca > b - 0.02]
+                          + [s0 - 0.03 for s0 in starts if s0 > b - 0.02 and s0 > r[0]]
+                          + ([res[n + 1][0]] if n + 1 < len(res) else []))
+                # run on to the last sound before 60 ms of quiet (dips inside "Insta-gram"); a stop
+                # consonant's closure ("la-ter") can be 0.12 s of quiet before the rest of the word
+                e, t, quiet, found = b, b, 0, False
+                while t < lim and (quiet < 6 or (not found and t < b + 0.15)):
+                    if lvl(t) > thr - 2:  # the pause threshold: a tail of the word, not the room
+                        e, quiet, found = t + 0.01, 0, True
+                    else:
+                        quiet += 1
+                    t += 0.01
+                if found:
+                    e = round(min(e + 0.03, lim) * FPS) / FPS  # nearest frame: not into the next sound
+                if e > b + 0.03:  # sound right after the cut, inside the VAD's speech ("la-ter": 1 Dec 2026)
+                    print(f"edge: {b:.2f} -> {e:.2f} (voice still going at the cut)", file=sys.stderr)
+                    r[1] = e
+                else:  # a cut well after the voice has stopped keeps the breath that follows it
+                    k = np.searchsorted(ven, b, side="right") - 1
+                    if k >= 0 and ven[k] < b - 0.15 and not (k + 1 < len(vst) and vst[k + 1] < b) and \
+                            ven[k] > r[0] and sum(lvl(ven[k] + i / 100) > floor + 8
+                                                  for i in range(int((b - ven[k]) * 100))) >= 8:
+                        new = snap(ven[k] + 0.08, up=True)
+                        print(f"edge: {b:.2f} -> {new:.2f} (breath after the voice)", file=sys.stderr)
+                        r[1] = new
+        return res
 
     def _in_silence(self, t):
         for a, b in self.silences:
@@ -393,6 +482,8 @@ class Edit:
                 out[-1][1] = max(out[-1][1], b)
             elif b - a >= 0.2:
                 out.append([a, b])
+        if c.get("silence_db") is not None and c.get("edge_snap", True):
+            out = self._snap_edges(out, kept)
         self.kept_words = kept
         if c.get("silence_db") is not None:  # sound left out between kept ranges, outside cuts
             for (_, b0), (a1, _) in zip(out, out[1:]):
