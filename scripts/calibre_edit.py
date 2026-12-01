@@ -360,6 +360,13 @@ class Edit:
                     while on > vst[k] - 0.12 and lvl(on - 0.01) > voice - 12:  # onset of a soft consonant
                         on -= 0.01
                     new = snap(on - 0.05)
+                    # never past a whole word that ends before the voice onset: a soft "I" can sit
+                    # below breath level ("I read every one myself", 1 Dec 2026). A word whisper
+                    # stretched over the breath runs on into the voice, so it doesn't block.
+                    for w in kept:
+                        if a - 0.05 <= w["s"] and w["e"] < on - 0.02 and w["s"] < new:
+                            new = snap(max(a, w["s"] - 0.05))
+                            break
                     if new > a + 0.04 and \
                             sum(lvl(a + i / 100) > floor + 8 for i in range(int((new - a) * 100))) >= 8:
                         print(f"edge: {a:.2f} -> {new:.2f} (breath before the voice)", file=sys.stderr)
@@ -432,8 +439,10 @@ class Edit:
         for g in groups:
             s, e = g[0]["s"], g[-1]["e"]
             sil = self._in_silence(s)
-            if sil:
+            if sil and g[0]["e"] > sil[1] - 0.02:  # the word runs on past the quiet: whisper stretched it
                 s = sil[1]
+            elif sil:  # a whole word inside the quiet is a soft word ("I read...", 1 Dec 2026): keep it
+                pass
             else:  # whisper often starts a word late: begin where the silence before it ends
                 prev = [b for a, b in self.silences if b <= s and s - b < 0.35]
                 if prev:
