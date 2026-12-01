@@ -68,9 +68,19 @@ def main(spec_path):
                f"afade=t=in:d=0.01,afade=t=out:st={b - a - 0.01:.3f}:d=0.01[a{k}];")
     fc += "".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    # analysis caches belong to the file they were measured on: clear them, and write to a temporary
+    # name so nothing measures a half-written file (1 Dec 2026: a plan run mid-build cached voice
+    # detection for only the first 56 s, and the follow-up cut rendered from it)
+    for d in {os.path.dirname(out), os.path.normpath(os.path.join(os.path.dirname(out), "..", "work"))}:
+        for ext in (".levels.npy", ".silences.json", ".auto.silences.json", ".vad.json", ".restore.json"):
+            f = os.path.join(d, os.path.basename(out) + ext)
+            if os.path.exists(f):
+                os.remove(f)
+    part = out + ".part.mkv"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
                     "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", str(spec.get("crf", 10)), "-pix_fmt", "yuv420p",
-                    "-c:a", "pcm_s16le", "-ar", str(SR), out], check=True)
+                    "-c:a", "pcm_s16le", "-ar", str(SR), part], check=True)
+    os.replace(part, out)
 
     words = [w for s in json.load(open(p(spec["transcript"])))["segments"] for w in s["words"]]
     segs, mp, off = [], [], 0.0
