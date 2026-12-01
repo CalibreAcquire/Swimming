@@ -15,3 +15,6 @@ Not to the investor database (wrong side of the deal). Tracking: one tracked lin
 "Watched the video" box on the valuation form (script's editor notes).
 
 Captions are burned in on every cut (the video often autoplays muted).
+
+## monday.com
+Content & Filming (Master) item 3404069231 (created 1 Dec 2026, Status Edited, group Filmed — Needs Distribution).
