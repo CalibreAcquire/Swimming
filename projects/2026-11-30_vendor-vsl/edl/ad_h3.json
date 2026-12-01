@@ -3,27 +3,47 @@
  "source": "../work/selects_ad_h3.mkv",
  "transcript": "../work/selects_ad_h3.mkv.json",
  "format": "4x5",
- "look": "warm",
- "max_gap": 0.3,
+ "look": "house",
+ "max_gap": 0.4,
  "silence_db": "auto",
  "pad": [
   0.06,
   0.12
  ],
  "anchor": [
-  640,
-  260
+  1280,
+  520
  ],
  "zoom": {
   "wide": 1.0,
-  "tight": 1.12,
-  "every": 6.0
+  "tight": 1.06,
+  "every": 8.0
  },
+ "shots": [
+  {
+   "at": 0.46,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 11.46,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 28.44,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  }
+ ],
  "audio": {
   "preset": "full"
  },
  "music": {
-  "track": 443,
+  "track": 770,
   "start": 0,
   "bed": -30
  },
@@ -46,7 +66,7 @@
    "from": 30.89,
    "to": 44.84,
    "file": "../graphics/pack/VSL_16x9/Overlay_9A_Request_Report.png",
-   "dy": 0
+   "dy": -1160
   }
  ],
  "tail": [
@@ -56,7 +76,21 @@
   }
  ],
  "outro": false,
- "captions": "372 High Road | in Woodford Green, | a freehold opticians. | Sold for £410,000. | We sold it | as a going concern, | which saved the buyer | £82,000 in VAT. | If you own | a mixed-use building, | a block of flats | or a commercial property | in London | or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | we'd sell it. | I'll cover | who sees it first, | what it costs, | how quickly it sells | and the one thing | we don't do | to win your instruction. | If you'd like to know | what your building | is worth, | fill in the form | on this page, | and our team | will send you | a personalised report | within 48 hours. | There's no obligation, | and if you're not | ready to sell yet, | that's completely fine. | I read every one | myself, | and if you'd like | to talk it through, | now or later, | I'm happy to help.",
+ "captions": "[372] High Road | in Woodford Green, | a freehold opticians. | Sold for [£410,000]. | We sold it | as a going concern, | which saved the buyer | [£82,000] in VAT. | If you own | a mixed-use building, | a block of flats | or a commercial property | in London | or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | we'd [sell it.] | I'll cover | who sees it [first], | what it [costs], | how [quickly] it sells | and the [one thing] | we don't do | to win your instruction. | If you'd like to know | what your building | is worth, | [fill in the form] | on this page, | and our team | will send you | a personalised report | within [48 hours.] | There's [no obligation], | and if you're not | ready to sell yet, | that's *completely fine.* | I read every one | myself, | and if you'd like | to talk it through, | now or later, | I'm *happy to help.*",
+ "reveal": "phrase",
+ "caption_fade": true,
+ "key_colour": "white",
+ "caption_base": 1290,
+ "caption_map": {
+  "bold": "card_plain",
+  "italic": "italic",
+  "key": "card_italic"
+ },
+ "caption_sizes": {
+  "card_plain": 54,
+  "italic": 70,
+  "card_italic": 100
+ },
  "srt_terms": [
   "Fabian House",
   "Cannon Street Road",

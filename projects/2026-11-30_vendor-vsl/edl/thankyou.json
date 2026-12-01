@@ -3,8 +3,8 @@
  "source": "../work/selects_thankyou.mkv",
  "transcript": "../work/selects_thankyou.mkv.json",
  "format": "16x9",
- "look": "warm",
- "max_gap": 0.3,
+ "look": "house",
+ "max_gap": 0.4,
  "silence_db": "auto",
  "pad": [
   0.06,
@@ -16,14 +16,64 @@
  ],
  "zoom": {
   "wide": 1.0,
-  "tight": 1.12,
-  "every": 6.0
+  "tight": 1.06,
+  "every": 8.0
  },
+ "shots": [
+  {
+   "at": 0.31,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 11.3,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 28.26,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 40.13,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 61.04,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 69.15,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 96.4,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 161.83,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  }
+ ],
  "audio": {
   "preset": "full"
  },
  "music": {
-  "track": 443,
+  "track": 770,
   "start": 0,
   "bed": -30
  },
@@ -218,13 +268,13 @@
    "from": 0.26,
    "to": 3.36,
    "file": "../graphics/pack/VSL_16x9/LT_02_Fabian_House.png",
-   "dy": -230
+   "dy": -330
   },
   {
    "from": 28.21,
    "to": 31.36,
    "file": "../graphics/pack/VSL_16x9/LT_01_Jake_Benson.png",
-   "dy": -60
+   "dy": -330
   }
  ],
  "tail": [
@@ -238,7 +288,21 @@
   }
  ],
  "outro": false,
- "captions": "We sold | Fabian House | on Cannon Street Road | for £4,775,000. | Two shops | and nine flats. | The owner | hadn't planned to sell | until they replied | to one of our letters. | If you own | a mixed-use building, | a block of flats | or a commercial property | in London | or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | we'd sell it. | I'll cover | who sees it first, | what it costs, | how quickly it sells | and the one thing | we don't do | to win your instruction. | I'm Jake, | the founder | of Calibre Acquire. | We're based in London. | I've worked in property | for 14 years, | and we sell | mixed-use buildings, | blocks of flats | and commercial property, | often with the tenants | still in place. | Most owners | who get in touch | are on the fence. | Often the building's | in their own name | and taxed heavily, | or it's earning less | since mortgage rates | went up. | They want to know | what it's worth, | without it sitting | on the open market | for months | while the price | comes down. | It's a big decision, | and nobody knows | when the prices | will move, | so it helps | to know where you stand | before you decide | anything. | Our job | is to put your building | in front of buyers | who are ready to buy, | at a price | the evidence supports, | with as little | disruption | as possible. | Here's what | that looks like. | 339 to 343 | Commercial Road. | Three shops | and eight flats. | Sold for £3,600,000. | 611 Roman Road, | a former bank | in Mile End. | Sold for £1,200,000 | to a buyer | who found it | on Instagram. | 372 High Road | in Woodford Green, | a freehold opticians. | Sold for £410,000. | We sold it | as a going concern, | which saved the buyer | £82,000 in VAT. | Here's how it works. | First, | we value it | on the income, | the condition, | the location | and what similar buildings | have actually sold for. | If the evidence | doesn't support a number, | we won't quote it, | even if | another agent does. | That's the one thing | we won't do | to win an instruction. | Then you instruct us | online | and do a quick | identity check, | which the law requires. | We arrange the photos, | floorplan, | video and brochure, | all included, | and you approve them | before anyone | sees them. | Our registered buyers | get it first | for three weeks. | These are investors | who have already told us | exactly what they want. | If you'd rather | go straight | to the open market, | we can do that too. | If there's no offer | by then, | we go wider | with social media adverts, | letters to owners | of similar buildings | nearby, | the major | property platforms | and a relaunch | to our full database. | You get an update | every Monday | with viewings, | feedback | and the response | to our letters. | We check | every buyer's funding | before the offer | reaches you, | and once you | agree a sale, | we work with | both solicitors | through to completion. | You approve | the brochure | and decide on the offers. | We do the rest. | A few questions | come up | on almost every call. | Do I need the building | empty to sell it? | No. | A lot of what we sell | is let, | and plenty of buyers | prefer that, | because the income's | already there. | How quickly | can it sell? | It depends whether | speed or price | matters more to you. | The Deanswift, | a derelict pub | on Deancross Street, | was priced | to sell quickly, | and it exchanged | within a week | at £1,250,000. | This isn't typical, | and it usually means | accepting less. | A standard sale | takes four to eight weeks | to agree, | and completes | two to three months later. | What should I | tell my tenants? | We'd always suggest | being honest with them. | News of a sale | travels, | and it's better | they hear it from you. | You can always be frank | that whoever buys | the building | will most likely | want to keep them, | because a building | with good tenants | already in place | is what most buyers | are looking for. | We arrange | every viewing | around them. | What does it cost? | Our fee is paid | when the sale completes, | out of the proceeds | through your solicitor. | The only upfront costs | are the identity checks | and an EPC | if you need one, | and £180.75 | including VAT | for a For Sale board | if you'd like one. | If it doesn't sell, | you don't pay us a fee. | Am I tied in? | You can ask us | to stop marketing | at any time. | There's no | withdrawal fee. | Do you buy | buildings yourselves? | No, | we act for you, | the owner, | and our job | is to find you | the right buyer. | It's already | with another agent. | Can you help? | Just let us know | before you sign anything, | as you may well | still be tied to them, | and we'll work out | the best way | forward together. | What if I only want | to know what it's worth? | That's fine. | A lot of owners | start there, | and it doesn't | commit you | to anything. | Which areas | do you cover? | London | and the Home Counties.",
+ "captions": "We sold | Fabian House | on Cannon Street Road | for [£4,775,000]. | Two shops | and [nine flats]. | The owner | hadn't planned to sell | until they *replied* | to one of our letters. | If you own | a mixed-use building, | a block of flats | or a commercial property | in London | or the Home Counties, | and you're thinking | about selling, | now or later on, | this is how | we'd [sell it.] | I'll cover | who sees it [first], | what it [costs], | how [quickly] it sells | and the [one thing] | we don't do | to win your instruction. | I'm Jake, | the founder | of Calibre Acquire. | We're based in London. | I've worked in property | for [14 years], | and we sell | mixed-use buildings, | blocks of flats | and commercial property, | often with the *tenants* | still in place. | Most owners | who get in touch | are on the [fence]. | Often the building's | in their own name | and [taxed heavily], | or it's *earning less* | since mortgage rates | went up. | They want to know | what it's worth, | without it sitting | on the open market | for [months] | while the price | *comes down.* | It's a [big decision,] | and nobody knows | when the prices | will move, | so it helps | to know *where you stand* | before you decide | anything. | Our job | is to put your building | in front of buyers | who are [ready to buy,] | at a price | the [evidence] supports, | with as little | [disruption] | as possible. | Here's what | that looks like. | [339 to 343] | Commercial Road. | [three shops] | and eight flats. | Sold for [£3,600,000]. | [611] Roman Road, | a former *bank* | in Mile End. | Sold for [£1,200,000] | to a buyer | who found it | on [instagram.] | [372] High Road | in Woodford Green, | a freehold opticians. | Sold for [£410,000]. | We sold it | as a going concern, | which saved the buyer | [£82,000] in VAT. | Here's how it works. | [first,] | we value it | on the [income,] | the [condition,] | the [location] | and what similar buildings | have actually sold for. | If the evidence | doesn't support a number, | we [won'T] quote it, | even if | another agent does. | That's the [one thing] | we won't do | to win an instruction. | Then you instruct us | [online] | and do a quick | identity check, | which the law requires. | We arrange the photos, | floorplan, | video and brochure, | [all included,] | and you approve them | before anyone | sees them. | Our registered buyers | get it first | for [three weeks.] | These are investors | who have already told us | exactly what they want. | If you'd rather | go straight | to the open market, | we can do that too. | If there's no offer | by then, | we go [wider] | with social media adverts, | letters to owners | of similar buildings | nearby, | the major | property platforms | and a relaunch | to our full database. | You get an update | every [monday] | with viewings, | feedback | and the response | to our letters. | We check | every buyer's [funding] | before the offer | reaches you, | and once you | agree a sale, | we work with | both solicitors | through to [completion.] | You approve | the brochure | and decide on the offers. | We do [the rest.] | A few questions | come up | on almost every call. | Do I need the building | empty to sell it? | [no.] | A lot of what we sell | is [let,] | and plenty of buyers | prefer that, | because the income's | already there. | How quickly | can it sell? | It depends whether | [speed] or [price] | matters more to you. | The Deanswift, | a derelict pub | on Deancross Street, | was priced | to sell quickly, | and it exchanged | within [A week] | at [£1,250,000]. | This isn't typical, | and it usually means | *accepting less.* | A standard sale | takes [four to eight weeks] | to agree, | and completes | [two to three months] later. | What should I | tell my tenants? | We'd always suggest | being [honest] with them. | News of a sale | travels, | and it's better | they hear it from you. | You can always be frank | that whoever buys | the building | will most likely | want to [keep them,] | because a building | with good *tenants* | already in place | is what most buyers | are looking for. | We arrange | every viewing | around them. | What does it cost? | Our fee is paid | when the sale [completes,] | out of the proceeds | through your solicitor. | The only upfront costs | are the identity checks | and an EPC | if you need one, | and [£180.75] | including VAT | for a For Sale board | if you'd like one. | If it doesn't sell, | you don't pay us [A fee.] | Am I tied in? | You can ask us | to stop marketing | at [any time.] | There's no | [withdrawal fee.] | Do you buy | buildings yourselves? | No, | we act for you, | the owner, | and our job | is to find you | the [right buyer.] | It's already | with another agent. | Can you help? | Just let us know | before you [sign] anything, | as you may well | still be tied to them, | and we'll work out | the best way | forward together. | What if I only want | to know what it's worth? | That's [fine.] | A lot of owners | start there, | and it doesn't | commit you | to anything. | Which areas | do you cover? | [london] | and the [home counties.]",
+ "reveal": "phrase",
+ "caption_fade": true,
+ "key_colour": "white",
+ "caption_base": 1048,
+ "caption_map": {
+  "bold": "card_plain",
+  "italic": "italic",
+  "key": "card_italic"
+ },
+ "caption_sizes": {
+  "card_plain": 54,
+  "italic": 70,
+  "card_italic": 100
+ },
  "srt_terms": [
   "Fabian House",
   "Cannon Street Road",
