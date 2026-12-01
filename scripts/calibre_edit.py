@@ -481,6 +481,14 @@ class Edit:
             sil = self._in_silence(s)
             if sil and g[0]["e"] > sil[1] - 0.02:  # the word runs on past the quiet: whisper stretched it
                 s = sil[1]
+                # a quick word at speech level inside the end of the pause, too short to break it
+                # ("Woodford Green, a freehold", 70 ms at -21 dB, 1 Dec 2026): start at it
+                if c.get("silence_db") is not None:
+                    db, thr = self._levels(c["silence_db"])
+                    t0 = max(sil[0], sil[1] - 0.3)
+                    hot = [i / 100 for i in range(int(t0 * 100), int(sil[1] * 100)) if db[min(i, len(db) - 1)] > thr + 6]
+                    if len(hot) >= 4:
+                        s = hot[0] - 0.02
             elif sil:  # a whole word inside the quiet is a soft word ("I read...", 1 Dec 2026): keep it
                 pass
             else:  # whisper often starts a word late: begin where the silence before it ends
