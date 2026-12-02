@@ -44,3 +44,22 @@ Jake's OK; Jake to set them back to Restricted.
 - Contact sheets checked: FAQ cards, 9A "Request your valuation report below" pointer and 9B contact card clear of
   the captions, 4:5 framing keeps Jake centred, proof roll figures match the graphics pack, end card on every cut.
 - Content rules: no portal or company names, no fee, no "off-market" (not a listing video).
+
+## Final audit (1-2 Dec 2026), after Jake heard a breath and a clipped sentence in the first 30 s
+Found: a heavy breath at 0:10 (take started 0.7 s before the voice), "to win your instruction" losing its
+last syllable, "la-ter" clipped, eight more breaths at take starts, caption casing ("home counties", "A fee", "no").
+Fixed in the tools (calibre_edit edge snapping, soft words kept, quick "a" kept; selects.py cache safety) and
+in build_vsl.py (key words keep the script's casing). New checks: breath_check INHALE/CLIP, speech_check.
+v4 and v5 dropped soft words ("I read", "A standard sale"); v6 follow-up used a truncated VAD cache; all superseded.
+
+| Cut | File | Length | Loudness | Peak | Black | Breath/clip | Script match |
+|---|---|---|---|---|---|---|---|
+| Page | `exports/2026-11-30_vendor-vsl_page_v6.mp4` | 4:31 | -14.0 | -1.7 | 0 | clean | clean (whisper noise only) |
+| Follow-up | `exports/2026-11-30_vendor-vsl_followup_v7.mp4` | 4:28 | -14.1 | -1.7 | 0 | clean | clean |
+| Thank-you | `exports/2026-11-30_vendor-vsl_thankyou_v7.mp4` | 4:13 | -14.1 | -1.7 | 0 | clean | clean |
+| Ad H1 | `exports/2026-11-30_vendor-vsl_ad-h1_v6.mp4` | 0:44 | -14.0 | -1.9 | 0 | clean | clean |
+| Ad H2 | `exports/2026-11-30_vendor-vsl_ad-h2_v6.mp4` | 0:40 | -14.0 | -1.7 | 0 | clean | clean |
+| Ad H3 | `exports/2026-11-30_vendor-vsl_ad-h3_v7.mp4` | 0:44 | -14.1 | -1.9 | 0 | clean | clean |
+
+Every flagged script difference was re-listened in a short clip: the rest are whisper mishearings over music,
+Jake's own paraphrase ("I would always suggest"), or "an ongoing concern" (kept, Jake 30 Nov).
