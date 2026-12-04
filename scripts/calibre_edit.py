@@ -30,6 +30,8 @@ Edit file keys (times are SOURCE seconds unless noted):
                                "zoom": z, "move": "push"|"pull"|"pan"|"none", "dir": 1|-1}]  property footage / photos over the
                              talking head while he speaks (video: "start" into the clip; image:
                              slow push-in to "zoom")
+                             "side": true puts portrait footage beside him instead (full height on
+                             the right, Jake re-centred on the left, white hairline between)
                              "graphic": true marks a full-screen designed graphic (PNG or moving
                              MP4): fitted inside the frame on "pad" (default white), held on its last
                              frame if the line runs long, captions and watermark hidden while it shows
@@ -1291,6 +1293,14 @@ def broll_spans(edit):
     return spans
 
 
+SIDE_GAP = 4  # white hairline between the talking head and portrait B-roll
+
+
+def side_width(W, H):
+    """Width of a 9:16 panel at full frame height (even)."""
+    return 2 * round(H * 9 / 32)
+
+
 def render_broll(edit, i, a, dur, b, tmp, draft):
     """One B-roll insert rendered at the output size and frame rate.
     Video: cropped to fill the frame ("focus": [fx, fy] picks the area, 0-1).
@@ -1314,6 +1324,17 @@ def render_broll(edit, i, a, dur, b, tmp, draft):
             vf = f"fps={FPS},{fit},tpad=stop_mode=clone:stop_duration={dur + 1:.2f},format=yuv420p"
         run(cmd + ["-vf", vf, "-frames:v", str(n), "-c:v", "libx264",
                    "-preset", "ultrafast" if draft else "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", out])
+        return out
+    if b.get("side"):  # portrait footage beside the talking head: full height, nothing cropped off the top
+        pw = side_width(W, H)
+        vf = (f"scale={pw}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={pw}:{H}:(iw-{pw})*{fx}:(ih-{H})*{fy},fps={FPS},setsar=1,format=yuv420p")
+        cmd = ["ffmpeg", "-v", "error", "-y"] + ([] if src.lower().endswith(IMAGE_EXT) else
+                                                  ["-ss", str(b.get("start", 0))]) + ["-i", src, "-an"]
+        if src.lower().endswith(IMAGE_EXT):
+            cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", src]
+        run(cmd + ["-vf", vf, "-frames:v", str(n), "-c:v", "libx264", "-preset", "ultrafast" if draft else "veryfast",
+                   "-crf", "14", "-pix_fmt", "yuv420p", out])
         return out
     if src.lower().endswith(IMAGE_EXT):
         move = b.get("move", "push")
@@ -1397,7 +1418,17 @@ def render(edit_path, out, draft=False):
         wm, m = F["wm"], F["wm_margin"]
         # B-roll goes over the talking head, under captions, cards and logos
         fc, prev = "", "0:v"
-        for k, (a, dur, _) in enumerate(brolls):
+        for k, (a, dur, b) in enumerate(brolls):
+            if b.get("side"):  # Jake re-centred in the left panel, the portrait clip full height on the right
+                pw = side_width(W, H)
+                lw = W - pw - SIDE_GAP
+                fc += (f"[{prev}]split[bm{k}][bs{k}];"
+                       f"[bs{k}]trim=start={a:.3f}:duration={dur:.3f},setpts=PTS-STARTPTS,"
+                       f"crop={lw}:{H}:{(W - lw) // 2}:0,pad={W}:{H}:0:0:color=white[bl{k}];"
+                       f"[bl{k}][{5 + k}:v]overlay={W - pw}:0:eof_action=pass,setpts=PTS-STARTPTS+{a:.3f}/TB[br{k}];"
+                       f"[bm{k}][br{k}]overlay=0:0:eof_action=pass:enable='between(t,{a:.3f},{a + dur - 0.001:.3f})'[bv{k}];")
+                prev = f"bv{k}"
+                continue
             fc += (f"[{5 + k}:v]setpts=PTS-STARTPTS+{a:.3f}/TB[br{k}];"
                    f"[{prev}][br{k}]overlay=0:0:eof_action=pass:enable='between(t,{a:.3f},{a + dur - 0.001:.3f})'[bv{k}];")
             prev = f"bv{k}"

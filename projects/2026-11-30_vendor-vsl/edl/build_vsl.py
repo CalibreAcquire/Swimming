@@ -162,7 +162,8 @@ GFX = {
 # B-roll of the buildings as they're named: (from, to, file, start in clip, focus)
 BROLL = {
     "T6": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5]),   # 339-343 Commercial Road
-           (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],    # 611 Roman Road
+           (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.5], "side")],  # 611 Roman Road: portrait
+                                                                                       # drone, beside Jake (4 Dec)
     "H2": [(488.40, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
     "T6a": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5])],
 }
@@ -313,8 +314,9 @@ def build(name):
     for blk in blocks:
         for a, b, f in GFX.get(blk, []):
             broll.append({"from": m(a), "to": m(b), "file": f, "graphic": True})
-        for a, b, f, st, fo in BROLL.get(blk, []):
-            broll.append({"from": m(a), "to": m(b), "file": f, "start": st, "focus": fo, "move": "none"})
+        for a, b, f, st, fo, *opt in BROLL.get(blk, []):
+            broll.append({"from": m(a), "to": m(b), "file": f, "start": st, "focus": fo, "move": "none",
+                          **({"side": True} if "side" in opt and cut.get("fmt", "16x9") == "16x9" else {})})
         for a, b, f, dy in OVER.get(blk, []):
             overlays.append({"from": m(a), "to": m(b), "file": f, "dy": dy.get(cut.get("fmt", "16x9"), 0)})
     broll.sort(key=lambda x: x["from"])
