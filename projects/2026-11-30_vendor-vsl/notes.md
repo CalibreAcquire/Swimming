@@ -63,3 +63,19 @@ v4 and v5 dropped soft words ("I read", "A standard sale"); v6 follow-up used a 
 
 Every flagged script difference was re-listened in a short clip: the rest are whisper mishearings over music,
 Jake's own paraphrase ("I would always suggest"), or "an ongoing concern" (kept, Jake 30 Nov).
+
+## 4 Dec 2026: 611 Roman Road side by side (16:9 cuts)
+Jake: the Roman Road shot "only shows the top of one of the buildings": the drone clip is portrait (1080x1920) and was
+cropped to fill 16:9. Now shown beside him: Jake re-centred on the left, the clip full height on the right (608 px),
+white hairline between, captions centred under Jake (calibre_edit broll `"side": true`). The 4:5 ad H2 already shows
+the whole building and is unchanged. Selects rebuilt from the same specs (maps and transcripts identical) with the
+audited analysis caches restored, so every cut point is as audited.
+
+| Cut | File | Length | Loudness | Peak | Black |
+|---|---|---|---|---|---|
+| Page | `exports/2026-11-30_vendor-vsl_page_v7.mp4` | 4:31 | -14.0 | -1.7 | 0 |
+| Follow-up | `exports/2026-11-30_vendor-vsl_followup_v8.mp4` | 4:28 | -14.1 | -1.7 | 0 |
+| Thank-you | `exports/2026-11-30_vendor-vsl_thankyou_v8.mp4` | 4:13 | -14.1 | -1.7 | 0 |
+
+Same lengths and segment counts as the audited versions; split-screen frames checked on all three. Superseded:
+page_v6, followup_v7, thankyou_v7. Ads unchanged: ad-h1_v6, ad-h2_v6, ad-h3_v7.
