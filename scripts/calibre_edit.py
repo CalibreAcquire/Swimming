@@ -1301,6 +1301,25 @@ def side_width(W, H):
     return 2 * round(H * 9 / 32)
 
 
+def side_captions(caps, sides, W, H):
+    """Move caption events that start during a side-by-side span to the centre of Jake's panel."""
+    cx = (W - side_width(W, H) - SIDE_GAP) / 2
+
+    def secs(t):
+        h, m, x = t.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(x)
+
+    out = []
+    for ln in caps.splitlines(keepends=True):
+        f = ln.split(",", 9)
+        if ln.startswith("Dialogue:") and any(a - 0.05 <= secs(f[1]) < b for a, b in sides):
+            ln = re.sub(r"\\pos\(([\d.]+),", lambda mo: f"\\pos({cx:.0f},", ln)
+            ln = re.sub(r"\\move\(([\d.]+),([\d.]+),([\d.]+),",
+                        lambda mo: f"\\move({cx:.0f},{mo.group(2)},{cx:.0f},", ln)
+        out.append(ln)
+    return "".join(out)
+
+
 def render_broll(edit, i, a, dur, b, tmp, draft):
     """One B-roll insert rendered at the output size and frame rate.
     Video: cropped to fill the frame ("focus": [fx, fy] picks the area, 0-1).
@@ -1405,7 +1424,11 @@ def render(edit_path, out, draft=False):
         ti = edit.cfg.get("title_card")
         gspans = [(a, a + d) for a, d, b in brolls if b.get("graphic")]
         hide = [(a, b) for a, b, _ in spans] + gspans + ([(0, ti.get("dur", 3.0))] if ti else [])
-        open(ass, "w").write(ass_header(F["W"], F["H"]) + caption_events(edit, hide) + cards + title_events(edit))
+        caps = caption_events(edit, hide)
+        sides = [(a, a + d) for a, d, b in brolls if b.get("side")]
+        if sides:  # captions centred under Jake's panel while portrait B-roll sits beside him
+            caps = side_captions(caps, sides, F["W"], F["H"])
+        open(ass, "w").write(ass_header(F["W"], F["H"]) + caps + cards + title_events(edit))
         shutil.copy(ass, os.path.splitext(out)[0] + ".ass")
 
         def when(style=None):
