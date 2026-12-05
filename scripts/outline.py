@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Draw the property outline on footage: a white line around the building that follows it as the
+camera moves (the look of the outlined drone shots Jake already uses: bright white stroke, soft glow,
+drawn on at the start of the shot).
+
+    outline.py track <spec.json>     follow the outline through the shot -> track (saved in the spec's folder)
+    outline.py render <spec.json>    draw it -> spec["out"] (and a check sheet next to it)
+    outline.py grid <video> <t> <out.jpg> [x0 y0 x1 y1]   gridded still for picking the corner points
+
+Spec (one per outlined shot; keep it in brand/outlines/ so every future video can reuse it):
+  {
+    "name": "fieldgate-street",                       # what the shot shows
+    "source": "projects/.../raw/Fieldgate Road Drone video.mov",   # repo-relative
+    "start": 17.0, "end": 20.0,                       # the shot (one camera move, no cuts inside)
+    "ref": 17.2,                                      # frame the points were picked on
+    "points": [[x, y], ...],                          # corners in source pixels, in order round the building
+    "width": 16, "glow": 34,                          # stroke and glow at 1080 wide (scaled to the source)
+    "draw_on": 0.8,                                   # seconds to draw the line on (0: there from the start)
+    "out": "brand/outlines/clips/fieldgate-street.mp4"
+  }
+
+Tracking: features on and around the building (Shi-Tomasi corners, pyramidal Lucas-Kanade, checked
+forwards and backwards) give one homography per frame for the building; each corner is then nudged by
+the local motion of the features near it, so parallax between the roof and the front doesn't pull the
+line off. Tracked outwards from the reference frame in both directions. Read the check sheet before
+using a clip: the line must sit on the building edges at the start, middle and end of the shot.
+"""
+import json, os, subprocess, sys
+
+import cv2
+import numpy as np
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def rp(p):
+    return p if os.path.isabs(p) else os.path.join(REPO, p)
+
+
+def probe(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height,r_frame_rate", "-of", "csv=p=0", path],
+                       capture_output=True, text=True, check=True).stdout.strip().split(",")
+    n, d = r[2].split("/")
+    return int(r[0]), int(r[1]), float(n) / float(d)
+
+
+def frames(path, start, end, W, H):
+    """Decoded frames (BGR) of [start, end) as a list."""
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", path, "-t", f"{end - start:.3f}",
+                          "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    out, size = [], W * H * 3
+    while True:
+        b = p.stdout.read(size)
+        if len(b) < size:
+            break
+        out.append(np.frombuffer(b, np.uint8).reshape(H, W, 3))
+    p.wait()
+    return out
+
+
+def region_mask(poly, shape, grow=0.25):
+    """The building and a margin round it: where features count."""
+    m = np.zeros(shape[:2], np.uint8)
+    c = poly.mean(0)
+    big = c + (poly - c) * (1 + grow)
+    cv2.fillPoly(m, [big.astype(np.int32)], 255)
+    return m
+
+
+def step(g0, g1, poly):
+    """Move the outline from frame g0 to g1 (greyscale)."""
+    m = region_mask(poly, g0.shape)
+    p0 = cv2.goodFeaturesToTrack(g0, 1500, 0.005, 6, mask=m, blockSize=7)
+    if p0 is None or len(p0) < 12:
+        return poly, 0
+    lk = dict(winSize=(31, 31), maxLevel=4, criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 30, 0.01))
+    p1, s1, _ = cv2.calcOpticalFlowPyrLK(g0, g1, p0, None, **lk)
+    pb, s2, _ = cv2.calcOpticalFlowPyrLK(g1, g0, p1, None, **lk)
+    ok = (s1[:, 0] == 1) & (s2[:, 0] == 1) & (np.linalg.norm((p0 - pb)[:, 0], axis=1) < 0.7)
+    a, b = p0[ok, 0], p1[ok, 0]
+    if len(a) < 12:
+        return poly, len(a)
+    Hm, inl = cv2.findHomography(a, b, cv2.RANSAC, 2.0)
+    if Hm is None:
+        return poly, len(a)
+    moved = cv2.perspectiveTransform(poly.reshape(-1, 1, 2), Hm).reshape(-1, 2)
+    # local correction: what the homography misses near each corner (parallax), from the nearest features
+    pred = cv2.perspectiveTransform(a.reshape(-1, 1, 2), Hm).reshape(-1, 2)
+    res = b - pred
+    good = np.linalg.norm(res, axis=1) < 6
+    a2, res2 = a[good], res[good]
+    out = moved.copy()
+    if len(a2) >= 8:
+        diag = np.hypot(*g0.shape[:2][::-1])
+        R = 0.08 * diag
+        for i, v in enumerate(poly):
+            d = np.linalg.norm(a2 - v, axis=1)
+            near = d < R
+            if near.sum() >= 5:
+                w = np.exp(-(d[near] / (R / 2)) ** 2)
+                out[i] += (res2[near] * w[:, None]).sum(0) / w.sum()
+    return out, int(inl.sum())
+
+
+def track(spec_path):
+    spec = json.load(open(spec_path))
+    src = rp(spec["source"])
+    W, H, fps = probe(src)
+    fr = frames(src, spec["start"], spec["end"], W, H)
+    g = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in fr]
+    r = min(len(g) - 1, max(0, round((spec["ref"] - spec["start"]) * fps)))
+    polys = [None] * len(g)
+    polys[r] = np.array(spec["points"], np.float32)
+    support = [0] * len(g)
+    for i in range(r + 1, len(g)):
+        polys[i], support[i] = step(g[i - 1], g[i], polys[i - 1])
+    for i in range(r - 1, -1, -1):
+        polys[i], support[i] = step(g[i + 1], g[i], polys[i + 1])
+    # light smoothing over time (removes sub-pixel shimmer, keeps the move)
+    P = np.stack(polys)
+    k = np.array([1, 2, 3, 2, 1], np.float32) / 9
+    Ps = P.copy()
+    for t in range(len(P)):
+        idx = np.clip(np.arange(t - 2, t + 3), 0, len(P) - 1)
+        Ps[t] = (P[idx] * k[:, None, None]).sum(0)
+    out = os.path.splitext(spec_path)[0] + ".track.json"
+    json.dump({"fps": fps, "size": [W, H], "start": spec["start"], "ref_frame": r,
+               "polys": np.round(Ps, 2).tolist(), "support": support}, open(out, "w"))
+    weak = [i for i, s in enumerate(support) if i != r and s < 40]
+    print(f"tracked {len(g)} frames at {fps:g} fps, ref frame {r}; weakest support {min(s for i, s in enumerate(support) if i != r)}"
+          + (f"; CHECK frames {weak[:10]}" if weak else ""))
+    return out
+
+
+def draw(frame, poly, frac, width, glow):
+    """White outline with a soft glow, drawn on to 'frac' of its length."""
+    pts = np.vstack([poly, poly[:1]])
+    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
+    total, want = seg.sum(), seg.sum() * frac
+    path, acc = [pts[0]], 0.0
+    for i, L in enumerate(seg):
+        if acc + L >= want:
+            path.append(pts[i] + (pts[i + 1] - pts[i]) * ((want - acc) / max(L, 1e-6)))
+            break
+        path.append(pts[i + 1])
+        acc += L
+    if frac <= 0 or len(path) < 2:
+        return frame
+    S = 4  # sub-pixel precision for cv2's fixed-point drawing
+    line = np.zeros(frame.shape[:2], np.uint8)
+    pl = (np.array(path) * S).astype(np.int32).reshape(-1, 1, 2)
+    cv2.polylines(line, [pl], frac >= 1, 255, width, cv2.LINE_AA, shift=2)
+    halo = cv2.GaussianBlur(line, (0, 0), glow / 2.5).astype(np.float32) / 255
+    halo = np.clip(halo * 1.6, 0, 1) * 0.55
+    core = line.astype(np.float32) / 255
+    # a faint dark edge under the glow keeps the line readable on pale walls
+    shade = np.clip(cv2.GaussianBlur(line, (0, 0), width * 0.9).astype(np.float32) / 255 * 1.4, 0, 1) * 0.22
+    f = frame.astype(np.float32)
+    f *= (1 - shade)[..., None]
+    a = np.maximum(core, halo)[..., None]
+    f = f * (1 - a) + 255 * a
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+
+def render(spec_path):
+    spec = json.load(open(spec_path))
+    tp = os.path.splitext(spec_path)[0] + ".track.json"
+    if not os.path.exists(tp):
+        track(spec_path)
+    tr = json.load(open(tp))
+    src = rp(spec["source"])
+    W, H, fps = probe(src)
+    fr = frames(src, spec["start"], spec["end"], W, H)
+    k = W / 1080
+    width = max(2, round(spec.get("width", 16) * k))
+    glow = spec.get("glow", 34) * k
+    don = spec.get("draw_on", 0.8)
+    out = rp(spec["out"])
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+                            "-r", f"{fps:g}", "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "14",
+                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    sheet = []
+    n = min(len(fr), len(tr["polys"]))
+    for i in range(n):
+        t = i / fps
+        frac = 1.0 if don <= 0 else min(1.0, t / don)
+        frac = frac * frac * (3 - 2 * frac)  # eased
+        img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow)
+        enc.stdin.write(img.tobytes())
+        if i in (min(n - 1, round(don * fps) + 1), n // 2, n - 1):
+            sheet.append(cv2.resize(img, (W * 600 // H, 600)))
+    enc.stdin.close()
+    enc.wait()
+    cv2.imwrite(os.path.splitext(out)[0] + "_check.jpg", np.hstack(sheet))
+    print(f"rendered {out}  {n / fps:.2f}s  check sheet {os.path.splitext(out)[0]}_check.jpg")
+
+
+def grid(video, t, out, crop=None):
+    W, H, _ = probe(video)
+    f = frames(video, float(t), float(t) + 0.1, W, H)[0].copy()
+    x0, y0, x1, y1 = crop or (0, 0, W, H)
+    c = f[y0:y1, x0:x1].copy()
+    for x in range((x0 // 50 + 1) * 50, x1, 50):
+        cv2.line(c, (x - x0, 0), (x - x0, y1 - y0), (0, 0, 255) if x % 100 == 0 else (150, 150, 255), 1)
+        if x % 100 == 0:
+            cv2.putText(c, str(x), (x - x0 + 2, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 255), 2)
+    for y in range((y0 // 50 + 1) * 50, y1, 50):
+        cv2.line(c, (0, y - y0), (x1 - x0, y - y0), (0, 0, 255) if y % 100 == 0 else (150, 150, 255), 1)
+        if y % 100 == 0:
+            cv2.putText(c, str(y), (2, y - y0 - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 255), 2)
+    cv2.imwrite(out, c)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "track":
+        track(sys.argv[2])
+    elif cmd == "render":
+        render(sys.argv[2])
+    elif cmd == "grid":
+        grid(sys.argv[2], sys.argv[3], sys.argv[4], [int(v) for v in sys.argv[5:9]] if len(sys.argv) > 8 else None)
+    else:
+        print(__doc__)

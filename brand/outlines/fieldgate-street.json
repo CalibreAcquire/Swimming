@@ -1,0 +1,53 @@
+{
+ "name": "fieldgate-street",
+ "source": "projects/2026-11-26_brand-reel-rebuild/raw/Fieldgate Road Drone video.mov",
+ "start": 17.21,
+ "end": 19.92,
+ "ref": 17.25,
+ "points": [
+  [
+   372,
+   1068
+  ],
+  [
+   372,
+   977
+  ],
+  [
+   345,
+   972
+  ],
+  [
+   342,
+   836
+  ],
+  [
+   852,
+   758
+  ],
+  [
+   852,
+   868
+  ],
+  [
+   962,
+   893
+  ],
+  [
+   897,
+   1585
+  ],
+  [
+   460,
+   1785
+  ],
+  [
+   455,
+   1088
+  ]
+ ],
+ "width": 16,
+ "glow": 34,
+ "draw_on": 0.8,
+ "out": "brand/outlines/clips/fieldgate-street.mp4"
+}
