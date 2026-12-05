@@ -48,7 +48,7 @@
    "out": "brand/outlines/clips/479-hornsey-road.mp4"
   },
   {
-   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_16x9_v1.mp4",
+   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_16x9_v2.mp4",
    "size": [
     1920,
     1080
@@ -77,7 +77,7 @@
    ]
   },
   {
-   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v1.mp4",
+   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v2.mp4",
    "crop": [
     1148,
     0,
@@ -113,5 +113,9 @@
     }
    ]
   }
- ]
+ ],
+ "grade": {
+  "saturation": 0.72,
+  "contrast": 0.94
+ }
 }

@@ -21,6 +21,7 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "draw_on": 1.5,                                   # seconds to draw the line on (0: there from the start)
     "out": "brand/outlines/clips/fieldgate-street.mp4",
     "fps": 30,                                        # optional: read the shot at this rate (60 fps 4K)
+    "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
     "variants": [                                     # optional: several files from one track, e.g.
       {"out": "....mp4",                              # a 16:9 master and a 9:16 reel crop, each with its
        "crop": [x, y, w, h], "size": [1080, 1920],    # own on-screen text (pos = centre, 0-1 of the frame;
@@ -320,10 +321,18 @@ def render(spec_path):
     sheet = [[] for _ in variants]
     corner_rows = []
     n = min(len(fr), len(tr["polys"]))
+    gr = spec.get("grade", {})
+    sat, con = gr.get("saturation", 1.0), gr.get("contrast", 1.0)
     for i in range(n):
         t = i / fps
         frac = 1.0 if don <= 0 else min(1.0, t / don)
         frac = frac * frac * (3 - 2 * frac)  # eased
+        if sat != 1.0 or con != 1.0:  # footage only: the line and text stay pure white
+            f = fr[i].astype(np.float32)
+            L = (0.114 * f[..., 0] + 0.587 * f[..., 1] + 0.299 * f[..., 2])[..., None]
+            f = L + sat * (f - L)
+            f = 128 + con * (f - 128)
+            fr[i] = np.clip(f, 0, 255).astype(np.uint8)
         img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow, dim, gamt)
         if i in (0, n // 2, n - 1):
             corner_rows.append(corner_strip(img, np.array(tr["polys"][i], np.float32)))

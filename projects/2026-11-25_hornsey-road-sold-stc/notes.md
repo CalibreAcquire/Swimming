@@ -18,5 +18,6 @@ Copy: publish/copy.md (facts from the 479 Hornsey Road check sheet: shop + three
 
 ## Outlined clip with status text (5 Dec 2026)
 - `scripts/outline.py render brand/outlines/479-hornsey-road.json`: gimbal shot DJI_124208, 0-5.5 s (ends before a car crosses the shopfront), front elevation outlined, outside darkened. Text (Jake): "SOLD STC" 0.6-2.8 s, then "AGREED OFF MARKET" 3.1-5.35 s, Montserrat SemiBold spaced caps, fade and rise.
+- v2 (Jake: colours too vibrant): grade saturation 0.72, contrast 0.94 on the footage (spec "grade"). Jake is working from the 16:9; the 9:16 crop magnifies the handheld shake.
 - exports/2026-11-25_hornsey-road_agreed-outline_16x9_v1.mp4 (1920x1080, text right of the building) and _9x16_v1.mp4 (1080x1920 crop on the building, text over the upper brick floors on a soft dark band). Silent: B-roll for an edit or a reel with music.
 - "Off market" in a sold announcement: section 8 bars it in listing videos (for sale); this is a completed-deal status, written as Jake asked.
