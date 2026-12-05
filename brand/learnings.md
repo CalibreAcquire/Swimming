@@ -130,5 +130,7 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 - Outline the whole building, front and back (rear roof edge and rear walls), not only the front elevation.
 - Line drawn on slowly (1.5 s, 5 Dec).
 - Status text on an outline ("SOLD STC" then "AGREED OFF MARKET") is NOT a standing rule: only for properties that are sold STC and agreed off market. Ask Jake each time whether a video gets status text, and which words (5 Dec 2026).
+- On-screen text style (5 Dec): centred on the building, no glow or shadow, letters close together. Over a light wall use near-black (#111); white only where the background is dark.
+- Handheld footage for reels: stabilise it (outline.py `"stabilise": "perspective"`); the 9:16 crop magnifies shake.
 - Be cautious with the line: every corner exactly on the building's corner, down to the street (5 Dec: the bottom-left corner sat on top of the plinth). Read the _corners.jpg close-ups for every outline before sending.
 - Thin line (thinner again, 5 Dec: 5 px at 1080 wide) with little glow, and darken the footage outside the line. `scripts/outline.py` defaults do this.
