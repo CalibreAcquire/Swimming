@@ -17,3 +17,4 @@ brand/outros/cache/
 *.part
 projects/*/graphics/pack/
 projects/*/exports/**/*.ass
+projects/*/graphics/ig_ad/*.mp4
