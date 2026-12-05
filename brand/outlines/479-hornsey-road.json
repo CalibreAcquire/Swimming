@@ -77,12 +77,12 @@
    ]
   },
   {
-   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v2.mp4",
+   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v3.mp4",
    "crop": [
-    1148,
-    0,
-    1215,
-    2160
+    1165,
+    30,
+    1181,
+    2100
    ],
    "size": [
     1080,
@@ -111,7 +111,8 @@
      "size": 54,
      "backing": 0.5
     }
-   ]
+   ],
+   "stabilise": true
   }
  ],
  "grade": {

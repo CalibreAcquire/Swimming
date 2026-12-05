@@ -25,7 +25,9 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "variants": [                                     # optional: several files from one track, e.g.
       {"out": "....mp4",                              # a 16:9 master and a 9:16 reel crop, each with its
        "crop": [x, y, w, h], "size": [1080, 1920],    # own on-screen text (pos = centre, 0-1 of the frame;
-       "texts": [{"text": "SOLD STC", "from": 0.5, "to": 3.0, "pos": [0.5, 0.36], "size": 64}]}
+       "texts": [{"text": "SOLD STC", "from": 0.5, "to": 3.0, "pos": [0.5, 0.36], "size": 64}],
+       "stabilise": true}                             # optional: lock the building still (handheld shots;
+                                                      # leave a margin in the crop for the shake)
     ]                                                 # size in px at 1080; fades and rises in, fades out)
   }
 
@@ -321,6 +323,23 @@ def render(spec_path):
     sheet = [[] for _ in variants]
     corner_rows = []
     n = min(len(fr), len(tr["polys"]))
+    stab = None
+    if any(v.get("stabilise") for v in variants):
+        # per-frame similarity (outline -> reference outline), its parameters smoothed over time so
+        # tracking noise can't add jitter of its own
+        ref = np.array(tr["polys"][tr["ref_frame"]], np.float32)
+        prm = []
+        for i in range(n):
+            M, _ = cv2.estimateAffinePartial2D(np.array(tr["polys"][i], np.float32), ref)
+            prm.append([M[0, 2], M[1, 2], np.arctan2(M[1, 0], M[0, 0]), np.hypot(M[0, 0], M[1, 0])])
+        prm = np.array(prm)
+        sm = np.empty_like(prm)
+        for c in range(4):
+            med = np.array([np.median(prm[max(0, i - 3):i + 4, c]) for i in range(n)])
+            sm[:, c] = cv2.GaussianBlur(med.reshape(-1, 1).astype(np.float64), (1, 0), 2.5,
+                                        borderType=cv2.BORDER_REPLICATE).ravel()
+        stab = [np.array([[sc * np.cos(an), -sc * np.sin(an), tx], [sc * np.sin(an), sc * np.cos(an), ty]])
+                for tx, ty, an, sc in sm]
     gr = spec.get("grade", {})
     sat, con = gr.get("saturation", 1.0), gr.get("contrast", 1.0)
     for i in range(n):
@@ -338,7 +357,13 @@ def render(spec_path):
             corner_rows.append(corner_strip(img, np.array(tr["polys"][i], np.float32)))
         for j, v in enumerate(variants):
             x0, y0, cw, ch, Wo, Ho = v["_geom"]
-            o = img[y0:y0 + ch, x0:x0 + cw]
+            src_img = img
+            if v.get("stabilise"):  # hold the building where it is in the reference frame (tripod-steady):
+                # a similarity transform from this frame's outline to the reference outline; crop
+                # inside the frame so the moved edges never show
+                M = stab[i]
+                src_img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            o = src_img[y0:y0 + ch, x0:x0 + cw]
             if (Wo, Ho) != (cw, ch):
                 o = cv2.resize(o, (Wo, Ho), interpolation=cv2.INTER_AREA)
             if layers[j]:
