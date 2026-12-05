@@ -20,7 +20,12 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "dim": 0.5,                                       # darken everything outside the building (0: off)
     "draw_on": 1.5,                                   # seconds to draw the line on (0: there from the start)
     "out": "brand/outlines/clips/fieldgate-street.mp4",
-    "fps": 30                                          # optional: read the shot at this rate (60 fps 4K)
+    "fps": 30,                                        # optional: read the shot at this rate (60 fps 4K)
+    "variants": [                                     # optional: several files from one track, e.g.
+      {"out": "....mp4",                              # a 16:9 master and a 9:16 reel crop, each with its
+       "crop": [x, y, w, h], "size": [1080, 1920],    # own on-screen text (pos = centre, 0-1 of the frame;
+       "texts": [{"text": "SOLD STC", "from": 0.5, "to": 3.0, "pos": [0.5, 0.36], "size": 64}]}
+    ]                                                 # size in px at 1080; fades and rises in, fades out)
   }
 
 Tracking: features on and around the building (Shi-Tomasi corners, pyramidal Lucas-Kanade, checked
@@ -249,7 +254,42 @@ def corner_strip(img, poly, half=70, size=150):
     return np.hstack(tiles + [np.zeros((size, size * (len(poly) - len(tiles)), 3), np.uint8)] if len(tiles) < len(poly) else tiles)
 
 
+def text_layer(t, Wo, Ho):
+    """One line of on-screen text as an RGBA layer at the output size (white, spaced caps, soft shadow)."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    k = min(Wo, Ho) / 1080
+    f = ImageFont.truetype(os.path.join(REPO, "brand", "fonts", t.get("font", "Montserrat-600.ttf")),
+                           round(t.get("size", 64) * k))
+    sp = t.get("spacing", 0.18) * f.size
+    txt = t["text"]
+    d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
+    widths = [d0.textlength(ch, font=f) for ch in txt]
+    tw = sum(widths) + sp * (len(txt) - 1)
+    asc, desc = f.getmetrics()
+    x0 = t["pos"][0] * Wo - tw / 2
+    y0 = t["pos"][1] * Ho - (asc + desc) / 2
+    im = Image.new("RGBA", (Wo, Ho), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x = x0
+    for ch, w in zip(txt, widths):
+        d.text((x, y0), ch, font=f, fill=(255, 255, 255, 255))
+        x += w + sp
+    a = np.array(im)[..., 3].astype(np.float32) / 255
+    sh = np.array(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10 * k)),
+                  np.float32) / 255 * 0.55
+    if t.get("backing"):  # soft dark band behind the words, for text over a busy facade
+        b = Image.new("L", (Wo, Ho), 0)
+        px, py = 0.9 * f.size, 0.75 * f.size
+        ImageDraw.Draw(b).rectangle([x0 - px, y0 - py * 0.4, x0 + tw + px, y0 + asc + desc + py * 0.4], fill=255)
+        b = np.array(b.filter(ImageFilter.GaussianBlur(0.7 * f.size)), np.float32) / 255 * t["backing"]
+        sh = np.maximum(sh, b)
+    if x0 < 0 or x0 + tw > Wo:
+        print(f"WARNING: '{txt}' runs off the frame ({x0:.0f} to {x0 + tw:.0f} of {Wo})")
+    return a, sh
+
+
 def render(spec_path):
+    """Draw the outline, then write each variant (crop / size / on-screen text) the spec asks for."""
     spec = json.load(open(spec_path))
     tp = os.path.splitext(spec_path)[0] + ".track.json"
     if not os.path.exists(tp):
@@ -264,28 +304,62 @@ def render(spec_path):
     glow = spec.get("glow", 10) * k
     dim, gamt = spec.get("dim", 0.5), spec.get("glow_amount", 0.35)
     don = spec.get("draw_on", 1.5)
-    out = rp(spec["out"])
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                            "-r", f"{fps:g}", "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "14",
-                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    sheet, corner_rows = [], []
+    variants = spec.get("variants") or [{"out": spec["out"]}]
+    encs, layers = [], []
+    for v in variants:
+        x0, y0, cw, ch = v.get("crop", [0, 0, W, H])
+        Wo, Ho = v.get("size", [cw, ch])
+        v["_geom"] = (x0, y0, cw, ch, Wo, Ho)
+        out = rp(v["out"])
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        encs.append(subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
+                                      "-s", f"{Wo}x{Ho}", "-r", f"{fps:g}", "-i", "-", "-c:v", "libx264",
+                                      "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p",
+                                      "-movflags", "+faststart", out], stdin=subprocess.PIPE))
+        layers.append([(t, *text_layer(t, Wo, Ho)) for t in v.get("texts", [])])
+    sheet = [[] for _ in variants]
+    corner_rows = []
     n = min(len(fr), len(tr["polys"]))
     for i in range(n):
         t = i / fps
         frac = 1.0 if don <= 0 else min(1.0, t / don)
         frac = frac * frac * (3 - 2 * frac)  # eased
         img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow, dim, gamt)
-        enc.stdin.write(img.tobytes())
-        if i in (min(n - 1, round(don * fps) + 1), n // 2, n - 1):
-            sheet.append(cv2.resize(img, (W * 600 // H, 600)))
         if i in (0, n // 2, n - 1):
             corner_rows.append(corner_strip(img, np.array(tr["polys"][i], np.float32)))
-    enc.stdin.close()
-    enc.wait()
-    cv2.imwrite(os.path.splitext(out)[0] + "_corners.jpg", np.vstack(corner_rows))
-    cv2.imwrite(os.path.splitext(out)[0] + "_check.jpg", np.hstack(sheet))
-    print(f"rendered {out}  {n / fps:.2f}s  check sheets {os.path.splitext(out)[0]}_check.jpg, _corners.jpg")
+        for j, v in enumerate(variants):
+            x0, y0, cw, ch, Wo, Ho = v["_geom"]
+            o = img[y0:y0 + ch, x0:x0 + cw]
+            if (Wo, Ho) != (cw, ch):
+                o = cv2.resize(o, (Wo, Ho), interpolation=cv2.INTER_AREA)
+            if layers[j]:
+                o = o.astype(np.float32)
+                for tx, a, sh in layers[j]:
+                    fade = tx.get("fade", 0.35)
+                    al = min(1, max(0, (t - tx["from"]) / fade), max(0, (tx["to"] - t) / fade))
+                    if al <= 0:
+                        continue
+                    al = al * al * (3 - 2 * al)
+                    rise = round((1 - al) * 14 * min(Wo, Ho) / 1080) if t < tx["from"] + fade else 0
+                    A, S_ = np.roll(a, rise, 0), np.roll(sh, rise, 0)
+                    o *= (1 - S_ * al)[..., None]
+                    o = o * (1 - (A * al)[..., None]) + 255 * (A * al)[..., None]
+                o = np.clip(o, 0, 255).astype(np.uint8)
+            encs[j].stdin.write(np.ascontiguousarray(o).tobytes())
+            marks = [min(n - 1, round(don * fps) + 1), n // 2, n - 1] + \
+                    [min(n - 1, round(((tx["from"] + tx["to"]) / 2) * fps)) for tx in v.get("texts", [])]
+            if i in marks:
+                sheet[j].append(cv2.resize(o, (Wo * 600 // Ho, 600)))
+    for e in encs:
+        e.stdin.close()
+        e.wait()
+    base = rp(variants[0]["out"])
+    cv2.imwrite(os.path.splitext(base)[0] + "_corners.jpg", np.vstack(corner_rows))
+    for j, v in enumerate(variants):
+        out = rp(v["out"])
+        cv2.imwrite(os.path.splitext(out)[0] + "_check.jpg", np.hstack(sheet[j]))
+        print(f"rendered {out}  {n / fps:.2f}s  check sheet {os.path.splitext(out)[0]}_check.jpg")
+    print(f"corners {os.path.splitext(base)[0]}_corners.jpg")
 
 
 def grid(video, t, out, crop=None):
