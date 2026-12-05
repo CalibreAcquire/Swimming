@@ -79,3 +79,9 @@ audited analysis caches restored, so every cut point is as audited.
 
 Same lengths and segment counts as the audited versions; split-screen frames checked on all three. Superseded:
 page_v6, followup_v7, thankyou_v7. Ads unchanged: ad-h1_v6, ad-h2_v6, ad-h3_v7.
+
+## Instagram ad "What we've sold" (5 Dec 2026)
+- Built from approved material only: Pin 3 carousel v2 slides (page counter removed), the outlined drone shots of Commercial Road and Roman Road in the carousel template, Autofahren from brand/music. `edl/build_ig_ad.py`.
+- 4:5 and 9:16, 18.6 s, 30 fps. Loudness -14.4 LUFS, -1.2 dBTP (dense master: +4.8 dB into a limiter at 0.85).
+- QA: frames checked on every shot; figures match the carousel; 9:16 key text inside 269-1248 px (Reels/Stories safe zone); no £30m line, no portals, no emoji.
+- Copy and Learn more page plan: publish/ig_ad_sold.md.
