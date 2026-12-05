@@ -69,7 +69,8 @@
     0.5,
     0.5
    ],
-   "move": "none"
+   "move": "none",
+   "stack": true
   },
   {
    "from": 13.83,

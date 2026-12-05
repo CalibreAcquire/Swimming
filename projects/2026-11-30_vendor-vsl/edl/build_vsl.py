@@ -184,7 +184,8 @@ BROLL = {
                                                                                        # drone, beside Jake (4 Dec)
     "H2": [(488.40, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
     "T6a": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5])],
-    "S6": [(481.85, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5]),
+    "S6": [(481.85, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5], "stack"),  # 16:9 drone above
+                                                                                          # Jake (5 Dec)
            (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
 }
 # transparent overlays: (from, to, file, {format: dy}); the pack's lower thirds and pointers sit on the caption
@@ -344,7 +345,8 @@ def build(name):
             broll.append({"from": m(a), "to": m(b), "file": f, "graphic": True})
         for a, b, f, st, fo, *opt in BROLL.get(blk, []):
             broll.append({"from": m(a), "to": m(b), "file": f, "start": st, "focus": fo, "move": "none",
-                          **({"side": True} if "side" in opt and cut.get("fmt", "16x9") == "16x9" else {})})
+                          **({"side": True} if "side" in opt and cut.get("fmt", "16x9") == "16x9" else {}),
+                          **({"stack": True} if "stack" in opt and cut.get("fmt", "16x9") != "16x9" else {})})
         for a, b, f, dy in OVER.get(blk, []):
             overlays.append({"from": m(a), "to": m(b), "file": f, "dy": dy.get(cut.get("fmt", "16x9"), 0)})
     broll.sort(key=lambda x: x["from"])

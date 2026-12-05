@@ -32,6 +32,10 @@ Edit file keys (times are SOURCE seconds unless noted):
                              slow push-in to "zoom")
                              "side": true puts portrait footage beside him instead (full height on
                              the right, Jake re-centred on the left, white hairline between)
+                             "stack": true (4:5, 9:16) puts landscape footage full width at the top and
+                             Jake in the panel below it, so 16:9 footage is never blown up to fill a tall
+                             frame (Jake, 5 Dec 2026: the cropped drone looked pixelated); "stack_y" =
+                             where Jake's panel is taken from his frame (0-1 of the frame, default 0.42)
                              "graphic": true marks a full-screen designed graphic (PNG or moving
                              MP4): fitted inside the frame on "pad" (default white), held on its last
                              frame if the line runs long, captions and watermark hidden while it shows
@@ -1301,6 +1305,11 @@ def side_width(W, H):
     return 2 * round(H * 9 / 32)
 
 
+def stack_height(W):
+    """Height of 16:9 footage at full frame width (even)."""
+    return 2 * round(W * 9 / 32)
+
+
 def side_captions(caps, sides, W, H):
     """Move caption events that start during a side-by-side span to the centre of Jake's panel."""
     cx = (W - side_width(W, H) - SIDE_GAP) / 2
@@ -1344,10 +1353,10 @@ def render_broll(edit, i, a, dur, b, tmp, draft):
         run(cmd + ["-vf", vf, "-frames:v", str(n), "-c:v", "libx264",
                    "-preset", "ultrafast" if draft else "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", out])
         return out
-    if b.get("side"):  # portrait footage beside the talking head: full height, nothing cropped off the top
-        pw = side_width(W, H)
-        vf = (f"scale={pw}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-              f"crop={pw}:{H}:(iw-{pw})*{fx}:(ih-{H})*{fy},fps={FPS},setsar=1,format=yuv420p")
+    if b.get("side") or b.get("stack"):  # beside Jake (portrait) or above him (landscape on a tall frame)
+        pw, ph = (side_width(W, H), H) if b.get("side") else (W, stack_height(W))
+        vf = (f"scale={pw}:{ph}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={pw}:{ph}:(iw-{pw})*{fx}:(ih-{ph})*{fy},fps={FPS},setsar=1,format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y"] + ([] if src.lower().endswith(IMAGE_EXT) else
                                                   ["-ss", str(b.get("start", 0))]) + ["-i", src, "-an"]
         if src.lower().endswith(IMAGE_EXT):
@@ -1449,6 +1458,17 @@ def render(edit_path, out, draft=False):
                        f"[bs{k}]trim=start={a:.3f}:duration={dur:.3f},setpts=PTS-STARTPTS,"
                        f"crop={lw}:{H}:{(W - lw) // 2}:0,pad={W}:{H}:0:0:color=white[bl{k}];"
                        f"[bl{k}][{5 + k}:v]overlay={W - pw}:0:eof_action=pass,setpts=PTS-STARTPTS+{a:.3f}/TB[br{k}];"
+                       f"[bm{k}][br{k}]overlay=0:0:eof_action=pass:enable='between(t,{a:.3f},{a + dur - 0.001:.3f})'[bv{k}];")
+                prev = f"bv{k}"
+                continue
+            if b.get("stack"):  # the footage full width on top, Jake's panel below a white hairline
+                bh = stack_height(W)
+                lh = H - bh - SIDE_GAP
+                y0 = max(0, min(H - lh, round(b.get("stack_y", 0.42) * H - lh / 2)))
+                fc += (f"[{prev}]split[bm{k}][bs{k}];"
+                       f"[bs{k}]trim=start={a:.3f}:duration={dur:.3f},setpts=PTS-STARTPTS,"
+                       f"crop={W}:{lh}:0:{y0},pad={W}:{H}:0:{bh + SIDE_GAP}:color=white[bl{k}];"
+                       f"[bl{k}][{5 + k}:v]overlay=0:0:eof_action=pass,setpts=PTS-STARTPTS+{a:.3f}/TB[br{k}];"
                        f"[bm{k}][br{k}]overlay=0:0:eof_action=pass:enable='between(t,{a:.3f},{a + dur - 0.001:.3f})'[bv{k}];")
                 prev = f"bv{k}"
                 continue

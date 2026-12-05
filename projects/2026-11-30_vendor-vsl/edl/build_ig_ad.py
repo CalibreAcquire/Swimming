@@ -6,7 +6,7 @@ drone shots of 339-343 Commercial Road and 611 Roman Road, and Autofahren (the V
 Straight cuts, slow push-in on the cards (house style), drone shots framed in the carousel template
 (black bar with SOLD, address and price set like the cards).
 
-Usage: build_ig_ad.py [4x5|9x16 ...]   -> exports/2026-11-30_vendor-vsl_ig-ad-sold_<fmt>_v1.mp4
+Usage: build_ig_ad.py [4x5|9x16 ...]   -> exports/2026-11-30_vendor-vsl_ig-ad-sold_<fmt>_v2.mp4
 """
 import os, subprocess, sys, tempfile, shutil
 
@@ -25,11 +25,12 @@ FPS = 30
 W, H = 1080, 1350          # every shot is built at 4:5; the 9:16 version sets it on a taller frame
 BAR = (17, 17, 17)
 BURGUNDY = (153, 49, 52)
+VH = 2 * round(W * 9 / 32)  # 16:9 footage at full width: 608
 INK = (17, 17, 17)
 
 # (kind, source, seconds, extra)
 SHOTS = [
-    ("drone", "Pinned Instagram Post.mp4", 2.6, {"start": 182.6, "x": 0.50, "y": 0.5,
+    ("dronecard", "Pinned Instagram Post.mp4", 2.6, {"start": 182.6, "x": 0.50, "y": 0.5,
                                                  "num": "339–343", "street": "Commercial Road",
                                                  "price": "£3,600,000", "tags": "Three shops and eight flats"}),
     ("slide", "Pin3_Carousel_02.png", 1.7, {}),   # Fabian House
@@ -91,6 +92,24 @@ def drone_overlay(x, out):
     o.save(out)
 
 
+def drone_card(x, out):
+    """The carousel card with landscape footage full width under the bar (16:9 drone footage is never
+    blown up to fill 4:5: Jake, 5 Dec 2026, it looked pixelated). Transparent where the footage shows."""
+    o = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+    d = ImageDraw.Draw(o)
+    d.rectangle([0, 0, W, 110], fill=BAR + (255,))
+    spaced(d, (81, 41), "SOLD", font("DMSans-600.ttf", 24), (255, 255, 255, 255), 7)
+    d.rectangle([0, 110, W, 110 + VH - 1], fill=(0, 0, 0, 0))
+    y = 110 + VH + 50
+    d.text((78, y), x["num"], font=font("CormorantGaramond-500.ttf", 92), fill=INK)
+    d.text((78, y + 106), x["street"], font=font("CormorantGaramond-500-Italic.ttf", 64), fill=BURGUNDY)
+    d.text((78, y + 208), x["price"], font=font("CormorantGaramond-600.ttf", 84), fill=BURGUNDY)
+    d.text((80, 1258), "calibreacquire.co.uk", font=font("DMSans-400.ttf", 24), fill=(90, 90, 90, 255))
+    lg = wordmark("black", 58)
+    o.alpha_composite(lg, (1003 - lg.width, 1258 - lg.height // 2 + 10))
+    o.save(out)
+
+
 def end_card(out):
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
@@ -131,6 +150,13 @@ def shot_clip(i, kind, src, dur, x, tmp):
         png = os.path.join(tmp, f"card{i:02d}.png")
         clean_slide(os.path.join(SLIDES, src), png) if kind == "slide" else end_card(png)
         run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-vf", push] + enc)
+    elif kind == "dronecard":
+        ov = os.path.join(tmp, f"ov{i:02d}.png")
+        drone_card(x, ov)
+        fit = (f"scale={W}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,"
+               f"crop={W}:{VH}:(iw-{W})*{x['x']}:(ih-{VH})*{x['y']},fps={FPS},setsar=1,pad={W}:{H}:0:110:color=white")
+        run(["ffmpeg", "-v", "error", "-y", "-ss", str(x["start"]), "-i", os.path.join(BR, src), "-i", ov,
+             "-filter_complex", f"[0:v]{fit}[v];[v][1:v]overlay=0:0,format=yuv420p"] + enc)
     else:
         ov = os.path.join(tmp, f"ov{i:02d}.png")
         drone_overlay(x, ov)
@@ -153,7 +179,7 @@ def build(fmt):
         else:  # 9:16: the 4:5 frame set high (clear of the Reels caption area), on black
             vf = ("pad=1080:1920:0:150:color=0x111111,"
                   "null")
-        out = os.path.join(PROJ, "exports", f"2026-11-30_vendor-vsl_ig-ad-sold_{fmt}_v1.mp4")
+        out = os.path.join(PROJ, "exports", f"2026-11-30_vendor-vsl_ig-ad-sold_{fmt}_v2.mp4")
         run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
              "-ss", "32", "-i", MUSIC,
              "-filter_complex",
