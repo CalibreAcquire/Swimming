@@ -318,12 +318,13 @@ def perspective_stab(fr, tr, n):
 
 
 def text_layer(t, Wo, Ho):
-    """One line of on-screen text as an RGBA layer at the output size (white, spaced caps, soft shadow)."""
+    """One line of on-screen text as an RGBA layer at the output size. Jake (5 Dec): centred, no glow
+    or shadow, letters close together (spacing 0.05); "colour" [r, g, b] (default white)."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     k = min(Wo, Ho) / 1080
     f = ImageFont.truetype(os.path.join(REPO, "brand", "fonts", t.get("font", "Montserrat-600.ttf")),
                            round(t.get("size", 64) * k))
-    sp = t.get("spacing", 0.18) * f.size
+    sp = t.get("spacing", 0.05) * f.size
     txt = t["text"]
     d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
     widths = [d0.textlength(ch, font=f) for ch in txt]
@@ -339,7 +340,7 @@ def text_layer(t, Wo, Ho):
         x += w + sp
     a = np.array(im)[..., 3].astype(np.float32) / 255
     sh = np.array(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10 * k)),
-                  np.float32) / 255 * 0.55
+                  np.float32) / 255 * t.get("shadow", 0)
     if t.get("backing"):  # soft dark band behind the words, for text over a busy facade
         b = Image.new("L", (Wo, Ho), 0)
         px, py = 0.9 * f.size, 0.75 * f.size
@@ -446,7 +447,8 @@ def render(spec_path):
                     rise = round((1 - al) * 14 * min(Wo, Ho) / 1080) if t < tx["from"] + fade else 0
                     A, S_ = np.roll(a, rise, 0), np.roll(sh, rise, 0)
                     o *= (1 - S_ * al)[..., None]
-                    o = o * (1 - (A * al)[..., None]) + 255 * (A * al)[..., None]
+                    col = np.array(tx.get("colour", [255, 255, 255])[::-1], np.float32)  # RGB in the spec
+                    o = o * (1 - (A * al)[..., None]) + col * (A * al)[..., None]
                 o = np.clip(o, 0, 255).astype(np.uint8)
             encs[j].stdin.write(np.ascontiguousarray(o).tobytes())
             marks = [min(n - 1, round(don * fps) + 1), n // 2, n - 1] + \
