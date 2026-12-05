@@ -45,39 +45,7 @@
  "note": "Front elevation only (street-level gimbal shot, the rear can't be seen). Shop with the white first floor and two brick floors above, between the shopfront pilasters; includes the flat door (479) on the right.",
  "variants": [
   {
-   "out": "brand/outlines/clips/479-hornsey-road.mp4"
-  },
-  {
-   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_16x9_v2.mp4",
-   "size": [
-    1920,
-    1080
-   ],
-   "texts": [
-    {
-     "text": "SOLD STC",
-     "from": 0.6,
-     "to": 2.8,
-     "pos": [
-      0.77,
-      0.45
-     ],
-     "size": 48
-    },
-    {
-     "text": "AGREED OFF MARKET",
-     "from": 3.1,
-     "to": 5.35,
-     "pos": [
-      0.77,
-      0.45
-     ],
-     "size": 48
-    }
-   ]
-  },
-  {
-   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v3.mp4",
+   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v8.mp4",
    "crop": [
     1165,
     30,
@@ -112,11 +80,83 @@
      "backing": 0.5
     }
    ],
-   "stabilise": true
+   "stabilise": "perspective"
   }
  ],
  "grade": {
   "saturation": 0.72,
   "contrast": 0.94
- }
+ },
+ "_all_variants": [
+  {
+   "out": "brand/outlines/clips/479-hornsey-road.mp4"
+  },
+  {
+   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_16x9_v2.mp4",
+   "size": [
+    1920,
+    1080
+   ],
+   "texts": [
+    {
+     "text": "SOLD STC",
+     "from": 0.6,
+     "to": 2.8,
+     "pos": [
+      0.77,
+      0.45
+     ],
+     "size": 48
+    },
+    {
+     "text": "AGREED OFF MARKET",
+     "from": 3.1,
+     "to": 5.35,
+     "pos": [
+      0.77,
+      0.45
+     ],
+     "size": 48
+    }
+   ]
+  },
+  {
+   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v4.mp4",
+   "crop": [
+    1165,
+    30,
+    1181,
+    2100
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "texts": [
+    {
+     "text": "SOLD STC",
+     "from": 0.6,
+     "to": 2.8,
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "size": 54,
+     "backing": 0.5
+    },
+    {
+     "text": "AGREED OFF MARKET",
+     "from": 3.1,
+     "to": 5.35,
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "size": 54,
+     "backing": 0.5
+    }
+   ],
+   "stabilise": "perspective"
+  }
+ ]
 }

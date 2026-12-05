@@ -45,6 +45,7 @@ import json, os, subprocess, sys
 import cv2
 import numpy as np
 
+STAB_SIGMA = float(os.environ.get("STAB_SIGMA", 1))  # frames; 1 measured steadiest (5 Dec)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -257,6 +258,65 @@ def corner_strip(img, poly, half=70, size=150):
     return np.hstack(tiles + [np.zeros((size, size * (len(poly) - len(tiles)), 3), np.uint8)] if len(tiles) < len(poly) else tiles)
 
 
+def perspective_stab(fr, tr, n):
+    """Each frame matched straight to the reference frame (no chaining, so no drift) with a homography
+    of the whole street frontage: removes the shift, tilt and the top-to-bottom wobble of handheld
+    footage. The building's plane is held exactly; trees and the street (other planes) can still move."""
+    r = tr["ref_frame"]
+    g = lambda i: cv2.cvtColor(fr[i], cv2.COLOR_BGR2GRAY)
+    g0 = g(r)
+    H0, W0 = g0.shape
+    poly = np.array(tr["polys"][r], np.float32)
+    ytop, ybot = poly[:, 1].min(), poly[:, 1].max()
+    m = np.zeros_like(g0)
+    m[int(ytop):int(ybot), :] = 255  # the frontage band, full width (the terrace is one plane)
+    p0 = cv2.goodFeaturesToTrack(g0, 3000, 0.004, 8, mask=m, blockSize=7)
+    lk = dict(winSize=(41, 41), maxLevel=5, criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 40, 0.005))
+    Hs = []
+    t_half = cv2.resize(g0, None, fx=0.5, fy=0.5).astype(np.float32)
+    m_half = np.zeros(t_half.shape, np.uint8)
+    cv2.fillPoly(m_half, [(poly * 0.5).astype(np.int32)], 255)
+    m_half = cv2.erode(m_half, np.ones((15, 15), np.uint8))  # the building only, clear of its edges
+    crit = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 60, 1e-5)
+    ecc_ok = 0
+    for i in range(n):
+        gi = g(i)
+        # start the search from the outline's motion so big moves converge
+        M, _ = cv2.estimateAffinePartial2D(poly, np.array(tr["polys"][i], np.float32))
+        guess = cv2.transform(p0, M)
+        p1, s1, _ = cv2.calcOpticalFlowPyrLK(g0, gi, p0, guess.copy(), flags=cv2.OPTFLOW_USE_INITIAL_FLOW, **lk)
+        pb, s2, _ = cv2.calcOpticalFlowPyrLK(gi, g0, p1, p0.copy(), flags=cv2.OPTFLOW_USE_INITIAL_FLOW, **lk)
+        ok = (s1[:, 0] == 1) & (s2[:, 0] == 1) & (np.linalg.norm((p0 - pb)[:, 0], axis=1) < 0.5)
+        Hm, inl = cv2.findHomography(p1[ok], p0[ok], cv2.RANSAC, 1.0)
+        # refine with a dense (ECC) match of the building itself against the reference, at half size:
+        # sub-pixel, so the last trace of jitter goes
+        try:
+            Sh = np.diag([0.5, 0.5, 1.0])
+            Wr = (Sh @ np.linalg.inv(Hm) @ np.linalg.inv(Sh)).astype(np.float32)
+            _, Wr = cv2.findTransformECC(t_half, cv2.resize(gi, None, fx=0.5, fy=0.5).astype(np.float32), Wr,
+                                         cv2.MOTION_HOMOGRAPHY, crit, m_half, 5)
+            Hm = np.linalg.inv(np.linalg.inv(Sh) @ Wr.astype(np.float64) @ Sh)
+            ecc_ok += 1
+        except cv2.error:
+            pass
+        Hs.append(Hm)
+    # smoothing of the result: the frame corners' paths, sigma 3 frames (removes the last jitter)
+    C = np.array([[0, 0], [W0, 0], [W0, H0], [0, H0]], np.float32).reshape(-1, 1, 2)
+    paths = np.stack([cv2.perspectiveTransform(C, Hm).reshape(-1, 2) for Hm in Hs])
+    sm = paths.copy()
+    for c in range(4):
+        for d in range(2):
+            sm[:, c, d] = cv2.GaussianBlur(paths[:, c, d].reshape(-1, 1).astype(np.float64), (1, 0), max(STAB_SIGMA, 0.1),
+                                           borderType=cv2.BORDER_REPLICATE).ravel()
+    sig = STAB_SIGMA
+    if sig <= 0:
+        sm = paths
+    out = [cv2.getPerspectiveTransform(C.reshape(-1, 2), sm[i].astype(np.float32)) for i in range(n)]
+    shift = np.abs(paths - paths[r]).max()
+    print(f"  perspective stabilise: largest correction {shift:.1f} px, dense refinement on {ecc_ok}/{n} frames")
+    return out
+
+
 def text_layer(t, Wo, Ho):
     """One line of on-screen text as an RGBA layer at the output size (white, spaced caps, soft shadow)."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -340,6 +400,8 @@ def render(spec_path):
                                         borderType=cv2.BORDER_REPLICATE).ravel()
         stab = [np.array([[sc * np.cos(an), -sc * np.sin(an), tx], [sc * np.sin(an), sc * np.cos(an), ty]])
                 for tx, ty, an, sc in sm]
+    if any(v.get("stabilise") == "perspective" for v in variants):
+        stab = perspective_stab(fr, tr, n)
     gr = spec.get("grade", {})
     sat, con = gr.get("saturation", 1.0), gr.get("contrast", 1.0)
     for i in range(n):
@@ -359,10 +421,17 @@ def render(spec_path):
             x0, y0, cw, ch, Wo, Ho = v["_geom"]
             src_img = img
             if v.get("stabilise"):  # hold the building where it is in the reference frame (tripod-steady):
-                # a similarity transform from this frame's outline to the reference outline; crop
-                # inside the frame so the moved edges never show
+                # the footage is warped onto the reference frame, then the line is drawn at the
+                # reference outline, so neither the building nor the line can move; crop inside the
+                # frame so the moved edges never show
                 M = stab[i]
-                src_img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                if M.shape == (3, 3):
+                    src_img = cv2.warpPerspective(fr[i], M, (W, H), flags=cv2.INTER_CUBIC,
+                                                  borderMode=cv2.BORDER_REPLICATE)
+                else:
+                    src_img = cv2.warpAffine(fr[i], M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                src_img = draw(src_img, np.array(tr["polys"][tr["ref_frame"]], np.float32), frac, width, glow,
+                               dim, gamt)
             o = src_img[y0:y0 + ch, x0:x0 + cw]
             if (Wo, Ho) != (cw, ch):
                 o = cv2.resize(o, (Wo, Ho), interpolation=cv2.INTER_AREA)
