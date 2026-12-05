@@ -85,3 +85,4 @@ page_v6, followup_v7, thankyou_v7. Ads unchanged: ad-h1_v6, ad-h2_v6, ad-h3_v7.
 - 4:5 and 9:16, 18.6 s, 30 fps. Loudness -14.4 LUFS, -1.2 dBTP (dense master: +4.8 dB into a limiter at 0.85).
 - QA: frames checked on every shot; figures match the carousel; 9:16 key text inside 269-1248 px (Reels/Stories safe zone); no £30m line, no portals, no emoji.
 - Copy and Learn more page plan: publish/ig_ad_sold.md.
+- Talking-head version (Jake asked for his voice on it): `ad_sold` / `ad_sold_tall` in build_vsl.py, pieces SH1 (H1), S6 (proof from '339', start moved to 481.85 in the pause: 481.35 sat inside "like"/"339"), SDS (Deanswift, FAQ 2), SRB (registered buyers). 44.6 s + 3.6 s end card. -14.1 LUFS, -1.8 dBTP, music 17 dB under voice, no caption overlaps. Speech check: only figure formats, "ongoing concern" (known slip) and two soft words whisper missed ("for", "it"); levels show both voiced in the render.
