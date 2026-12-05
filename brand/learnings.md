@@ -128,4 +128,5 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 
 ## Property outlines (5 Dec 2026)
 - Outline the whole building, front and back (rear roof edge and rear walls), not only the front elevation.
+- Line drawn on slowly (1.5 s, 5 Dec).
 - Thin line (thinner again, 5 Dec: 5 px at 1080 wide) with little glow, and darken the footage outside the line. `scripts/outline.py` defaults do this.

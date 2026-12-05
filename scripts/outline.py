@@ -18,7 +18,7 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
                                                       # frame where the building runs out of shot)
     "width": 5, "glow": 10, "glow_amount": 0.35,      # stroke and glow at 1080 wide (scaled to the source)
     "dim": 0.5,                                       # darken everything outside the building (0: off)
-    "draw_on": 0.8,                                   # seconds to draw the line on (0: there from the start)
+    "draw_on": 1.5,                                   # seconds to draw the line on (0: there from the start)
     "out": "brand/outlines/clips/fieldgate-street.mp4"
   }
 
@@ -186,7 +186,7 @@ def render(spec_path):
     width = max(2, round(spec.get("width", 5) * k))
     glow = spec.get("glow", 10) * k
     dim, gamt = spec.get("dim", 0.5), spec.get("glow_amount", 0.35)
-    don = spec.get("draw_on", 0.8)
+    don = spec.get("draw_on", 1.5)
     out = rp(spec["out"])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
