@@ -12,6 +12,7 @@ import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "../../.."))
 G = "../graphics/pack/VSL_16x9/"
+IG = "../graphics/ig_ad/"
 BR = "../../2026-11-26_brand-reel-rebuild/raw/"
 
 # ---------------------------------------------------------------- takes (source seconds)
@@ -47,6 +48,12 @@ BLOCKS = {
     "T2a": [(133.10, 142.80, "take 2, first sentence")],
     "T6a": [(479.95, 488.35, "proof 6a")],
     "H3": [(496.10, 506.90, "6c as hook H3")],
+    # Instagram ad "what we've sold" with Jake on camera (5 Dec): the hook, the proof without its lead-in,
+    # the Deanswift from FAQ 2 and the registered-buyers line from the plan
+    "SH1": [(57.75, 65.10, "H1 take 3"), (47.40, 50.85, "H1 take 2, last line")],
+    "S6": [(481.35, 506.90, "proof 6a-6c, last read, from '339'")],
+    "SDS": [(1212.75, 1219.75, "FAQ 2, the Deanswift, third read")],
+    "SRB": [(743.85, 750.30, "plan, third read: registered buyers")],
 }
 
 # ---------------------------------------------------------------- captions (as spoken)
@@ -124,6 +131,12 @@ CAPS = {
     "H3": "372 High Road | in Woodford Green, | a freehold opticians. | Sold for £410,000. | We sold it | "
           "as a going concern, | which saved the buyer | £82,000 in VAT.",
 }
+CAPS["SH1"] = CAPS["H1"]
+CAPS["S6"] = CAPS["T6"].replace("Here's what | that looks like. | ", "")
+CAPS["SDS"] = ("The Deanswift, | a derelict pub | on Deancross Street, | was priced | to sell quickly, | "
+               "and it exchanged | within a week | at £1,250,000.")
+CAPS["SRB"] = ("Our registered buyers | get it first | for three weeks. | These are investors | "
+               "who have already told us | exactly what they want.")
 
 # ---------------------------------------------------------------- graphics (source seconds)
 # full-screen: (from, to, file)  -- "to" is where the talking head comes back
@@ -158,6 +171,11 @@ GFX = {
     "T6a": [(484.55, 488.35, G + "Anim_Deal_02_339-343_Commercial_Road.mp4")],
     "H3": [(496.10, 502.10, G + "Anim_Deal_08_372_High_Road_Woodford_Green.mp4"),
            (502.10, 506.85, G + "Anim_H3_VAT_Saving_82000.mp4")],
+    # the ad's 4:5 carousel slides (full frame on 4:5; the 16:9 pack art would sit small on white)
+    "SH1": [(63.15, 65.10, IG + "slide_02.png")],
+    "S6": [(484.55, 488.45, IG + "slide_03.png"), (492.25, 496.10, IG + "slide_07.png"),
+           (496.10, 502.10, IG + "slide_09.png")],
+    "SDS": [(1215.39, 1219.75, IG + "slide_06.png")],
 }
 # B-roll of the buildings as they're named: (from, to, file, start in clip, focus)
 BROLL = {
@@ -166,11 +184,14 @@ BROLL = {
                                                                                        # drone, beside Jake (4 Dec)
     "H2": [(488.40, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
     "T6a": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5])],
+    "S6": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5]),
+           (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
 }
 # transparent overlays: (from, to, file, {format: dy}); the pack's lower thirds and pointers sit on the caption
 # line, so they are lifted clear of it (on 4:5 the art is scaled to the width and sits below the captions)
 OVER = {
     "H1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", {"16x9": -330, "4x5": -360})],
+    "SH1": [(57.9, 61.0, G + "LT_02_Fabian_House.png", {"4x5": -360})],
     "T3": [(173.85, 177.0, G + "LT_01_Jake_Benson.png", {"16x9": -330})],
     "9A": [(1320.25, 1334.2, G + "Overlay_9A_Request_Report.png", {"16x9": -790, "4x5": -1160})],  # top of frame
     "9B": [(1497.35, 1500.85, G + "Overlay_9B_Contact.png", {"16x9": -330})],
@@ -283,6 +304,13 @@ CUTS = {
     "ad_h1":    dict(blocks=["H1", "T2", "9A"], fmt="4x5", tail=TAIL[1:], style="lux_light"),
     "ad_h2":    dict(blocks=["H2", "T2", "9A"], fmt="4x5", tail=TAIL[1:], style="lux_light"),
     "ad_h3":    dict(blocks=["H3", "T2", "9A"], fmt="4x5", tail=TAIL[1:], style="lux_light"),
+    # Instagram ad "what we've sold" (5 Dec): Jake on camera, ends on the Learn more card. Feed 4:5; the
+    # 9:16 is the same cut with captions higher (clear of the Reels/Stories UI) set on a taller frame.
+    "ad_sold":  dict(blocks=["SH1", "S6", "SDS", "SRB"], fmt="4x5", selects="ad_sold", style="lux_light",
+                     tail=[{"file": IG + "end_card_4x5.mp4", "dur": 3.6}], bed=-27),
+    "ad_sold_tall": dict(blocks=["SH1", "S6", "SDS", "SRB"], fmt="4x5", selects="ad_sold", style="lux_light",
+                         tail=[{"file": IG + "end_card_4x5.mp4", "dur": 3.6}], bed=-27,
+                         edl={"caption_base": 1090}),
 }
 
 
@@ -354,11 +382,12 @@ def build(name):
         "max_gap": st["max_gap"], "silence_db": "auto", "pad": [0.06, 0.12],
         "anchor": [1280, 520], "zoom": st["zoom"], "shots": shots,
         "audio": {"preset": "full"},
-        "music": {"track": st.get("music", 770), "start": 0, "bed": -30},
+        "music": {"track": st.get("music", 770), "start": 0, "bed": cut.get("bed", -30)},
         "broll": broll, "overlays": overlays, "tail": cut["tail"], "outro": False,
         "joins": [off for a, b, off, _ in mp[1:]],  # piece boundaries: edge snapping never runs past one
         "captions": caps, **st.get("edl", {}),
         **({"caption_base": 1290} if cut.get("fmt") == "4x5" and "caption_base" in st.get("edl", {}) else {}),
+        **cut.get("edl", {}),
         "srt_terms": ["Fabian House", "Cannon Street Road", "Calibre Acquire", "Home Counties", "Commercial Road",
                       "Roman Road", "Mile End", "Woodford Green", "Deanswift", "Deancross Street", "VAT", "EPC",
                       "For Sale", "Instagram", "London", "Monday"],
