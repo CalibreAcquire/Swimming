@@ -25,8 +25,11 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
 Tracking: features on and around the building (Shi-Tomasi corners, pyramidal Lucas-Kanade, checked
 forwards and backwards) give one homography per frame for the building; each corner is then nudged by
 the local motion of the features near it, so parallax between the roof and the front doesn't pull the
-line off. Tracked outwards from the reference frame in both directions. Read the check sheet before
-using a clip: the line must sit on the building edges at the start, middle and end of the shot.
+line off. Tracked outwards from the reference frame in both directions, then every corner is anchored
+to its look in the reference frame (template match near the tracked spot, median-smoothed), so slow
+drift can't walk a corner off the building. Read both check sheets before using a clip: _check.jpg
+(whole frame, start/middle/end) and _corners.jpg (every corner close up, start/middle/end rows). Be
+cautious: each corner must sit exactly on the building's corner, down to the street.
 """
 import json, os, subprocess, sys
 
@@ -106,6 +109,58 @@ def step(g0, g1, poly):
     return out, int(inl.sum())
 
 
+def anchor(g, P, r, half=36, search=40, min_score=0.7):
+    """Correct each corner by template matching against the reference frame, then smooth the
+    corrections over time. Corners outside the frame or on plain surfaces are left to the tracking."""
+    H, W = g[0].shape
+    corr = np.zeros_like(P)
+    found = np.zeros(P.shape[:2], bool)
+    for v in range(P.shape[1]):
+        x, y = np.round(P[r, v]).astype(int)
+        if not (half <= x < W - half and half <= y < H - half):
+            continue
+        tpl = g[r][y - half:y + half + 1, x - half:x + half + 1]
+        if tpl.std() < 10:
+            continue
+        for i in range(len(g)):
+            px, py = np.round(P[i, v]).astype(int)
+            x0, y0 = px - half - search, py - half - search
+            x1, y1 = px + half + search + 1, py + half + search + 1
+            if x0 < 0 or y0 < 0 or x1 > W or y1 > H:
+                continue
+            res = cv2.matchTemplate(g[i][y0:y1, x0:x1], tpl, cv2.TM_CCOEFF_NORMED)
+            _, sc, _, loc = cv2.minMaxLoc(res)
+            if sc < min_score:
+                continue
+            # sub-pixel peak
+            lx, ly = loc
+            dx = dy = 0.0
+            if 0 < lx < res.shape[1] - 1:
+                a, b, c = res[ly, lx - 1], res[ly, lx], res[ly, lx + 1]
+                dx = 0.5 * (a - c) / (a - 2 * b + c + 1e-9)
+            if 0 < ly < res.shape[0] - 1:
+                a, b, c = res[ly - 1, lx], res[ly, lx], res[ly + 1, lx]
+                dy = 0.5 * (a - c) / (a - 2 * b + c + 1e-9)
+            corr[i, v] = [lx + dx - search + (px - P[i, v, 0]), ly + dy - search + (py - P[i, v, 1])]
+            found[i, v] = True
+    out = P.copy()
+    for v in range(P.shape[1]):
+        f = found[:, v]
+        if f.sum() < len(g) * 0.5:
+            continue
+        idx = np.arange(len(g))
+        cx = np.interp(idx, idx[f], corr[f, v, 0])
+        cy = np.interp(idx, idx[f], corr[f, v, 1])
+        k = 7  # median over 7 frames: one bad match can't pull the line
+        cxm = np.array([np.median(cx[max(0, i - k // 2):i + k // 2 + 1]) for i in idx])
+        cym = np.array([np.median(cy[max(0, i - k // 2):i + k // 2 + 1]) for i in idx])
+        out[:, v, 0] += cxm
+        out[:, v, 1] += cym
+        print(f"  corner {v}: anchored in {f.sum()}/{len(g)} frames, largest correction "
+              f"{np.hypot(cxm, cym).max():.1f} px")
+    return out
+
+
 def track(spec_path):
     spec = json.load(open(spec_path))
     src = rp(spec["source"])
@@ -120,8 +175,11 @@ def track(spec_path):
         polys[i], support[i] = step(g[i - 1], g[i], polys[i - 1])
     for i in range(r - 1, -1, -1):
         polys[i], support[i] = step(g[i + 1], g[i], polys[i + 1])
-    # light smoothing over time (removes sub-pixel shimmer, keeps the move)
     P = np.stack(polys)
+    # anchor each corner to how it looks in the reference frame (Jake, 5 Dec: the street corner drifted
+    # up off the plinth): match a patch round the corner near where the tracking puts it
+    P = anchor(g, P, r)
+    # light smoothing over time (removes sub-pixel shimmer, keeps the move)
     k = np.array([1, 2, 3, 2, 1], np.float32) / 9
     Ps = P.copy()
     for t in range(len(P)):
@@ -173,6 +231,21 @@ def draw(frame, poly, frac, width, glow, dim=0.0, glow_amt=0.55):
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
+def corner_strip(img, poly, half=70, size=150):
+    """Close-ups of every on-screen corner (start, middle and end rows): read before using a clip."""
+    H, W = img.shape[:2]
+    tiles = []
+    for v, (x, y) in enumerate(poly):
+        x, y = int(round(x)), int(round(y))
+        if not (0 <= x < W and 0 <= y < H):
+            continue
+        pad = cv2.copyMakeBorder(img, half, half, half, half, cv2.BORDER_CONSTANT)
+        t = cv2.resize(pad[y:y + 2 * half, x:x + 2 * half], (size, size))
+        cv2.putText(t, str(v), (4, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+        tiles.append(t)
+    return np.hstack(tiles + [np.zeros((size, size * (len(poly) - len(tiles)), 3), np.uint8)] if len(tiles) < len(poly) else tiles)
+
+
 def render(spec_path):
     spec = json.load(open(spec_path))
     tp = os.path.splitext(spec_path)[0] + ".track.json"
@@ -192,7 +265,7 @@ def render(spec_path):
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                             "-r", f"{fps:g}", "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "14",
                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    sheet = []
+    sheet, corner_rows = [], []
     n = min(len(fr), len(tr["polys"]))
     for i in range(n):
         t = i / fps
@@ -202,10 +275,13 @@ def render(spec_path):
         enc.stdin.write(img.tobytes())
         if i in (min(n - 1, round(don * fps) + 1), n // 2, n - 1):
             sheet.append(cv2.resize(img, (W * 600 // H, 600)))
+        if i in (0, n // 2, n - 1):
+            corner_rows.append(corner_strip(img, np.array(tr["polys"][i], np.float32)))
     enc.stdin.close()
     enc.wait()
+    cv2.imwrite(os.path.splitext(out)[0] + "_corners.jpg", np.vstack(corner_rows))
     cv2.imwrite(os.path.splitext(out)[0] + "_check.jpg", np.hstack(sheet))
-    print(f"rendered {out}  {n / fps:.2f}s  check sheet {os.path.splitext(out)[0]}_check.jpg")
+    print(f"rendered {out}  {n / fps:.2f}s  check sheets {os.path.splitext(out)[0]}_check.jpg, _corners.jpg")
 
 
 def grid(video, t, out, crop=None):
