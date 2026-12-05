@@ -16,7 +16,7 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "points": [[x, y], ...],                          # corners in source pixels, in order round the WHOLE
                                                       # building (front and back: points may sit outside the
                                                       # frame where the building runs out of shot)
-    "width": 8, "glow": 14, "glow_amount": 0.35,      # stroke and glow at 1080 wide (scaled to the source)
+    "width": 5, "glow": 10, "glow_amount": 0.35,      # stroke and glow at 1080 wide (scaled to the source)
     "dim": 0.5,                                       # darken everything outside the building (0: off)
     "draw_on": 0.8,                                   # seconds to draw the line on (0: there from the start)
     "out": "brand/outlines/clips/fieldgate-street.mp4"
@@ -183,8 +183,8 @@ def render(spec_path):
     W, H, fps = probe(src)
     fr = frames(src, spec["start"], spec["end"], W, H)
     k = W / 1080
-    width = max(2, round(spec.get("width", 8) * k))
-    glow = spec.get("glow", 14) * k
+    width = max(2, round(spec.get("width", 5) * k))
+    glow = spec.get("glow", 10) * k
     dim, gamt = spec.get("dim", 0.5), spec.get("glow_amount", 0.35)
     don = spec.get("draw_on", 0.8)
     out = rp(spec["out"])
