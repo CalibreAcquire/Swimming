@@ -45,7 +45,7 @@ import json, os, subprocess, sys
 import cv2
 import numpy as np
 
-STAB_SIGMA = float(os.environ.get("STAB_SIGMA", 1))  # frames; 1 measured steadiest (5 Dec)
+STAB_SIGMA = float(os.environ.get("STAB_SIGMA", 0))  # frames; 0 with the dense refinement measured steadiest (5 Dec)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
