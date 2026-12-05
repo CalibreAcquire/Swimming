@@ -51,7 +51,7 @@ BLOCKS = {
     # Instagram ad "what we've sold" with Jake on camera (5 Dec): the hook, the proof without its lead-in,
     # the Deanswift from FAQ 2 and the registered-buyers line from the plan
     "SH1": [(57.75, 65.10, "H1 take 3"), (47.40, 50.85, "H1 take 2, last line")],
-    "S6": [(481.35, 506.90, "proof 6a-6c, last read, from '339'")],
+    "S6": [(481.85, 506.90, "proof 6a-6c, last read, from '339'")],
     "SDS": [(1212.75, 1219.75, "FAQ 2, the Deanswift, third read")],
     "SRB": [(743.85, 750.30, "plan, third read: registered buyers")],
 }
@@ -184,7 +184,7 @@ BROLL = {
                                                                                        # drone, beside Jake (4 Dec)
     "H2": [(488.40, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
     "T6a": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5])],
-    "S6": [(481.35, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5]),
+    "S6": [(481.85, 484.55, BR + "Pinned Instagram Post.mp4", 182.6, [0.5, 0.5]),
            (488.45, 492.25, BR + "611-613 Roman Road.mp4", 5.0, [0.5, 0.42])],
 }
 # transparent overlays: (from, to, file, {format: dy}); the pack's lower thirds and pointers sit on the caption
