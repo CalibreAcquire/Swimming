@@ -13,8 +13,11 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "source": "projects/.../raw/Fieldgate Road Drone video.mov",   # repo-relative
     "start": 17.0, "end": 20.0,                       # the shot (one camera move, no cuts inside)
     "ref": 17.2,                                      # frame the points were picked on
-    "points": [[x, y], ...],                          # corners in source pixels, in order round the building
-    "width": 16, "glow": 34,                          # stroke and glow at 1080 wide (scaled to the source)
+    "points": [[x, y], ...],                          # corners in source pixels, in order round the WHOLE
+                                                      # building (front and back: points may sit outside the
+                                                      # frame where the building runs out of shot)
+    "width": 8, "glow": 14, "glow_amount": 0.35,      # stroke and glow at 1080 wide (scaled to the source)
+    "dim": 0.5,                                       # darken everything outside the building (0: off)
     "draw_on": 0.8,                                   # seconds to draw the line on (0: there from the start)
     "out": "brand/outlines/clips/fieldgate-street.mp4"
   }
@@ -133,8 +136,15 @@ def track(spec_path):
     return out
 
 
-def draw(frame, poly, frac, width, glow):
-    """White outline with a soft glow, drawn on to 'frac' of its length."""
+def draw(frame, poly, frac, width, glow, dim=0.0, glow_amt=0.55):
+    """White outline with a soft glow, drawn on to 'frac' of its length; everything outside the
+    building darkened by 'dim' (0-1), fading in with the line."""
+    if dim > 0 and frac > 0:
+        m = np.zeros(frame.shape[:2], np.uint8)
+        cv2.fillPoly(m, [(poly * 4).astype(np.int32).reshape(-1, 1, 2)], 255, cv2.LINE_AA, shift=2)
+        m = cv2.GaussianBlur(m, (0, 0), max(1.0, width * 0.4)).astype(np.float32) / 255
+        k = 1 - dim * frac * (1 - m)
+        frame = np.clip(frame.astype(np.float32) * k[..., None], 0, 255).astype(np.uint8)
     pts = np.vstack([poly, poly[:1]])
     seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
     total, want = seg.sum(), seg.sum() * frac
@@ -152,7 +162,7 @@ def draw(frame, poly, frac, width, glow):
     pl = (np.array(path) * S).astype(np.int32).reshape(-1, 1, 2)
     cv2.polylines(line, [pl], frac >= 1, 255, width, cv2.LINE_AA, shift=2)
     halo = cv2.GaussianBlur(line, (0, 0), glow / 2.5).astype(np.float32) / 255
-    halo = np.clip(halo * 1.6, 0, 1) * 0.55
+    halo = np.clip(halo * 1.6, 0, 1) * glow_amt
     core = line.astype(np.float32) / 255
     # a faint dark edge under the glow keeps the line readable on pale walls
     shade = np.clip(cv2.GaussianBlur(line, (0, 0), width * 0.9).astype(np.float32) / 255 * 1.4, 0, 1) * 0.22
@@ -173,8 +183,9 @@ def render(spec_path):
     W, H, fps = probe(src)
     fr = frames(src, spec["start"], spec["end"], W, H)
     k = W / 1080
-    width = max(2, round(spec.get("width", 16) * k))
-    glow = spec.get("glow", 34) * k
+    width = max(2, round(spec.get("width", 8) * k))
+    glow = spec.get("glow", 14) * k
+    dim, gamt = spec.get("dim", 0.5), spec.get("glow_amount", 0.35)
     don = spec.get("draw_on", 0.8)
     out = rp(spec["out"])
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -187,7 +198,7 @@ def render(spec_path):
         t = i / fps
         frac = 1.0 if don <= 0 else min(1.0, t / don)
         frac = frac * frac * (3 - 2 * frac)  # eased
-        img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow)
+        img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow, dim, gamt)
         enc.stdin.write(img.tobytes())
         if i in (min(n - 1, round(don * fps) + 1), n // 2, n - 1):
             sheet.append(cv2.resize(img, (W * 600 // H, 600)))
