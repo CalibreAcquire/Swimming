@@ -19,7 +19,8 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "width": 5, "glow": 10, "glow_amount": 0.35,      # stroke and glow at 1080 wide (scaled to the source)
     "dim": 0.5,                                       # darken everything outside the building (0: off)
     "draw_on": 1.5,                                   # seconds to draw the line on (0: there from the start)
-    "out": "brand/outlines/clips/fieldgate-street.mp4"
+    "out": "brand/outlines/clips/fieldgate-street.mp4",
+    "fps": 30                                          # optional: read the shot at this rate (60 fps 4K)
   }
 
 Tracking: features on and around the building (Shi-Tomasi corners, pyramidal Lucas-Kanade, checked
@@ -51,10 +52,11 @@ def probe(path):
     return int(r[0]), int(r[1]), float(n) / float(d)
 
 
-def frames(path, start, end, W, H):
-    """Decoded frames (BGR) of [start, end) as a list."""
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", path, "-t", f"{end - start:.3f}",
-                          "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+def frames(path, start, end, W, H, fps=None):
+    """Decoded frames (BGR) of [start, end) as a list (at 'fps' if given: 60 fps 4K is read at 30)."""
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", path, "-t", f"{end - start:.3f}"]
+                         + (["-vf", f"fps={fps}"] if fps else []) +
+                         ["-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     out, size = [], W * H * 3
     while True:
         b = p.stdout.read(size)
@@ -165,7 +167,8 @@ def track(spec_path):
     spec = json.load(open(spec_path))
     src = rp(spec["source"])
     W, H, fps = probe(src)
-    fr = frames(src, spec["start"], spec["end"], W, H)
+    fps = spec.get("fps", fps)
+    fr = frames(src, spec["start"], spec["end"], W, H, spec.get("fps"))
     g = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in fr]
     r = min(len(g) - 1, max(0, round((spec["ref"] - spec["start"]) * fps)))
     polys = [None] * len(g)
@@ -254,8 +257,9 @@ def render(spec_path):
     tr = json.load(open(tp))
     src = rp(spec["source"])
     W, H, fps = probe(src)
-    fr = frames(src, spec["start"], spec["end"], W, H)
-    k = W / 1080
+    fps = spec.get("fps", fps)
+    fr = frames(src, spec["start"], spec["end"], W, H, spec.get("fps"))
+    k = min(W, H) / 1080  # line weights are for a 1080-wide reel / 1080p frame
     width = max(2, round(spec.get("width", 5) * k))
     glow = spec.get("glow", 10) * k
     dim, gamt = spec.get("dim", 0.5), spec.get("glow_amount", 0.35)

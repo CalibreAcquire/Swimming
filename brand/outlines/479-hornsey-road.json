@@ -1,0 +1,46 @@
+{
+ "name": "479-hornsey-road",
+ "source": "projects/2026-11-25_hornsey-road-sold-stc/raw/DJI_20260828_124208_202_video.MP4",
+ "start": 1.5,
+ "end": 5.5,
+ "ref": 2.0,
+ "fps": 30,
+ "points": [
+  [
+   1386,
+   214
+  ],
+  [
+   2137,
+   325
+  ],
+  [
+   2140,
+   1380
+  ],
+  [
+   2155,
+   1380
+  ],
+  [
+   2155,
+   2030
+  ],
+  [
+   1352,
+   2048
+  ],
+  [
+   1352,
+   1380
+  ],
+  [
+   1392,
+   1380
+  ]
+ ],
+ "draw_on": 1.5,
+ "dim": 0.5,
+ "out": "brand/outlines/clips/479-hornsey-road.mp4",
+ "note": "Front elevation only (street-level gimbal shot, the rear can't be seen). Shop with the white first floor and two brick floors above, between the shopfront pilasters; includes the flat door (479) on the right."
+}
