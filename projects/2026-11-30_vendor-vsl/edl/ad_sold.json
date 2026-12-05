@@ -1,0 +1,164 @@
+{
+ "title": "Vendor VSL v3.1 (ad_sold)",
+ "source": "../work/selects_ad_sold.mkv",
+ "transcript": "../work/selects_ad_sold.mkv.json",
+ "format": "4x5",
+ "look": "house",
+ "max_gap": 0.4,
+ "silence_db": "auto",
+ "pad": [
+  0.06,
+  0.12
+ ],
+ "anchor": [
+  1280,
+  520
+ ],
+ "zoom": {
+  "wide": 1.0,
+  "tight": 1.06,
+  "every": 8.0
+ },
+ "shots": [
+  {
+   "at": 0.31,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 11.33,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 36.59,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  },
+  {
+   "at": 43.57,
+   "zoom": 1.0,
+   "move": "push",
+   "to": 1.08
+  }
+ ],
+ "audio": {
+  "preset": "full"
+ },
+ "music": {
+  "track": 770,
+  "start": 0,
+  "bed": -27
+ },
+ "broll": [
+  {
+   "from": 5.51,
+   "to": 7.46,
+   "file": "../graphics/ig_ad/slide_02.png",
+   "graphic": true
+  },
+  {
+   "from": 11.13,
+   "to": 13.83,
+   "file": "../../2026-11-26_brand-reel-rebuild/raw/Pinned Instagram Post.mp4",
+   "start": 182.6,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "move": "none"
+  },
+  {
+   "from": 13.83,
+   "to": 17.73,
+   "file": "../graphics/ig_ad/slide_03.png",
+   "graphic": true
+  },
+  {
+   "from": 17.73,
+   "to": 21.53,
+   "file": "../../2026-11-26_brand-reel-rebuild/raw/611-613 Roman Road.mp4",
+   "start": 5.0,
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "move": "none"
+  },
+  {
+   "from": 21.53,
+   "to": 25.38,
+   "file": "../graphics/ig_ad/slide_07.png",
+   "graphic": true
+  },
+  {
+   "from": 25.38,
+   "to": 31.38,
+   "file": "../graphics/ig_ad/slide_09.png",
+   "graphic": true
+  },
+  {
+   "from": 39.03,
+   "to": 43.39,
+   "file": "../graphics/ig_ad/slide_06.png",
+   "graphic": true
+  }
+ ],
+ "overlays": [
+  {
+   "from": 0.26,
+   "to": 3.36,
+   "file": "../graphics/pack/VSL_16x9/LT_02_Fabian_House.png",
+   "dy": -360
+  }
+ ],
+ "tail": [
+  {
+   "file": "../graphics/ig_ad/end_card_4x5.mp4",
+   "dur": 3.6
+  }
+ ],
+ "outro": false,
+ "joins": [
+  7.68,
+  11.12,
+  36.4,
+  43.52
+ ],
+ "captions": "We sold | Fabian House | on Cannon Street Road | for [£4,775,000]. | Two shops | and [nine flats]. | The owner | hadn't planned to sell | until they *replied* | to one of our letters. | [339 to 343] | Commercial Road. | [Three shops] | and eight flats. | Sold for [£3,600,000]. | [611] Roman Road, | a former *bank* | in Mile End. | Sold for [£1,200,000] | to a buyer | who found it | on [Instagram.] | [372] High Road | in Woodford Green, | a freehold opticians. | Sold for [£410,000]. | We sold it | as a going concern, | which saved the buyer | [£82,000] in VAT. | The Deanswift, | a derelict pub | on Deancross Street, | was priced | to sell quickly, | and it exchanged | within [a week] | at [£1,250,000]. | Our registered buyers | get it first | for [three weeks.] | These are investors | who have already told us | exactly what they want.",
+ "reveal": "phrase",
+ "caption_fade": true,
+ "key_colour": "white",
+ "caption_base": 1290,
+ "caption_map": {
+  "bold": "card_plain",
+  "italic": "italic",
+  "key": "card_italic"
+ },
+ "caption_sizes": {
+  "card_plain": 54,
+  "italic": 70,
+  "card_italic": 100
+ },
+ "srt_terms": [
+  "Fabian House",
+  "Cannon Street Road",
+  "Calibre Acquire",
+  "Home Counties",
+  "Commercial Road",
+  "Roman Road",
+  "Mile End",
+  "Woodford Green",
+  "Deanswift",
+  "Deancross Street",
+  "VAT",
+  "EPC",
+  "For Sale",
+  "Instagram",
+  "London",
+  "Monday"
+ ]
+}
