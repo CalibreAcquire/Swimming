@@ -311,7 +311,7 @@ CUTS = {
                      tail=[{"file": IG + "end_card_4x5.mp4", "dur": 3.6}], bed=-27),
     "ad_sold_tall": dict(blocks=["SH1", "S6", "SDS", "SRB"], fmt="4x5", selects="ad_sold", style="lux_light",
                          tail=[{"file": IG + "end_card_4x5.mp4", "dur": 3.6}], bed=-27,
-                         edl={"caption_base": 1090}),
+                         edl={"caption_base": 1090}, stack_y=0.6),  # face higher: captions sit under the chin
 }
 
 
@@ -346,7 +346,7 @@ def build(name):
         for a, b, f, st, fo, *opt in BROLL.get(blk, []):
             broll.append({"from": m(a), "to": m(b), "file": f, "start": st, "focus": fo, "move": "none",
                           **({"side": True} if "side" in opt and cut.get("fmt", "16x9") == "16x9" else {}),
-                          **({"stack": True} if "stack" in opt and cut.get("fmt", "16x9") != "16x9" else {})})
+                          **({"stack": True, "stack_y": cut.get("stack_y", 0.54)} if "stack" in opt and cut.get("fmt", "16x9") != "16x9" else {})})
         for a, b, f, dy in OVER.get(blk, []):
             overlays.append({"from": m(a), "to": m(b), "file": f, "dy": dy.get(cut.get("fmt", "16x9"), 0)})
     broll.sort(key=lambda x: x["from"])

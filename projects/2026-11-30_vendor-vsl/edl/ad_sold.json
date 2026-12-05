@@ -70,7 +70,8 @@
     0.5
    ],
    "move": "none",
-   "stack": true
+   "stack": true,
+   "stack_y": 0.54
   },
   {
    "from": 13.83,
