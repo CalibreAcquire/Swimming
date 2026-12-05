@@ -1195,7 +1195,8 @@ def base_window(edit):
     sw, sh = probe_size(edit.src)
     if edit.fmt == "16x9":
         return 0, 0, sw, sh
-    bw = sh * 9 / 16
+    bw = sh * edit.F["W"] / edit.F["H"]  # the output's own shape (was 9:16 for every tall format, which
+                                          # stretched 4:5 renders 1.42x wide: Jake, 5 Dec 2026)
     ax = edit.cfg.get("anchor", [sw / 2, sh / 3])[0]
     x0 = min(max(0, ax - bw / 2), sw - bw)
     return x0, 0, bw, sh
