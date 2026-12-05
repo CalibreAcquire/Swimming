@@ -3,8 +3,8 @@
 Two versions. Run the talking-head one first: same copy, same Learn more page. Use the music-only one as a second ad in the same ad set and let Meta show the better performer.
 
 ## A. Talking head (Jake on camera), 48 s
-- Feed (4:5): exports/2026-11-30_vendor-vsl_ig-ad-talking_4x5_v2.mp4
-- Stories and Reels (9:16): exports/2026-11-30_vendor-vsl_ig-ad-talking_9x16_v2.mp4
+- Feed (4:5): exports/2026-11-30_vendor-vsl_ig-ad-talking_4x5_v3.mp4
+- Stories and Reels (9:16): exports/2026-11-30_vendor-vsl_ig-ad-talking_9x16_v3.mp4
 - Lines from the Vendor VSL (30 Nov): the Fabian House hook and letter line; Commercial Road, Roman Road, Woodford Green and the £82,000 VAT saving; the Deanswift; "Our registered buyers get it first for three weeks...". Each sale cuts to its drone shot or carousel card. Ends on the Learn more card.
 - Spoken slip kept, as in the VSL: "an ongoing concern" (caption says "a going concern").
 - Rebuild: edl/build_vsl.py ad_sold ad_sold_tall, then calibre_edit render; the 9:16 is ad_sold_tall set 150 px down on 1080x1920.

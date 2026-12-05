@@ -57,9 +57,9 @@ v4 and v5 dropped soft words ("I read", "A standard sale"); v6 follow-up used a 
 | Page | `exports/2026-11-30_vendor-vsl_page_v6.mp4` | 4:31 | -14.0 | -1.7 | 0 | clean | clean (whisper noise only) |
 | Follow-up | `exports/2026-11-30_vendor-vsl_followup_v7.mp4` | 4:28 | -14.1 | -1.7 | 0 | clean | clean |
 | Thank-you | `exports/2026-11-30_vendor-vsl_thankyou_v7.mp4` | 4:13 | -14.1 | -1.7 | 0 | clean | clean |
-| Ad H1 | `exports/2026-11-30_vendor-vsl_ad-h1_v6.mp4` | 0:44 | -14.0 | -1.9 | 0 | clean | clean |
-| Ad H2 | `exports/2026-11-30_vendor-vsl_ad-h2_v6.mp4` | 0:40 | -14.0 | -1.7 | 0 | clean | clean |
-| Ad H3 | `exports/2026-11-30_vendor-vsl_ad-h3_v7.mp4` | 0:44 | -14.1 | -1.9 | 0 | clean | clean |
+| Ad H1 | `exports/2026-11-30_vendor-vsl_ad-h1_v7.mp4` | 0:44 | -14.0 | -1.9 | 0 | clean | clean |
+| Ad H2 | `exports/2026-11-30_vendor-vsl_ad-h2_v7.mp4` | 0:40 | -14.0 | -1.7 | 0 | clean | clean |
+| Ad H3 | `exports/2026-11-30_vendor-vsl_ad-h3_v8.mp4` | 0:44 | -14.1 | -1.9 | 0 | clean | clean |
 
 Every flagged script difference was re-listened in a short clip: the rest are whisper mishearings over music,
 Jake's own paraphrase ("I would always suggest"), or "an ongoing concern" (kept, Jake 30 Nov).
@@ -78,7 +78,7 @@ audited analysis caches restored, so every cut point is as audited.
 | Thank-you | `exports/2026-11-30_vendor-vsl_thankyou_v8.mp4` | 4:13 | -14.1 | -1.7 | 0 |
 
 Same lengths and segment counts as the audited versions; split-screen frames checked on all three. Superseded:
-page_v6, followup_v7, thankyou_v7. Ads unchanged: ad-h1_v6, ad-h2_v6, ad-h3_v7.
+page_v6, followup_v7, thankyou_v7. Ads unchanged: ad-h1_v7, ad-h2_v7, ad-h3_v8.
 
 ## Instagram ad "What we've sold" (5 Dec 2026)
 - Built from approved material only: Pin 3 carousel v2 slides (page counter removed), the outlined drone shots of Commercial Road and Roman Road in the carousel template, Autofahren from brand/music. `edl/build_ig_ad.py`.
