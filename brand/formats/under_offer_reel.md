@@ -25,6 +25,7 @@ housebuilder agent's SSTC reel (we copy the format only, never their footage or 
 - Listing rules apply: never "off-market"; no buyer details.
 - Caption: one line of status + address, two or three factual bullets (type of building,
   units/area), the register line and URL. Comment keyword only if a campaign applies.
+- No outro (Jake, 6 Dec 2026: property videos end on the wordmark shot).
 - Posts: Instagram reel + YouTube Short + TikTok, same file and cover.
 
 ## Trigger

@@ -69,7 +69,7 @@ edl = {
     # v4 (Jake: "much smaller logo on the last shot, a bit faded"): 560 -> 240 px wide, 75% opacity, 0.8 s fade
     "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.41,
                "opacity": 0.75, "fade": 0.8}],
-    "outro": True,
+    "outro": False,  # Jake, 6 Dec: no outro on property videos
 }
 json.dump(edl, open("edl/reel.json", "w"), indent=1)
-print(f"{len(out)} shots, {total:.2f} s + outro")
+print(f"{len(out)} shots, {total:.2f} s")
