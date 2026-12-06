@@ -135,7 +135,7 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 - Property footage look (6 Dec, 72 Camberwell): "more luxurious and less vibrant": colour down (saturation ~0.72), softer contrast, lifted shadows, highlights rolled off, tungsten yellow taken out of interiors. Filters in projects/2026-12-06_72-camberwell-coming-soon/edl/build_reel.py (LUX_INT, LUX_EXT); use them on property reels.
 - Property reels, 6 Dec: no highlighted text (no dark bands behind words; a thin crisp shadow is fine for legibility); street name on screen and in public copy, but no door number (e.g. "COMING SOON / Camberwell Church Street"; Jake changed this the same day from door number only).
 - No outro on property videos (listings, coming soon, sold/under offer reels): Jake, 6 Dec. EDL "outro": false.
-- Straight top line on building outlines (6 Dec): along the front parapet, not stepping round set-back roof structures.
+- Straight top line on building outlines (6 Dec): one line from the top-left corner to the top-right corner, each set on the building's own roofline at that corner (where the parapet steps up, the right corner goes on the higher part), not stepping round roof structures and not levelled through them.
 - Closing wordmark on property reels: small (about 240 px wide on 1080) and a little faded (75% opacity), fading in (6 Dec).
 - Property reels: slower pace, about 2 s per shot (four beats), not 1 s (6 Dec, 72 Camberwell).
 - Status text fades in and out slowly (about 0.8 s each way), 6 Dec.
