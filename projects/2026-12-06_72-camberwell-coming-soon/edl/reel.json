@@ -169,8 +169,10 @@
    "from": 19.4999,
    "to": 22.4666,
    "file": "wordmark-white.png",
-   "width": 560,
-   "y": 0.36
+   "width": 240,
+   "y": 0.41,
+   "opacity": 0.75,
+   "fade": 0.8
   }
  ],
  "outro": true

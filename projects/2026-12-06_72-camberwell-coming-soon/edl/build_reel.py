@@ -49,7 +49,9 @@ edl = {
               "text": LABEL + r"REGISTER TO SEE IT FIRST\N{\fnMontserrat Medium\fs40\fsp2}calibreacquire.co.uk/register"}],
     "bands": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.40, "height": 0.28, "strength": 0.35},
               {"from": close + 0.1, "to": total - 0.05, "y": 0.42, "height": 0.28, "strength": 0.35}],
-    "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 560, "y": 0.36}],
+    # v4 (Jake: "much smaller logo on the last shot, a bit faded"): 560 -> 240 px wide, 75% opacity, 0.8 s fade
+    "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.41,
+               "opacity": 0.75, "fade": 0.8}],
     "outro": True,
 }
 json.dump(edl, open("edl/reel.json", "w"), indent=1)

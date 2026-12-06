@@ -29,7 +29,8 @@ EDL keys (times in OUTPUT seconds unless noted; paths relative to the EDL):
                 and the music isn't ducked; the mix is still mastered to -14 LUFS
   bands         [{"from", "to", "y": 0-1 centre, "height": 0-1, "strength": 0-1, "fade": s}] soft dark
                 horizontal bands under the text (no glow on the letters), fading with it
-  logos         [{"from", "to", "file" (in brand/logos), "width": px, "y": 0-1 centre}] logo images
+  logos         [{"from", "to", "file" (in brand/logos), "width": px, "y": 0-1 centre, "opacity": 0-1,
+                  "fade": s}] logo images
                 centred on screen (e.g. the wordmark over the closing shot); the corner
                 watermark hides while one is showing
   grade         ffmpeg filter for colour (default none: location footage keeps its own colour)
@@ -255,9 +256,13 @@ def render(edl_path, out, draft=False):
               f"[s][wm]overlay={W - wm - m}:{m}:enable='eq(0,{hide})'[l0];")
         ins = ["-i", video, "-i", audio, "-i", os.path.join(ce.LOGOS, "monogram-white.png")]
         for k, g in enumerate(logos):
-            ins += ["-i", os.path.join(ce.LOGOS, g["file"])]
+            ins += ["-loop", "1", "-t", f"{total:.3f}", "-i", os.path.join(ce.LOGOS, g["file"])]
             y = g.get("y", 0.5) * H
-            fc += (f"[{3 + k}:v]scale={g.get('width', 420)}:-1,format=rgba[lg{k}];"
+            # "opacity" 0-1 (Jake, 6 Dec: the closing wordmark smaller and a bit faded), fades in and out
+            op, fd = g.get("opacity", 1.0), g.get("fade", 0.0)
+            fx = (f",fade=t=in:st={g['from']:.3f}:d={fd}:alpha=1,fade=t=out:st={g['to'] - fd:.3f}:d={fd}:alpha=1"
+                  if fd else "")
+            fc += (f"[{3 + k}:v]scale={g.get('width', 420)}:-1,format=rgba,colorchannelmixer=aa={op}{fx}[lg{k}];"
                    f"[l{k}][lg{k}]overlay=(W-w)/2:{y:.0f}-h/2:enable='between(t,{g['from']:.3f},{g['to']:.3f})'[l{k + 1}];")
         ins += band_ins
         fc += (f"[l{len(logos)}]trim=duration={total:.3f},setpts=PTS-STARTPTS[v];"
