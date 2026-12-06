@@ -132,6 +132,7 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 - Status text on an outline ("SOLD STC" then "AGREED OFF MARKET") is NOT a standing rule: only for properties that are sold STC and agreed off market. Ask Jake each time whether a video gets status text, and which words (5 Dec 2026).
 - Outline sides must follow the building's real edges: when the camera looks up, verticals lean (6 Dec: Hornsey Road's left line went straight down while the building leaned). Measure the lean on window jambs and set the corners from it.
 - Socials (reels, covers): status text and cover headlines in Cormorant Garamond (6 Dec); a small spaced label above can stay in Montserrat. YouTube (16:9) unchanged.
+- Property footage look (6 Dec, 72 Camberwell): "more luxurious and less vibrant": colour down (saturation ~0.72), softer contrast, lifted shadows, highlights rolled off, tungsten yellow taken out of interiors. Filters in projects/2026-12-06_72-camberwell-coming-soon/edl/build_reel.py (LUX_INT, LUX_EXT); use them on property reels.
 - Closing wordmark on property reels: small (about 240 px wide on 1080) and a little faded (75% opacity), fading in (6 Dec).
 - Property reels: slower pace, about 2 s per shot (four beats), not 1 s (6 Dec, 72 Camberwell).
 - Status text fades in and out slowly (about 0.8 s each way), 6 Dec.

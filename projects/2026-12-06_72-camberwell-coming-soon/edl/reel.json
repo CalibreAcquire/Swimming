@@ -12,7 +12,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "null"
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3358.MOV",
@@ -24,7 +24,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3357.MOV",
@@ -36,7 +36,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3363.MOV",
@@ -48,7 +48,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3366.mov",
@@ -60,7 +60,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3388.MOV",
@@ -72,7 +72,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3380.MOV",
@@ -84,7 +84,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3370.MOV",
@@ -96,7 +96,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/IMG_3360.MOV",
@@ -108,7 +108,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../work/close_outline_9x16.mp4",
@@ -120,7 +120,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "null"
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   }
  ],
  "audio": [],
