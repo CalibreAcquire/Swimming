@@ -15,7 +15,7 @@ Coming soon: a four-storey Georgian house on Camberwell Church Street, SE5.
 - Two reception rooms joined by opening doors, one of which can be used as a fifth bedroom
 - Basement kitchen-diner, utility area, separate WC
 - Rear garden with private access
-- Currently let as a five-room HMO, estimated rental value £1,000 to £1,100 a room per calendar month
+- Currently let as a five-room HMO at £700 a room per calendar month (£42,000 a year)
 - Available with the tenants in place or with vacant possession
 
 For early details, comment CAMBERWELL.
@@ -26,7 +26,7 @@ Registered buyers see new buildings before full public launch. Apply to join the
 
 Title: Coming soon: four-storey house on Camberwell Church Street, SE5
 
-Description: For early details, comment CAMBERWELL on Instagram. Freehold four-storey terraced house in Camberwell, 2,059 sq ft: four double bedrooms, two reception rooms (one can be used as a fifth bedroom) and a rear garden. Currently let as five rooms; available with vacant possession or with the tenants in place. Registered buyers see it before full public launch: calibreacquire.co.uk/register
+Description: For early details, comment CAMBERWELL on Instagram. Freehold four-storey terraced house in Camberwell, 2,059 sq ft: four double bedrooms, two reception rooms (one can be used as a fifth bedroom) and a rear garden. Currently let as a five-room HMO at £700 a room pcm (£42,000 a year); available with vacant possession or with the tenants in place. Registered buyers see it before full public launch: calibreacquire.co.uk/register
 
 Tags: Camberwell, SE5, property for sale, freehold house, HMO, investment property, London property, Calibre Acquire, coming soon, Southwark
 
