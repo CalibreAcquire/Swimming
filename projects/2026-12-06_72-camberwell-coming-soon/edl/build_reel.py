@@ -1,7 +1,7 @@
 """72 Camberwell Church Street: "Coming soon" reel, early release (6 Dec 2026).
 Format: brand/formats/under_offer_reel.md with the status "COMING SOON". Music only, chilled
 (Jake, 5 Nov: listing reels chilled, not house): Serene View (443, 117.5 bpm, beat 0.5106 s,
-on the beat from 4.11 s). 6-beat opening with the status and address, 2-beat shots, 6-beat close
+on the beat from 4.11 s). 6-beat opening with the status and address, 4-beat shots (v3, Jake: "slower will work better"; was 2-beat), 6-beat close
 on the wordmark and the register link.
 6 Dec v2 (Jake: opening far too dark; outline the building): the two street shots carry the
 outline (brand/outlines/72-camberwell-church-street-open/close.json: outside darkened by half, the
@@ -18,16 +18,14 @@ DARK = "eq=brightness=-0.10:contrast=0.94:saturation=0.9,vignette=angle=PI/3.2"
 TONE = "eq=saturation=0.9"
 shots = [  # (file, in, beats, move, focus, zoom, grade)
     ("../work/open_outline_9x16.mp4", 0.0, 6, "none", [0.5, 0.5], 1.0, "null"),  # No. 72 outlined (outline.py)
-    ("IMG_3358.MOV", 1.6, 2, "none", [0.5, 0.5], 1.0, None),     # reception room
-    ("IMG_3357.MOV", 1.0, 2, "none", [0.5, 0.5], 1.0, None),     # front room, bay window, fireplace
-    ("IMG_3363.MOV", 0.7, 2, "none", [0.5, 0.5], 1.0, None),     # kitchen
-    ("IMG_3366.mov", 4.2, 2, "none", [0.5, 0.5], 1.0, None),     # lower ground kitchen and dining
-    ("IMG_3393.MOV", 2.0, 2, "none", [0.5, 0.5], 1.0, None),     # hall, timber floor, stairs
-    ("IMG_3388.MOV", 2.2, 2, "none", [0.5, 0.5], 1.0, None),     # stairs and landing
-    ("IMG_3380.MOV", 2.0, 2, "none", [0.5, 0.5], 1.0, None),     # top-floor bedroom
-    ("IMG_3370.MOV", 1.2, 2, "none", [0.5, 0.5], 1.0, None),     # bathroom
-    ("IMG_3356.MOV", 5.0, 2, "none", [0.5, 0.5], 1.0, None),     # front room, other side
-    ("IMG_3360.MOV", 1.2, 2, "none", [0.5, 0.5], 1.0, None),     # rear garden
+    ("IMG_3358.MOV", 1.6, 4, "none", [0.5, 0.5], 1.0, None),     # reception room
+    ("IMG_3357.MOV", 1.0, 4, "none", [0.5, 0.5], 1.0, None),     # front room, bay window, fireplace
+    ("IMG_3363.MOV", 0.7, 4, "none", [0.5, 0.5], 1.0, None),     # kitchen
+    ("IMG_3366.mov", 4.2, 4, "none", [0.5, 0.5], 1.0, None),     # lower ground kitchen and dining
+    ("IMG_3388.MOV", 2.2, 4, "none", [0.5, 0.5], 1.0, None),     # stairs and landing
+    ("IMG_3380.MOV", 2.0, 4, "none", [0.5, 0.5], 1.0, None),     # top-floor bedroom
+    ("IMG_3370.MOV", 1.2, 4, "none", [0.5, 0.5], 1.0, None),     # bathroom
+    ("IMG_3360.MOV", 1.2, 4, "none", [0.5, 0.5], 1.0, None),     # rear garden
     ("../work/close_outline_9x16.mp4", 0.0, 6, "none", [0.5, 0.5], 1.0, "null"),  # frontage outlined, close
 ]
 out, t = [], 0

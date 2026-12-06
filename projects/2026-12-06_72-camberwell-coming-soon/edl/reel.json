@@ -17,7 +17,7 @@
   {
    "file": "../raw/IMG_3358.MOV",
    "in": 1.6,
-   "dur": 1.0333,
+   "dur": 2.0333,
    "move": "none",
    "focus": [
     0.5,
@@ -29,7 +29,7 @@
   {
    "file": "../raw/IMG_3357.MOV",
    "in": 1.0,
-   "dur": 1.0,
+   "dur": 2.0333,
    "move": "none",
    "focus": [
     0.5,
@@ -41,7 +41,7 @@
   {
    "file": "../raw/IMG_3363.MOV",
    "in": 0.7,
-   "dur": 1.0333,
+   "dur": 2.0667,
    "move": "none",
    "focus": [
     0.5,
@@ -53,19 +53,7 @@
   {
    "file": "../raw/IMG_3366.mov",
    "in": 4.2,
-   "dur": 1.0,
-   "move": "none",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
-  },
-  {
-   "file": "../raw/IMG_3393.MOV",
-   "in": 2.0,
-   "dur": 1.0333,
+   "dur": 2.0333,
    "move": "none",
    "focus": [
     0.5,
@@ -77,7 +65,7 @@
   {
    "file": "../raw/IMG_3388.MOV",
    "in": 2.2,
-   "dur": 1.0333,
+   "dur": 2.0333,
    "move": "none",
    "focus": [
     0.5,
@@ -89,7 +77,7 @@
   {
    "file": "../raw/IMG_3380.MOV",
    "in": 2.0,
-   "dur": 1.0,
+   "dur": 2.0667,
    "move": "none",
    "focus": [
     0.5,
@@ -101,19 +89,7 @@
   {
    "file": "../raw/IMG_3370.MOV",
    "in": 1.2,
-   "dur": 1.0333,
-   "move": "none",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "zoom": 1.0,
-   "grade": "eq=saturation=0.9"
-  },
-  {
-   "file": "../raw/IMG_3356.MOV",
-   "in": 5.0,
-   "dur": 1.0333,
+   "dur": 2.0333,
    "move": "none",
    "focus": [
     0.5,
@@ -125,7 +101,7 @@
   {
    "file": "../raw/IMG_3360.MOV",
    "in": 1.2,
-   "dur": 1.0,
+   "dur": 2.0333,
    "move": "none",
    "focus": [
     0.5,
@@ -164,8 +140,8 @@
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON\\N{\\fnCormorant Garamond Medium\\fs118\\fsp0}72 Camberwell\\NChurch Street"
   },
   {
-   "from": 14.166500000000001,
-   "to": 16.2832,
+   "from": 20.299899999999997,
+   "to": 22.4166,
    "y": 0.47,
    "fade": 0.6,
    "halo": false,
@@ -181,8 +157,8 @@
    "strength": 0.35
   },
   {
-   "from": 13.3665,
-   "to": 16.2832,
+   "from": 19.4999,
+   "to": 22.4166,
    "y": 0.42,
    "height": 0.28,
    "strength": 0.35
@@ -190,8 +166,8 @@
  ],
  "logos": [
   {
-   "from": 13.3665,
-   "to": 16.3332,
+   "from": 19.4999,
+   "to": 22.4666,
    "file": "wordmark-white.png",
    "width": 560,
    "y": 0.36
