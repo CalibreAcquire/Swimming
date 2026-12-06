@@ -10,16 +10,23 @@ HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE);
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, "scripts"))
 from build_reel import LUX_EXT  # noqa: E402
 import outline as ol  # noqa: E402
-OUT = os.path.join(PROJ, "thumbnails", "2026-12-06_72-camberwell_coming-soon-cover_v6.jpg")
-spec = json.load(open(os.path.join(REPO, "brand", "outlines", "72-camberwell-church-street-open.json")))
+# v7 (Jake: "a more straight-on, central shot"): the moment the house is centred in the frame
+SHOT, T, VER = (sys.argv[1], float(sys.argv[2]), sys.argv[3]) if len(sys.argv) > 3 else ("open", 3.27, "v7")
+OUT = os.path.join(PROJ, "thumbnails", f"2026-12-06_72-camberwell_coming-soon-cover_{VER}.jpg")
+spec = json.load(open(os.path.join(REPO, "brand", "outlines", f"72-camberwell-church-street-{SHOT}.json")))
+track = json.load(open(os.path.join(REPO, "brand", "outlines", f"72-camberwell-church-street-{SHOT}.track.json")))
 raw = os.path.join(PROJ, "work", "cover_raw.png")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.5", "-i", os.path.join(PROJ, "raw", "IMG_3396.MOV"),
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{T:.3f}", "-i", os.path.join(REPO, spec["source"]),
                 "-frames:v", "1", raw], check=True)
 im = cv2.imread(raw); h, w = im.shape[:2]
 m = ol.sky_mask(im)
 em = np.zeros(m.shape, np.uint8)
+k = min(len(track["polys"]) - 1, max(0, round((T - spec["start"]) * track["fps"])))
+M, _ = cv2.estimateAffinePartial2D(np.array(track["polys"][track["ref_frame"]], np.float32),
+                                   np.array(track["polys"][k], np.float32))  # erase boxes follow the house
 for x0, y0, x1, y1 in spec["sky"]["erase"]:
-    cv2.rectangle(em, (x0, y0), (x1, y1), 255, -1)
+    q = cv2.transform(np.array([[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]], np.float32), M)[0]
+    cv2.fillConvexPoly(em, q.astype(np.int32), 255)
 m = np.maximum(m, cv2.GaussianBlur(em.astype(np.float32) / 255, (0, 0), 2.0))[..., None]
 im = np.clip(im * (1 - m) + ol.sky_plate(h, w, spec["sky"]) * m, 0, 255).astype(np.uint8)
 cv2.imwrite(raw, im)
