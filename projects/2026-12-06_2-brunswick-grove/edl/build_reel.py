@@ -43,11 +43,11 @@ edl = {
     "music": {"track": 440, "start": 18.25, "bed": -8, "master": False,  # about -20 LUFS after the softening
               "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"},
     "music_led": True,
-    "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.105,  # in the sky above the house "fade": 0.8, "halo": False, "shadow": 2,
+    "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.105, "fade": 0.8, "halo": False, "shadow": 2,  # in the sky above the house
               "text": LABEL + "COMING SOON"},
              {"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.15, "fade": 0.8, "halo": False, "shadow": 2,
               "text": SERIF + "Brunswick Grove"},
-             {"from": close + 0.9, "to": total - 0.05, "y": 0.545,  # open sky below the branches "fade": 0.6, "halo": False, "shadow": 2,
+             {"from": close + 0.9, "to": total - 0.05, "y": 0.545, "fade": 0.6, "halo": False, "shadow": 2,  # open sky below the branches
               "text": LABEL + r"REGISTER TO SEE IT FIRST\N{\fnMontserrat Medium\fs40\fsp2}calibreacquire.co.uk/register"}],
     "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.475,
                "opacity": 0.75, "fade": 0.8}],

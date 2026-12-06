@@ -3,7 +3,7 @@
  "fps": 30,
  "shots": [
   {
-   "file": "../work/open_outline_9x16.mp4",
+   "file": "../work/front_outline_9x16.mp4",
    "in": 0.0,
    "dur": 3.2,
    "move": "none",
@@ -15,8 +15,8 @@
    "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3358.MOV",
-   "in": 1.6,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 19.6,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -27,8 +27,8 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3357.MOV",
-   "in": 1.0,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 25.4,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -39,8 +39,8 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3363.MOV",
-   "in": 0.7,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 87.6,
    "dur": 2.1667,
    "move": "none",
    "focus": [
@@ -51,8 +51,8 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3366.mov",
-   "in": 4.2,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 91.6,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -63,8 +63,20 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3388.MOV",
-   "in": 2.2,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 44.4,
+   "dur": 2.1333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 104.6,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -75,8 +87,8 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3380.MOV",
-   "in": 2.0,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 112.2,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -87,8 +99,8 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3370.MOV",
-   "in": 1.2,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 120.6,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -99,8 +111,8 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3360.MOV",
-   "in": 1.2,
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 145.6,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -111,7 +123,7 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../work/close_outline_9x16.mp4",
+   "file": "../work/park_sky_9x16.mp4",
    "in": 0.0,
    "dur": 3.2,
    "move": "none",
@@ -127,7 +139,7 @@
  "music": {
   "track": 440,
   "start": 18.25,
-  "bed": -29,
+  "bed": -8,
   "master": false,
   "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"
  },
@@ -136,59 +148,38 @@
   {
    "from": 0.25,
    "to": 3.1500000000000004,
-   "y": 0.343,
+   "y": 0.105,
    "fade": 0.8,
    "halo": false,
+   "shadow": 2,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
   },
   {
    "from": 0.25,
    "to": 3.1500000000000004,
-   "y": 0.388,
+   "y": 0.15,
    "fade": 0.8,
    "halo": false,
-   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}72 Camberwell"
+   "shadow": 2,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Brunswick Grove"
   },
   {
-   "from": 0.25,
-   "to": 3.1500000000000004,
-   "y": 0.436,
-   "fade": 0.8,
-   "halo": false,
-   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Church Street"
-  },
-  {
-   "from": 21.1998,
-   "to": 23.4498,
-   "y": 0.47,
+   "from": 23.333,
+   "to": 25.583,
+   "y": 0.545,
    "fade": 0.6,
    "halo": false,
+   "shadow": 2,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REGISTER TO SEE IT FIRST\\N{\\fnMontserrat Medium\\fs40\\fsp2}calibreacquire.co.uk/register"
-  }
- ],
- "bands": [
-  {
-   "from": 0.25,
-   "to": 3.1500000000000004,
-   "y": 0.4,
-   "height": 0.28,
-   "strength": 0.35
-  },
-  {
-   "from": 20.399800000000003,
-   "to": 23.4498,
-   "y": 0.42,
-   "height": 0.28,
-   "strength": 0.35
   }
  ],
  "logos": [
   {
-   "from": 20.399800000000003,
-   "to": 23.4998,
+   "from": 22.533,
+   "to": 25.633,
    "file": "wordmark-white.png",
    "width": 240,
-   "y": 0.41,
+   "y": 0.475,
    "opacity": 0.75,
    "fade": 0.8
   }

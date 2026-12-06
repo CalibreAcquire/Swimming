@@ -255,6 +255,9 @@
    "to": 3.1700000000000004,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Coming soon: a four-storey Georgian house"
   },
   {
@@ -262,6 +265,9 @@
    "to": 4.9,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}in Camberwell, South East London."
   },
   {
@@ -269,6 +275,9 @@
    "to": 7.91,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}The house is permitted for a five-bedroom HMO,"
   },
   {
@@ -276,6 +285,9 @@
    "to": 10.27,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}sold with the tenants or vacant possession."
   },
   {
@@ -283,6 +295,9 @@
    "to": 14.17,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Estimated rental value: £1,000 to £1,100"
   },
   {
@@ -290,6 +305,9 @@
    "to": 15.6,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}a room per calendar month."
   },
   {
@@ -297,6 +315,9 @@
    "to": 18.55,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}As well as being an investment opportunity,"
   },
   {
@@ -304,6 +325,9 @@
    "to": 21.1,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}it could be turned back into a single residential house."
   },
   {
@@ -311,6 +335,9 @@
    "to": 23.72,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Downstairs: two reception rooms,"
   },
   {
@@ -318,6 +345,9 @@
    "to": 25.36,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}joined by opening doors,"
   },
   {
@@ -325,6 +355,9 @@
    "to": 26.36,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}a separate WC"
   },
   {
@@ -332,6 +365,9 @@
    "to": 28.759999999999998,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and garden to the rear with private access,"
   },
   {
@@ -339,6 +375,9 @@
    "to": 29.65,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}useful for bikes."
   },
   {
@@ -346,6 +385,9 @@
    "to": 33.09,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}In the basement: a kitchen-diner,"
   },
   {
@@ -353,6 +395,9 @@
    "to": 35.4,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}separate utility area and a storage cupboard."
   },
   {
@@ -360,6 +405,9 @@
    "to": 37.580000000000005,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: four double bedrooms"
   },
   {
@@ -367,12 +415,18 @@
    "to": 39.46,
    "y": 0.785,
    "fade": 0.12,
+   "halo": false,
+   "shadow": 2,
+   "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and two bathrooms over two floors."
   },
   {
    "from": 40.35,
    "to": 43.900000000000006,
    "y": 0.765,
+   "fade": 0.6,
+   "halo": false,
+   "shadow": 2,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR EARLY DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment CAMBERWELL"
   }
  ],

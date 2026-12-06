@@ -1,0 +1,247 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../work/open_outline_9x16.mp4",
+   "in": 0.0,
+   "dur": 5.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3388.MOV",
+   "in": 2.2,
+   "dur": 2.8,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3380.MOV",
+   "in": 2.0,
+   "dur": 2.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3383.MOV",
+   "in": 1.0,
+   "dur": 2.7,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3366.mov",
+   "in": 4.2,
+   "dur": 2.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3385.MOV",
+   "in": 1.0,
+   "dur": 2.3,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3382.MOV",
+   "in": 3.0,
+   "dur": 2.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/close_outline_9x16.mp4",
+   "in": 0.0,
+   "dur": 4.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  }
+ ],
+ "audio": [
+  {
+   "file": "../work/vo_investor.wav",
+   "a": 0,
+   "b": 22.36,
+   "at": 0.6,
+   "gain": 0
+  }
+ ],
+ "music": {
+  "track": 440,
+  "start": 18.25,
+  "bed": -29,
+  "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"
+ },
+ "text": [
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.25,
+   "to": 4.9,
+   "y": 0.343,
+   "fade": 0.8,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FIVE-ROOM HMO · COMING SOON"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.25,
+   "to": 4.9,
+   "y": 0.388,
+   "fade": 0.8,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Camberwell"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.25,
+   "to": 4.9,
+   "y": 0.436,
+   "fade": 0.8,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Church Street"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.74,
+   "to": 3.1700000000000004,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Coming soon: a four-storey Georgian house"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 3.22,
+   "to": 4.9,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}in Camberwell, South East London."
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 5.16,
+   "to": 7.91,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}The house is permitted for a five-bedroom HMO,"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 7.96,
+   "to": 10.27,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}sold with the tenants or vacant possession."
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 10.32,
+   "to": 14.17,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Estimated rental value: £1,000 to £1,100"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 14.22,
+   "to": 15.6,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}a room per calendar month."
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 16.25,
+   "to": 17.779999999999998,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: four double bedrooms"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 17.83,
+   "to": 19.66,
+   "y": 0.785,
+   "fade": 0.12,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and two bathrooms over two floors."
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 20.4,
+   "to": 23.95,
+   "y": 0.765,
+   "fade": 0.6,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR EARLY DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment CAMBERWELL"
+  }
+ ],
+ "logos": [
+  {
+   "from": 20.1,
+   "to": 24.0,
+   "file": "wordmark-white.png",
+   "width": 240,
+   "y": 0.39,
+   "opacity": 0.75,
+   "fade": 0.8
+  }
+ ],
+ "outro": false
+}

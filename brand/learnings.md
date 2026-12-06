@@ -144,3 +144,6 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 - Handheld footage for reels: stabilise it (outline.py `"stabilise": "perspective"`); the 9:16 crop magnifies shake.
 - Be cautious with the line: every corner exactly on the building's corner, down to the street (5 Dec: the bottom-left corner sat on top of the plinth). Read the _corners.jpg close-ups for every outline before sending.
 - Thin line (thinner again, 5 Dec: 5 px at 1080 wide) with little glow, and darken the footage outside the line. `scripts/outline.py` defaults do this.
+
+## Editor process (6 Dec 2026)
+- Never put a # comment in the middle of a dict line in an EDL builder (a sed edit did this): everything after the # is dropped silently. v12-v16 of the Camberwell reel and v1 of Brunswick Grove lost "halo": False that way and showed the caption glow Jake had removed. After editing a builder, print the generated text entries and check halo/shadow/size.
