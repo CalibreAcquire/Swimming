@@ -67,7 +67,7 @@ BEAT_SHOTS = [  # (file, in, dur, grade) ; durations fit the words (see notes.md
     ("IMG_3358.MOV", 1.6, 2.4, "INT"),                    # downstairs: reception rooms
     ("IMG_3356.MOV", 5.0, 1.5, "INT"),                    # joined by opening doors
     ("IMG_3369.MOV", 1.0, 1.1, "INT"),                    # separate WC
-    ("IMG_3360.MOV", 1.2, 3.6, "INT"),                    # garden to the rear
+    ("../work/garden_sky_9x16.mp4", 0.0, 3.6, "INT"),  # v14: blue sky, no aerial (outline.py, no line)                    # garden to the rear
     ("IMG_3366.mov", 4.2, 2.0, "INT"),                    # basement: kitchen-diner
     ("IMG_3363.MOV", 0.7, 1.8, "INT"),                    # kitchen
     ("IMG_3364.MOV", 1.0, 1.85, "INT"),                   # dining end

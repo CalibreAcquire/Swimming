@@ -1,0 +1,66 @@
+{
+ "name": "72-camberwell-church-street-garden",
+ "source": "projects/2026-12-06_72-camberwell-coming-soon/raw/IMG_3360.MOV",
+ "start": 1.2,
+ "end": 4.9,
+ "ref": 2.5,
+ "fps": 30,
+ "outline": false,
+ "points": [
+  [
+   700,
+   900
+  ],
+  [
+   2100,
+   900
+  ],
+  [
+   2100,
+   1700
+  ],
+  [
+   700,
+   1700
+  ]
+ ],
+ "note": "Rear garden shot: no outline; the rear terrace is tracked only to keep the sky erase boxes on the aerial (Jake, 6 Dec: blue sky on the rear scene too, no aerial).",
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.35,
+  "clouds": 0.12,
+  "erase": [
+   [
+    1480,
+    440,
+    1618,
+    630
+   ],
+   [
+    1500,
+    630,
+    1566,
+    830
+   ]
+  ]
+ },
+ "out": "projects/2026-12-06_72-camberwell-coming-soon/work/garden_sky_9x16.mp4",
+ "variants": [
+  {
+   "out": "projects/2026-12-06_72-camberwell-coming-soon/work/garden_sky_9x16.mp4",
+   "size": [
+    1080,
+    1920
+   ]
+  }
+ ]
+}

@@ -21,6 +21,7 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "draw_on": 1.5,                                   # seconds to draw the line on (0: there from the start)
     "out": "brand/outlines/clips/fieldgate-street.mp4",
     "fps": 30,                                        # optional: read the shot at this rate (60 fps 4K)
+    "outline": false,                                 # optional: no line or darkening (sky work only)
     "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
     "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12,
             "erase": [[x0, y0, x1, y1]]},             # erase: boxes painted with sky (e.g. an aerial)
@@ -483,7 +484,10 @@ def render(spec_path):
             f = L + sat * (f - L)
             f = 128 + con * (f - 128)
             fr[i] = np.clip(f, 0, 255).astype(np.uint8)
-        img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow, dim, gamt)
+        if spec.get("outline", True):
+            img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow, dim, gamt)
+        else:  # tracking only (e.g. to keep a sky "erase" box on an aerial), no line drawn
+            img = fr[i]
         if i in (0, n // 2, n - 1):
             corner_rows.append(corner_strip(img, np.array(tr["polys"][i], np.float32)))
         for j, v in enumerate(variants):

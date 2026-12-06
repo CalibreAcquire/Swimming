@@ -123,8 +123,8 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/IMG_3360.MOV",
-   "in": 1.2,
+   "file": "../work/garden_sky_9x16.mp4",
+   "in": 0.0,
    "dur": 3.6,
    "move": "none",
    "focus": [
