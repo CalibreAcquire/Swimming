@@ -22,7 +22,8 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "out": "brand/outlines/clips/fieldgate-street.mp4",
     "fps": 30,                                        # optional: read the shot at this rate (60 fps 4K)
     "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
-    "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12},
+    "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12,
+            "erase": [[x0, y0, x1, y1]]},             # erase: boxes painted with sky (e.g. an aerial)
                                                       # optional: blue sky over an overcast one
     "variants": [                                     # optional: several files from one track, e.g.
       {"out": "....mp4",                              # a 16:9 master and a 9:16 reel crop, each with its
@@ -463,7 +464,18 @@ def render(spec_path):
         if spec.get("sky"):  # replace an overcast sky (Jake, 6 Dec: "add a blue sky")
             if i == 0:
                 plate = sky_plate(H, W, spec["sky"])
-            m = sky_mask(fr[i])[..., None]
+            m = sky_mask(fr[i])
+            # "erase": boxes (reference-frame pixels) painted with sky too, e.g. a TV aerial above the roof
+            # (Jake, 6 Dec); each box moves with the building (similarity from the reference outline)
+            if spec["sky"].get("erase"):
+                M, _ = cv2.estimateAffinePartial2D(np.array(tr["polys"][tr["ref_frame"]], np.float32),
+                                                   np.array(tr["polys"][min(i, len(tr["polys"]) - 1)], np.float32))
+                em = np.zeros(m.shape, np.uint8)
+                for x0, y0, x1, y1 in spec["sky"]["erase"]:
+                    q = cv2.transform(np.array([[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]], np.float32), M)[0]
+                    cv2.fillConvexPoly(em, (q * 4).astype(np.int32), 255, cv2.LINE_AA, shift=2)
+                m = np.maximum(m, cv2.GaussianBlur(em.astype(np.float32) / 255, (0, 0), 2.0))
+            m = m[..., None]
             fr[i] = np.clip(fr[i].astype(np.float32) * (1 - m) + plate * m, 0, 255).astype(np.uint8)
         if sat != 1.0 or con != 1.0:  # footage only: the line and text stay pure white
             f = fr[i].astype(np.float32)
