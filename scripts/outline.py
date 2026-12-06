@@ -328,6 +328,18 @@ def perspective_stab(fr, tr, n):
     return out
 
 
+def sky_mask_trees(img, above):
+    """Sky seen through bare branches (a park, a garden): every bright, colourless pixel above the horizon
+    row 'above' (0-1 of the height), not only those joined to the top edge, softly keyed so the twigs keep
+    their edges. Use only where nothing pale (render, parapets) stands above the horizon."""
+    h, w = img.shape[:2]
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
+    v, sat = hsv[..., 2], hsv[..., 1]
+    m = np.clip((v - 150) / 50, 0, 1) * np.clip((60 - sat) / 30, 0, 1)
+    ramp = np.clip((above * h - np.arange(h)[:, None]) / (0.02 * h), 0, 1)
+    return cv2.GaussianBlur((m * ramp).astype(np.float32), (0, 0), 1.2)
+
+
 def sky_mask(img, k=4, grad_max=6.0):
     """The sky: bright, colourless, smooth pixels joined to the top edge (flood fill stops at the roofline's
     hard edges, so pale parapets, chimneys and aerials stay). Worked out at 1/k size, feathered, 0-1."""
@@ -465,7 +477,7 @@ def render(spec_path):
         if spec.get("sky"):  # replace an overcast sky (Jake, 6 Dec: "add a blue sky")
             if i == 0:
                 plate = sky_plate(H, W, spec["sky"])
-            m = sky_mask(fr[i])
+            m = sky_mask(fr[i]) if not spec["sky"].get("above") else sky_mask_trees(fr[i], spec["sky"]["above"])
             # "erase": boxes (reference-frame pixels) painted with sky too, e.g. a TV aerial above the roof
             # (Jake, 6 Dec); each box moves with the building (similarity from the reference outline)
             if spec["sky"].get("erase"):

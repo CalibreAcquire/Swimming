@@ -1,0 +1,73 @@
+{
+ "name": "2-brunswick-grove-front",
+ "source": "projects/2026-12-06_2-brunswick-grove/raw/2Brunswick walkthough.mov",
+ "start": 0.5,
+ "end": 3.9,
+ "ref": 2.0,
+ "fps": 30,
+ "draw_on": 1.5,
+ "dim": 0.5,
+ "grade": {
+  "saturation": 0.9,
+  "contrast": 1.0
+ },
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.3,
+  "clouds": 0.12
+ },
+ "points": [
+  [
+   253,
+   1220
+  ],
+  [
+   256,
+   573
+  ],
+  [
+   436,
+   396
+  ],
+  [
+   607,
+   560
+  ],
+  [
+   667,
+   556
+  ],
+  [
+   727,
+   433
+  ],
+  [
+   804,
+   556
+  ],
+  [
+   873,
+   567
+  ],
+  [
+   873,
+   1220
+  ]
+ ],
+ "note": "No. 2 (grey door), mid-terrace between the drainpipe on the left and the white pier by No. 2A on the right; outline follows the gable and the bay's turret roof. Front only (street shot).",
+ "out": "brand/outlines/clips/2-brunswick-grove-front.mp4",
+ "variants": [
+  {
+   "out": "projects/2026-12-06_2-brunswick-grove/work/front_outline_9x16.mp4"
+  }
+ ]
+}

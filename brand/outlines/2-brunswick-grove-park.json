@@ -1,0 +1,49 @@
+{
+ "name": "2-brunswick-grove-park",
+ "source": "projects/2026-12-06_2-brunswick-grove/raw/2Brunswick walkthough.mov",
+ "start": 55.6,
+ "end": 58.9,
+ "ref": 56.5,
+ "fps": 30,
+ "outline": false,
+ "points": [
+  [
+   150,
+   1150
+  ],
+  [
+   930,
+   1150
+  ],
+  [
+   930,
+   1500
+  ],
+  [
+   150,
+   1500
+  ]
+ ],
+ "note": "The park behind the garden (closing shot): no outline, blue sky over the overcast one so the wordmark and register line read.",
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.35,
+  "clouds": 0.12,
+  "above": 0.6
+ },
+ "out": "projects/2026-12-06_2-brunswick-grove/work/park_sky_9x16.mp4",
+ "variants": [
+  {
+   "out": "projects/2026-12-06_2-brunswick-grove/work/park_sky_9x16.mp4"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+"""2 Brunswick Grove, N11: "Coming soon" reel (6 Dec 2026, Jake: "Brunswick is coming soon").
+Footage: Kim's walkthrough (raw/2Brunswick walkthough.mov, 2:41, iPhone 1080x1920, 23.976 fps), one take.
+Facts: Kim's floor plans in Drive (2Brunswick Grove > Floor): kitchen/dining room 8.47 x 5.59 m, living room,
+two bedrooms and a bathroom on each of the first and second floors, rear garden 7.73 x 22.67 m backing onto
+the park. Nothing numeric on screen (no brochure yet; floor plan sizes carry no warranty).
+House style for property reels (brand/learnings.md, 6 Dec): front outlined (brand/outlines/2-brunswick-grove-
+front.json) with a blue sky, luxury grade, music bed, slow 4-beat cuts, title "COMING SOON / Brunswick Grove"
+(street name, no door number, Cormorant Garamond, no glow), small faded wordmark and the register line on the
+close, no outro. Shots without the owners' clutter (kids' garden toys, loft room) left out.
+Run from the project folder."""
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../2026-12-06_72-camberwell-coming-soon/edl"))
+from build_reel import LUX_INT, LUX_EXT  # noqa: E402  (the Camberwell look Jake approved)
+
+BEAT, FPS = 60 / 112.3, 30  # Infinity (440), on the beat from 18.25 s
+W = "../raw/2Brunswick walkthough.mov"
+shots = [  # (file, in, beats, grade)
+    ("../work/front_outline_9x16.mp4", 0.0, 6, LUX_EXT),  # No. 2 outlined, blue sky; title
+    (W, 19.6, 4, LUX_INT),     # kitchen island under the roof lights
+    (W, 25.4, 4, LUX_INT),     # kitchen to the garden doors
+    (W, 87.6, 4, LUX_INT),     # dining area
+    (W, 91.6, 4, LUX_INT),     # living room
+    (W, 44.4, 4, LUX_EXT),     # deck looking over the garden to the park
+    (W, 104.6, 4, LUX_INT),    # bedroom
+    (W, 112.2, 4, LUX_INT),    # bedroom
+    (W, 120.6, 4, LUX_INT),    # bathroom
+    (W, 145.6, 4, LUX_INT),    # shower room
+    ("../work/park_sky_9x16.mp4", 0.0, 6, LUX_EXT),  # the park behind the garden, blue sky; wordmark, register
+]
+out, t = [], 0
+for f, a, beats, grade in shots:
+    t0 = round(t * BEAT * FPS) / FPS
+    t += beats
+    t1 = round(t * BEAT * FPS) / FPS
+    out.append({"file": f, "in": a, "dur": round(t1 - t0, 4), "move": "none", "focus": [0.5, 0.5], "zoom": 1.0,
+                "grade": grade})
+total = round(sum(s["dur"] for s in out), 3)
+close = total - out[-1]["dur"]
+LABEL = r"{\fnMontserrat SemiBold\fs40\fsp6}"
+SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
+edl = {
+    "format": "9x16", "fps": 30, "shots": out, "audio": [],
+    "music": {"track": 440, "start": 18.25, "bed": -8, "master": False,  # about -20 LUFS after the softening
+              "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"},
+    "music_led": True,
+    "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.105,  # in the sky above the house "fade": 0.8, "halo": False, "shadow": 2,
+              "text": LABEL + "COMING SOON"},
+             {"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.15, "fade": 0.8, "halo": False, "shadow": 2,
+              "text": SERIF + "Brunswick Grove"},
+             {"from": close + 0.9, "to": total - 0.05, "y": 0.545,  # open sky below the branches "fade": 0.6, "halo": False, "shadow": 2,
+              "text": LABEL + r"REGISTER TO SEE IT FIRST\N{\fnMontserrat Medium\fs40\fsp2}calibreacquire.co.uk/register"}],
+    "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.475,
+               "opacity": 0.75, "fade": 0.8}],
+    "outro": False,
+}
+json.dump(edl, open("edl/reel.json", "w"), indent=1)
+print(f"{len(out)} shots, {total:.2f} s")
