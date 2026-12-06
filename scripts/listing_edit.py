@@ -22,7 +22,8 @@ EDL keys (times in OUTPUT seconds unless noted; paths relative to the EDL):
                   and ambience laid on the timeline; speech clips are levelled to each other.
                   Leave it empty for a music-only reel
   text          [{"from", "to", "text", "size": px (default 50), "y": 0-1 (default 0.5),
-                  "fade": s (default 0.12), "halo": false (no glow or shadow: Jake's style for socials)}]
+                  "fade": s (default 0.12), "halo": false (no glow or shadow: Jake's style for socials),
+                  "shadow": px (with halo false: a thin crisp drop shadow, no blur)}]
                   "\\N" breaks a line; captions and titles both use this
   music         {"track", "start", "bed", "duck"}  as voice.mix_music
   music_led     true for a reel without speech: the audio clips stay at their set gains (ambience)
@@ -87,6 +88,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             ev.append(f"Dialogue: 0,{ass_time(t['from'])},{ass_time(t['to'])},T,,0,0,0,,{halo}{t['text']}\n")
         # "halo": false = no glow or shadow at all (Jake, 5 Dec); darken the shot under it instead
         tags = rf"{{{pos}\bord0\shad1\4a&HA0&\blur0.4}}" if t.get("halo", True) else rf"{{{pos}\bord0\shad0\blur0.4}}"
+        if not t.get("halo", True) and t.get("shadow"):  # a thin, crisp drop shadow (not a glow): readable on white walls
+            tags = rf"{{{pos}\bord0\shad{t['shadow']}\4c&H000000&\4a&H70&\blur0}}"
         ev.append(f"Dialogue: 1,{ass_time(t['from'])},{ass_time(t['to'])},T,,0,0,0,,{tags}{t['text']}\n")
     return head + "".join(ev)
 

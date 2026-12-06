@@ -82,14 +82,16 @@ close = total - shots[-1]["dur"]
 LABEL = r"{\fnMontserrat SemiBold\fs40\fsp6}"
 SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
 CAP = r"{\fnMontserrat Medium\fs58\fsp0}"
-text = [{"from": 0.25, "to": 4.9, "y": 0.343, "fade": 0.8, "halo": False, "text": LABEL + "COMING SOON"},
-        {"from": 0.25, "to": 4.9, "y": 0.388, "fade": 0.8, "halo": False, "text": SERIF + "72 Camberwell"},
-        {"from": 0.25, "to": 4.9, "y": 0.436, "fade": 0.8, "halo": False, "text": SERIF + "Church Street"}]
+# v10 (Jake: "don't include the address, just the door number"; "no highlighted text": no bands)
+text = [{"from": 0.25, "to": 4.9, "y": 0.355, "fade": 0.8, "halo": False, "text": LABEL + "COMING SOON"},
+        {"from": 0.25, "to": 4.9, "y": 0.415, "fade": 0.8, "halo": False,
+         "text": r"{\fnCormorant Garamond Medium\fs190\fsp0}72"}]
 for k, (s0, words) in enumerate(CAPS):
     a = out_t(s0)
     b = out_t(CAP_END[s0]) if s0 in CAP_END else out_t(CAPS[k + 1][0]) - 0.05
-    text.append({"from": a, "to": b, "y": 0.70, "fade": 0.12, "halo": False, "size": 58, "text": CAP + words})
-text.append({"from": close + 0.4, "to": total - 0.05, "y": 0.47, "fade": 0.6, "halo": False,
+    text.append({"from": a, "to": b, "y": 0.70, "fade": 0.12, "halo": False, "shadow": 2, "size": 58,
+                 "text": CAP + words})
+text.append({"from": close + 0.4, "to": total - 0.05, "y": 0.765,  # below the house, on the darkened street "fade": 0.6, "halo": False,
              "text": LABEL + r"FOR EARLY DETAILS\N{\fnCormorant Garamond Medium\fs84\fsp0}Comment CAMBERWELL"})
 edl = {
     "format": "9x16", "fps": 30, "shots": shots,
@@ -97,9 +99,6 @@ edl = {
     "music": {"track": 440, "start": 18.25, "bed": -29,
               "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"},
     "text": text,
-    "bands": [{"from": 0.25, "to": 4.9, "y": 0.40, "height": 0.28, "strength": 0.35},
-              {"from": 5.0, "to": close, "y": 0.70, "height": 0.17, "strength": 0.5, "fade": 0.3},
-              {"from": close + 0.1, "to": total - 0.05, "y": 0.44, "height": 0.28, "strength": 0.35}],
     "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.39,
                "opacity": 0.75, "fade": 0.8}],
     "outro": False,

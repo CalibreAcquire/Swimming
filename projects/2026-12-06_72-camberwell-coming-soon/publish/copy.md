@@ -1,12 +1,14 @@
 # 72 Camberwell Church Street: "Coming soon" reel (early release)
 
-File: exports/2026-12-06_72-camberwell_coming-soon-reel_v9.mp4 (45.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
-Cover: thumbnails/2026-12-06_72-camberwell_coming-soon-cover_v2.jpg
+Public copy names the area (Camberwell, SE5), not the street (Jake, 6 Dec: no address on screen, door number only).
+
+File: exports/2026-12-06_72-camberwell_coming-soon-reel_v10.mp4 (45.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
+Cover: thumbnails/2026-12-06_72-camberwell_coming-soon-cover_v3.jpg
 Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 
 ## Instagram caption (copy and paste)
 
-Coming soon: 72 Camberwell Church Street, SE5.
+Coming soon: a four-storey house in Camberwell, SE5.
 
 - Freehold four-storey terraced house, 1,927 sq ft
 - Five bedrooms, reception room, lower ground floor kitchen and dining room, rear garden
@@ -18,7 +20,7 @@ Registered buyers see it before full public launch. Apply to join the list: cali
 
 ## YouTube Short
 
-Title: Coming soon: 72 Camberwell Church Street, SE5
+Title: Coming soon: four-storey house in Camberwell, SE5
 
 Description: For early details, comment CAMBERWELL on Instagram. Freehold four-storey terraced house in Camberwell, 1,927 sq ft, five bedrooms and a rear garden. Currently let as five rooms; available with vacant possession or with the tenants in place. Registered buyers see it before full public launch: calibreacquire.co.uk/register
 

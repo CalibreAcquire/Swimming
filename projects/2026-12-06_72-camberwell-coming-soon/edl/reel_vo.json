@@ -226,7 +226,7 @@
   {
    "from": 0.25,
    "to": 4.9,
-   "y": 0.343,
+   "y": 0.355,
    "fade": 0.8,
    "halo": false,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
@@ -234,18 +234,10 @@
   {
    "from": 0.25,
    "to": 4.9,
-   "y": 0.388,
+   "y": 0.415,
    "fade": 0.8,
    "halo": false,
-   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}72 Camberwell"
-  },
-  {
-   "from": 0.25,
-   "to": 4.9,
-   "y": 0.436,
-   "fade": 0.8,
-   "halo": false,
-   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Church Street"
+   "text": "{\\fnCormorant Garamond Medium\\fs190\\fsp0}72"
   },
   {
    "from": 0.74,
@@ -253,6 +245,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Coming soon: a four-storey Georgian house"
   },
@@ -262,6 +255,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}in Camberwell, South East London."
   },
@@ -271,6 +265,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}The house is permitted for a five-bedroom HMO,"
   },
@@ -280,6 +275,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}sold with the tenants or vacant possession."
   },
@@ -289,6 +285,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Estimated rental value: £1,000 to £1,100"
   },
@@ -298,6 +295,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}a room per calendar month."
   },
@@ -307,6 +305,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}As well as being an investment opportunity,"
   },
@@ -316,6 +315,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}it could be turned back into a single residential house."
   },
@@ -325,6 +325,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Downstairs: two reception rooms,"
   },
@@ -334,6 +335,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}joined by opening doors,"
   },
@@ -343,6 +345,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}a separate WC"
   },
@@ -352,6 +355,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and garden to the rear with private access,"
   },
@@ -361,6 +365,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}useful for bikes."
   },
@@ -370,6 +375,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}In the basement: a kitchen-diner,"
   },
@@ -379,6 +385,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}separate utility area and a storage cupboard."
   },
@@ -388,6 +395,7 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: five double bedrooms"
   },
@@ -397,40 +405,15 @@
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
+   "shadow": 2,
    "size": 58,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and two bathrooms over four floors."
   },
   {
    "from": 41.35,
    "to": 44.900000000000006,
-   "y": 0.47,
-   "fade": 0.6,
-   "halo": false,
+   "y": 0.765,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR EARLY DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment CAMBERWELL"
-  }
- ],
- "bands": [
-  {
-   "from": 0.25,
-   "to": 4.9,
-   "y": 0.4,
-   "height": 0.28,
-   "strength": 0.35
-  },
-  {
-   "from": 5.0,
-   "to": 40.95,
-   "y": 0.7,
-   "height": 0.17,
-   "strength": 0.5,
-   "fade": 0.3
-  },
-  {
-   "from": 41.050000000000004,
-   "to": 44.900000000000006,
-   "y": 0.44,
-   "height": 0.28,
-   "strength": 0.35
   }
  ],
  "logos": [
