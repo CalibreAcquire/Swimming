@@ -1,0 +1,448 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../work/open_outline_9x16.mp4",
+   "in": 0.0,
+   "dur": 5.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3388.MOV",
+   "in": 2.2,
+   "dur": 2.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3380.MOV",
+   "in": 2.0,
+   "dur": 2.7,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3383.MOV",
+   "in": 1.0,
+   "dur": 2.7,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3385.MOV",
+   "in": 1.0,
+   "dur": 2.7,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3393.MOV",
+   "in": 1.5,
+   "dur": 2.9,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3357.MOV",
+   "in": 1.0,
+   "dur": 2.9,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3358.MOV",
+   "in": 1.6,
+   "dur": 2.4,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3356.MOV",
+   "in": 5.0,
+   "dur": 1.5,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3369.MOV",
+   "in": 1.0,
+   "dur": 1.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3360.MOV",
+   "in": 1.2,
+   "dur": 3.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3366.mov",
+   "in": 4.2,
+   "dur": 2.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3363.MOV",
+   "in": 0.7,
+   "dur": 1.8,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3364.MOV",
+   "in": 1.0,
+   "dur": 1.85,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3382.MOV",
+   "in": 3.0,
+   "dur": 1.9,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3370.MOV",
+   "in": 1.2,
+   "dur": 1.85,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/close_outline_9x16.mp4",
+   "in": 0.0,
+   "dur": 4.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  }
+ ],
+ "audio": [
+  {
+   "file": "../work/vo_full.wav",
+   "a": 0,
+   "b": 41.71,
+   "at": 0.6,
+   "gain": 0
+  }
+ ],
+ "music": {
+  "track": 440,
+  "start": 18.25,
+  "bed": -29,
+  "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"
+ },
+ "text": [
+  {
+   "from": 0.25,
+   "to": 4.9,
+   "y": 0.343,
+   "fade": 0.8,
+   "halo": false,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
+  },
+  {
+   "from": 0.25,
+   "to": 4.9,
+   "y": 0.388,
+   "fade": 0.8,
+   "halo": false,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}72 Camberwell"
+  },
+  {
+   "from": 0.25,
+   "to": 4.9,
+   "y": 0.436,
+   "fade": 0.8,
+   "halo": false,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Church Street"
+  },
+  {
+   "from": 0.74,
+   "to": 3.1700000000000004,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Coming soon: a four-storey Georgian house"
+  },
+  {
+   "from": 3.22,
+   "to": 4.9,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}in Camberwell, South East London."
+  },
+  {
+   "from": 5.16,
+   "to": 7.91,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}The house is permitted for a five-bedroom HMO,"
+  },
+  {
+   "from": 7.96,
+   "to": 10.27,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}sold with the tenants or vacant possession."
+  },
+  {
+   "from": 10.32,
+   "to": 14.17,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Estimated rental value: £1,000 to £1,100"
+  },
+  {
+   "from": 14.22,
+   "to": 15.6,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}a room per calendar month."
+  },
+  {
+   "from": 16.26,
+   "to": 18.55,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}As well as being an investment opportunity,"
+  },
+  {
+   "from": 18.6,
+   "to": 21.1,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}it could be turned back into a single residential house."
+  },
+  {
+   "from": 21.85,
+   "to": 23.72,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Downstairs: two reception rooms,"
+  },
+  {
+   "from": 23.77,
+   "to": 25.36,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}joined by opening doors,"
+  },
+  {
+   "from": 25.41,
+   "to": 26.36,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}a separate WC"
+  },
+  {
+   "from": 26.41,
+   "to": 28.759999999999998,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and garden to the rear with private access,"
+  },
+  {
+   "from": 28.81,
+   "to": 29.65,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}useful for bikes."
+  },
+  {
+   "from": 30.4,
+   "to": 33.09,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}In the basement: a kitchen-diner,"
+  },
+  {
+   "from": 33.14,
+   "to": 35.4,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}separate utility area and a storage cupboard."
+  },
+  {
+   "from": 36.05,
+   "to": 37.580000000000005,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: four double bedrooms"
+  },
+  {
+   "from": 37.63,
+   "to": 39.41,
+   "y": 0.7,
+   "fade": 0.12,
+   "halo": false,
+   "size": 58,
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and two bathrooms over two floors."
+  },
+  {
+   "from": 39.9,
+   "to": 43.45,
+   "y": 0.47,
+   "fade": 0.6,
+   "halo": false,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR EARLY DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment CAMBERWELL"
+  }
+ ],
+ "bands": [
+  {
+   "from": 0.25,
+   "to": 4.9,
+   "y": 0.4,
+   "height": 0.28,
+   "strength": 0.35
+  },
+  {
+   "from": 5.0,
+   "to": 39.5,
+   "y": 0.7,
+   "height": 0.17,
+   "strength": 0.5,
+   "fade": 0.3
+  },
+  {
+   "from": 39.6,
+   "to": 43.45,
+   "y": 0.44,
+   "height": 0.28,
+   "strength": 0.35
+  }
+ ],
+ "logos": [
+  {
+   "from": 39.6,
+   "to": 43.5,
+   "file": "wordmark-white.png",
+   "width": 240,
+   "y": 0.39,
+   "opacity": 0.75,
+   "fade": 0.8
+  }
+ ],
+ "outro": false
+}
