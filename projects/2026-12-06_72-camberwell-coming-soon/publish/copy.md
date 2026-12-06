@@ -10,7 +10,7 @@ Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 
 Coming soon: a four-storey Georgian house on Camberwell Church Street, SE5.
 
-- Freehold mid-terrace house over four floors, 1,927 sq ft
+- Freehold mid-terrace house over four floors, 2,059 sq ft
 - Four double bedrooms and two bathrooms over the upper two floors
 - Two reception rooms joined by opening doors, one of which can be used as a fifth bedroom
 - Basement kitchen-diner, utility area, separate WC
@@ -26,12 +26,12 @@ Registered buyers see new buildings before full public launch. Apply to join the
 
 Title: Coming soon: four-storey house on Camberwell Church Street, SE5
 
-Description: For early details, comment CAMBERWELL on Instagram. Freehold four-storey terraced house in Camberwell, 1,927 sq ft: four double bedrooms, two reception rooms (one can be used as a fifth bedroom) and a rear garden. Currently let as five rooms; available with vacant possession or with the tenants in place. Registered buyers see it before full public launch: calibreacquire.co.uk/register
+Description: For early details, comment CAMBERWELL on Instagram. Freehold four-storey terraced house in Camberwell, 2,059 sq ft: four double bedrooms, two reception rooms (one can be used as a fifth bedroom) and a rear garden. Currently let as five rooms; available with vacant possession or with the tenants in place. Registered buyers see it before full public launch: calibreacquire.co.uk/register
 
 Tags: Camberwell, SE5, property for sale, freehold house, HMO, investment property, London property, Calibre Acquire, coming soon, Southwark
 
 ## TikTok
 Same file and cover; the Instagram caption.
 
-Facts from the brochure (72 Camberwell Church Street – Brochure.pdf, 2 Dec). Guide price (£1,250,000) left off the reel and caption for the early release: add it if Jake wants it.
+Facts from the brochure (72 Camberwell Church Street – Brochure.pdf, updated 6 Dec: 2,059 sq ft / 191.3 sq m from the floor plan; the 2 Dec brochure's 1,927 sq ft is out of date). Guide price (£1,250,000) left off the reel and caption for the early release: add it if Jake wants it.
 Not posted. Nothing goes live without Jake's yes.
