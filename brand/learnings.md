@@ -127,6 +127,7 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 - Logo, 4 Dec 2026 (Vendor VSL carousel): Jake: "You haven't used our logo in the carousel." Every slide, card and post carries the Calibre Acquire wordmark from `brand/logos/` (black on white, white on photos), never the name typed out in a font. Check designer packs for this before sending them on.
 
 ## Property outlines (5 Dec 2026)
+- Outlines are for investment and commercial buildings. A single residential house listing gets no line (Jake, 6 Dec: 2 Brunswick Grove): clean front, blue sky, no darkening.
 - Outline the whole building, front and back (rear roof edge and rear walls), not only the front elevation.
 - Line drawn on slowly (1.5 s, 5 Dec).
 - Status text on an outline ("SOLD STC" then "AGREED OFF MARKET") is NOT a standing rule: only for properties that are sold STC and agreed off market. Ask Jake each time whether a video gets status text, and which words (5 Dec 2026).

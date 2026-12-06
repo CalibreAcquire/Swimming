@@ -24,7 +24,8 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "outline": false,                                 # optional: no line or darkening (sky work only)
     "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
     "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12,
-            "erase": [[x0, y0, x1, y1]]},             # erase: boxes painted with sky (e.g. an aerial)
+            "erase": [[x0, y0, x1, y1]], "close": 17},  # erase: boxes painted with sky (e.g. an aerial);
+                                                      # close: px, thin lines across the sky (wires) painted over
                                                       # optional: blue sky over an overcast one
     "variants": [                                     # optional: several files from one track, e.g.
       {"out": "....mp4",                              # a 16:9 master and a 9:16 reel crop, each with its
@@ -478,6 +479,12 @@ def render(spec_path):
             if i == 0:
                 plate = sky_plate(H, W, spec["sky"])
             m = sky_mask(fr[i]) if not spec["sky"].get("above") else sky_mask_trees(fr[i], spec["sky"]["above"])
+            if spec["sky"].get("close"):  # paint over thin things crossing the sky (an overhead wire)
+                kk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (spec["sky"]["close"],) * 2)
+                pk = spec["sky"]["close"]  # pad so a wire running off the frame edge closes too
+                mp = cv2.copyMakeBorder((m * 255).astype(np.uint8), pk, pk, pk, pk, cv2.BORDER_REPLICATE)
+                mp = cv2.morphologyEx(mp, cv2.MORPH_CLOSE, kk)[pk:-pk, pk:-pk]
+                m = cv2.GaussianBlur(mp.astype(np.float32) / 255, (0, 0), 1.5)
             # "erase": boxes (reference-frame pixels) painted with sky too, e.g. a TV aerial above the roof
             # (Jake, 6 Dec); each box moves with the building (similarity from the reference outline)
             if spec["sky"].get("erase"):

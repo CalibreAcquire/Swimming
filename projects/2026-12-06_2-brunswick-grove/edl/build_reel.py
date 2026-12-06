@@ -3,8 +3,8 @@ Footage: Kim's walkthrough (raw/2Brunswick walkthough.mov, 2:41, iPhone 1080x192
 Facts: Kim's floor plans in Drive (2Brunswick Grove > Floor): kitchen/dining room 8.47 x 5.59 m, living room,
 two bedrooms and a bathroom on each of the first and second floors, rear garden 7.73 x 22.67 m backing onto
 the park. Nothing numeric on screen (no brochure yet; floor plan sizes carry no warranty).
-House style for property reels (brand/learnings.md, 6 Dec): front outlined (brand/outlines/2-brunswick-grove-
-front.json) with a blue sky, luxury grade, music bed, slow 4-beat cuts, title "COMING SOON / Brunswick Grove"
+House style for property reels (brand/learnings.md, 6 Dec): front with a blue sky (no outline: Jake, 6 Dec, a single
+residential house; brand/outlines/2-brunswick-grove-front.json), luxury grade, music bed, slow 4-beat cuts, title "COMING SOON / Brunswick Grove"
 (street name, no door number, Cormorant Garamond, no glow), small faded wordmark and the register line on the
 close, no outro. Shots without the owners' clutter (kids' garden toys, loft room) left out.
 Run from the project folder."""
@@ -15,7 +15,7 @@ from build_reel import LUX_INT, LUX_EXT  # noqa: E402  (the Camberwell look Jake
 BEAT, FPS = 60 / 112.3, 30  # Infinity (440), on the beat from 18.25 s
 W = "../raw/2Brunswick walkthough.mov"
 shots = [  # (file, in, beats, grade)
-    ("../work/front_outline_9x16.mp4", 0.0, 6, LUX_EXT),  # No. 2 outlined, blue sky; title
+    ("../work/front_sky_9x16.mp4", 0.0, 6, LUX_EXT),  # front, blue sky, no outline (single house); title
     (W, 19.6, 4, LUX_INT),     # kitchen island under the roof lights
     (W, 25.4, 4, LUX_INT),     # kitchen to the garden doors
     (W, 87.6, 4, LUX_INT),     # dining area

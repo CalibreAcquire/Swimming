@@ -1,8 +1,8 @@
 {
  "name": "2-brunswick-grove-front",
  "source": "projects/2026-12-06_2-brunswick-grove/raw/2Brunswick walkthough.mov",
- "start": 0.5,
- "end": 3.9,
+ "start": 1.5,
+ "end": 4.8,
  "ref": 2.0,
  "fps": 30,
  "draw_on": 1.5,
@@ -23,7 +23,16 @@
    236
   ],
   "span": 0.3,
-  "clouds": 0.12
+  "clouds": 0.12,
+  "close": 17,
+  "erase": [
+   [
+    -100,
+    -100,
+    1180,
+    180
+   ]
+  ]
  },
  "points": [
   [
@@ -63,11 +72,12 @@
    1220
   ]
  ],
- "note": "No. 2 (grey door), mid-terrace between the drainpipe on the left and the white pier by No. 2A on the right; outline follows the gable and the bay's turret roof. Front only (street shot).",
+ "note": "No. 2 (grey door), mid-terrace between the drainpipe on the left and the white pier by No. 2A on the right; outline follows the gable and the bay's turret roof. Front only (street shot). 6 Dec (Jake: a single residential house listing, no need for the line): outline off, blue sky only, no darkening.",
  "out": "brand/outlines/clips/2-brunswick-grove-front.mp4",
  "variants": [
   {
-   "out": "projects/2026-12-06_2-brunswick-grove/work/front_outline_9x16.mp4"
+   "out": "projects/2026-12-06_2-brunswick-grove/work/front_sky_9x16.mp4"
   }
- ]
+ ],
+ "outline": false
 }
