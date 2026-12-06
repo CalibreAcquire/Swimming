@@ -173,7 +173,7 @@
   {
    "file": "../raw/IMG_3382.MOV",
    "in": 3.0,
-   "dur": 2.45,
+   "dur": 1.9,
    "move": "none",
    "focus": [
     0.5,
@@ -185,7 +185,7 @@
   {
    "file": "../raw/IMG_3370.MOV",
    "in": 1.2,
-   "dur": 2.75,
+   "dur": 2.3,
    "move": "none",
    "focus": [
     0.5,
@@ -211,7 +211,7 @@
   {
    "file": "../work/vo_full.wav",
    "a": 0,
-   "b": 42.78,
+   "b": 42.16,
    "at": 0.6,
    "gain": 0
   }
@@ -357,29 +357,29 @@
   },
   {
    "from": 36.05,
-   "to": 38.080000000000005,
+   "to": 37.580000000000005,
    "y": 0.785,
    "fade": 0.12,
-   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: five double bedrooms"
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: four double bedrooms"
   },
   {
-   "from": 38.13,
-   "to": 40.08,
+   "from": 37.63,
+   "to": 39.46,
    "y": 0.785,
    "fade": 0.12,
    "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and two bathrooms over two floors."
   },
   {
-   "from": 41.35,
-   "to": 44.900000000000006,
+   "from": 40.35,
+   "to": 43.900000000000006,
    "y": 0.765,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR EARLY DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment CAMBERWELL"
   }
  ],
  "logos": [
   {
-   "from": 41.050000000000004,
-   "to": 44.95,
+   "from": 40.050000000000004,
+   "to": 43.95,
    "file": "wordmark-white.png",
    "width": 240,
    "y": 0.39,

@@ -12,13 +12,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../
 import voice  # noqa: E402
 
 SRC = "raw/voiceover/Co-op 3.m4a"
-# v11 (Jake: "the upstairs are set over two floors for the five rooms"): no take says both. In the
-# five-bedrooms take "over" runs into "four" (no clean cut), so that take is used up to "bathrooms"
-# (68.45, the gap before "set") and the last take gives "set over two floors." (from 74.19, the gap
-# before "set"); joined with no pause. Checked by transcribing the join: "...two bathrooms set over two floors."
-CHUNKS = [(10.90, 26.00), (30.35, 35.50), (36.10, 44.20), (46.40, 51.60), (65.38, 68.45), (74.19, 75.33),
-          (75.33, 77.80)]
-GAPS = [0.45, 0.45, 0.45, 0.45, 0.0, 0.45]  # pause after each chunk but the last
+# v12 (Jake: "use what I say - four bedrooms; one of the reception rooms can be used as a bedroom, which we
+# can include in the write-up"): the last clean take, "Upstairs there are four double bedrooms and two
+# bathrooms set over two floors", then its CTA. (v9-v11 used the five-bedrooms take / a join.)
+CHUNKS = [(10.90, 26.00), (30.35, 35.50), (36.10, 44.20), (46.40, 51.60), (71.74, 75.33), (75.33, 77.80)]
+GAPS = [0.45, 0.45, 0.45, 0.45, 0.45]  # pause after each chunk but the last
 GAP, AT = 0.45, 0.60
 # output time of each chunk start
 starts, t = [], AT
@@ -55,8 +53,8 @@ CAPS = [(11.04, "Coming soon: a four-storey Georgian house"), (13.52, "in Camber
         (36.20, "Downstairs: two reception rooms,"), (38.12, "joined by opening doors,"), (39.76, "a separate WC"),
         (40.76, "and garden to the rear with private access,"), (43.16, "useful for bikes."),
         (46.50, "In the basement: a kitchen-diner,"), (49.24, "separate utility area and a storage cupboard."),
-        (65.48, "Upstairs: five double bedrooms"), (67.56, "and two bathrooms over two floors.")]
-CAP_END = {43.16: 44.0, 49.24: 51.5, 67.56: 75.25, 24.52: 25.9, 32.80: 35.3, 13.52: 15.2}
+        (71.84, "Upstairs: four double bedrooms"), (73.42, "and two bathrooms over two floors.")]
+CAP_END = {43.16: 44.0, 49.24: 51.5, 73.42: 75.25, 24.52: 25.9, 32.80: 35.3, 13.52: 15.2}
 
 BEAT_SHOTS = [  # (file, in, dur, grade) ; durations fit the words (see notes.md)
     ("../work/open_outline_9x16.mp4", 0.0, 5.0, "EXT"),   # title + "Coming soon ... London"
@@ -73,8 +71,8 @@ BEAT_SHOTS = [  # (file, in, dur, grade) ; durations fit the words (see notes.md
     ("IMG_3366.mov", 4.2, 2.0, "INT"),                    # basement: kitchen-diner
     ("IMG_3363.MOV", 0.7, 1.8, "INT"),                    # kitchen
     ("IMG_3364.MOV", 1.0, 1.85, "INT"),                   # dining end
-    ("IMG_3382.MOV", 3.0, 2.45, "INT"),                    # upstairs: bedroom
-    ("IMG_3370.MOV", 1.2, 2.75, "INT"),                   # bathroom
+    ("IMG_3382.MOV", 3.0, 1.9, "INT"),                    # upstairs: bedroom
+    ("IMG_3370.MOV", 1.2, 2.3, "INT"),                   # bathroom
     ("../work/close_outline_9x16.mp4", 0.0, 4.0, "EXT"),  # CTA: comment CAMBERWELL
 ]
 sys.path.insert(0, "edl")

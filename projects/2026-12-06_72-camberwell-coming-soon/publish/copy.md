@@ -2,7 +2,7 @@
 
 Street name without the door number in public copy and on screen (Jake, 6 Dec).
 
-File: exports/2026-12-06_72-camberwell_coming-soon-reel_v11.mp4 (45.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
+File: exports/2026-12-06_72-camberwell_coming-soon-reel_v12.mp4 (44.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
 Cover: thumbnails/2026-12-06_72-camberwell_coming-soon-cover_v4.jpg
 Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 
@@ -11,7 +11,8 @@ Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 Coming soon: a four-storey house on Camberwell Church Street, SE5.
 
 - Freehold four-storey terraced house, 1,927 sq ft
-- Five double bedrooms and two bathrooms over two floors, two reception rooms, basement kitchen-diner, rear garden
+- Four double bedrooms and two bathrooms over two floors; two reception rooms, one of which can be used as a fifth bedroom
+- Basement kitchen-diner, separate WC, rear garden with private access
 - Currently let as five rooms; available with vacant possession or with the tenants in place
 
 For early details, comment CAMBERWELL.
@@ -22,7 +23,7 @@ Registered buyers see it before full public launch. Apply to join the list: cali
 
 Title: Coming soon: four-storey house on Camberwell Church Street, SE5
 
-Description: For early details, comment CAMBERWELL on Instagram. Freehold four-storey terraced house in Camberwell, 1,927 sq ft, five bedrooms and a rear garden. Currently let as five rooms; available with vacant possession or with the tenants in place. Registered buyers see it before full public launch: calibreacquire.co.uk/register
+Description: For early details, comment CAMBERWELL on Instagram. Freehold four-storey terraced house in Camberwell, 1,927 sq ft: four double bedrooms, two reception rooms (one can be used as a fifth bedroom) and a rear garden. Currently let as five rooms; available with vacant possession or with the tenants in place. Registered buyers see it before full public launch: calibreacquire.co.uk/register
 
 Tags: Camberwell, SE5, property for sale, freehold house, HMO, investment property, London property, Calibre Acquire, coming soon, Southwark
 
