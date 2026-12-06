@@ -21,11 +21,14 @@ EDL keys (times in OUTPUT seconds unless noted; paths relative to the EDL):
   audio         [{"file", "a": source s, "b": source s, "at": output s, "gain": dB}]  speech
                   and ambience laid on the timeline; speech clips are levelled to each other.
                   Leave it empty for a music-only reel
-  text          [{"from", "to", "text", "size": px (default 50), "y": 0-1 (default 0.5)}]
+  text          [{"from", "to", "text", "size": px (default 50), "y": 0-1 (default 0.5),
+                  "fade": s (default 0.12), "halo": false (no glow or shadow: Jake's style for socials)}]
                   "\\N" breaks a line; captions and titles both use this
   music         {"track", "start", "bed", "duck"}  as voice.mix_music
   music_led     true for a reel without speech: the audio clips stay at their set gains (ambience)
                 and the music isn't ducked; the mix is still mastered to -14 LUFS
+  bands         [{"from", "to", "y": 0-1 centre, "height": 0-1, "strength": 0-1, "fade": s}] soft dark
+                horizontal bands under the text (no glow on the letters), fading with it
   logos         [{"from", "to", "file" (in brand/logos), "width": px, "y": 0-1 centre}] logo images
                 centred on screen (e.g. the wordmark over the closing shot); the corner
                 watermark hides while one is showing
@@ -33,6 +36,9 @@ EDL keys (times in OUTPUT seconds unless noted; paths relative to the EDL):
   outro         true (default): Jake's outro for the format, from brand/outros
 """
 import json, os, shutil, subprocess, sys, tempfile
+
+import numpy as np
+from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -72,11 +78,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for t in edl.get("text", []):
         size = t.get("size", 54 if W < H else 50)
         y = t.get("y", 0.5) * H
-        pos = rf"\an5\pos({W / 2:.0f},{y:.0f})\fs{size}\fad(120,120)"
-        # a soft dark halo under the text (no box), so it reads on white walls and bright sky
-        halo = rf"{{{pos}\bord6\3c&H000000&\3a&H88&\1a&HFF&\shad0\blur10}}"
-        ev.append(f"Dialogue: 0,{ass_time(t['from'])},{ass_time(t['to'])},T,,0,0,0,,{halo}{t['text']}\n")
-        tags = rf"{{{pos}\bord0\shad1\4a&HA0&\blur0.4}}"
+        fd = round(t.get("fade", 0.12) * 1000)  # Jake, 6 Dec: status text fades in and out slowly (0.8 s)
+        pos = rf"\an5\pos({W / 2:.0f},{y:.0f})\fs{size}\fad({fd},{fd})"
+        if t.get("halo", True):
+            # a soft dark halo under the text (no box), so it reads on white walls and bright sky
+            halo = rf"{{{pos}\bord6\3c&H000000&\3a&H88&\1a&HFF&\shad0\blur10}}"
+            ev.append(f"Dialogue: 0,{ass_time(t['from'])},{ass_time(t['to'])},T,,0,0,0,,{halo}{t['text']}\n")
+        # "halo": false = no glow or shadow at all (Jake, 5 Dec); darken the shot under it instead
+        tags = rf"{{{pos}\bord0\shad1\4a&HA0&\blur0.4}}" if t.get("halo", True) else rf"{{{pos}\bord0\shad0\blur0.4}}"
         ev.append(f"Dialogue: 1,{ass_time(t['from'])},{ass_time(t['to'])},T,,0,0,0,,{tags}{t['text']}\n")
     return head + "".join(ev)
 
@@ -222,7 +231,26 @@ def render(edl_path, out, draft=False):
         m = 56 if fmt == "9x16" else 48
         logos = edl.get("logos", [])
         hide = "+".join(f"between(t,{g['from']:.3f},{g['to']:.3f})" for g in logos) or "0"
-        fc = (f"[0:v]subtitles={ass}:fontsdir={ce.FONTS}[s];"
+        # soft dark bands under text (not a glow round the letters: Jake, 5 Dec): a horizontal band
+        # whose darkness falls off smoothly, faded in and out with the text it sits under
+        bands = edl.get("bands", [])
+        band_ins, bchain, cur = [], "", "0:v"
+        for k, b in enumerate(bands):
+            bh = round(b.get("height", 0.3) * H)
+            yy = np.linspace(-1, 1, bh)
+            alpha = (np.exp(-(yy / 0.5) ** 2) * b.get("strength", 0.5) * 255).astype(np.uint8)
+            img = np.zeros((bh, W, 4), np.uint8)
+            img[..., 3] = alpha[:, None]
+            bp = os.path.join(tmp, f"band{k}.png")
+            Image.fromarray(img, "RGBA").save(bp)
+            band_ins += ["-loop", "1", "-t", f"{total:.3f}", "-i", bp]
+            fd = b.get("fade", 0.8)
+            idx = 3 + len(edl.get("logos", [])) + k
+            bchain += (f"[{idx}:v]format=rgba,fade=t=in:st={b['from']:.3f}:d={fd}:alpha=1,"
+                       f"fade=t=out:st={b['to'] - fd:.3f}:d={fd}:alpha=1[bd{k}];"
+                       f"[{cur}][bd{k}]overlay=0:{b.get('y', 0.5) * H - bh / 2:.0f}:eof_action=pass[bv{k}];")
+            cur = f"bv{k}"
+        fc = (bchain + f"[{cur}]subtitles={ass}:fontsdir={ce.FONTS}[s];"
               f"[2:v]scale={wm}:-1,format=rgba,colorchannelmixer=aa=0.6[wm];"
               f"[s][wm]overlay={W - wm - m}:{m}:enable='eq(0,{hide})'[l0];")
         ins = ["-i", video, "-i", audio, "-i", os.path.join(ce.LOGOS, "monogram-white.png")]
@@ -231,10 +259,11 @@ def render(edl_path, out, draft=False):
             y = g.get("y", 0.5) * H
             fc += (f"[{3 + k}:v]scale={g.get('width', 420)}:-1,format=rgba[lg{k}];"
                    f"[l{k}][lg{k}]overlay=(W-w)/2:{y:.0f}-h/2:enable='between(t,{g['from']:.3f},{g['to']:.3f})'[l{k + 1}];")
+        ins += band_ins
         fc += (f"[l{len(logos)}]trim=duration={total:.3f},setpts=PTS-STARTPTS[v];"
                f"[1:a]atrim=duration={total:.3f},asetpts=PTS-STARTPTS[a]")
         if edl.get("outro", True):
-            o = 3 + len(logos)
+            o = 3 + len(logos) + len(bands)
             ins += ["-i", ce.outro_clip(fmt, fps)]
             fc += f";[v][a][{o}:v][{o}:a]concat=n=2:v=1:a=1[vo][ao]"
             maps = ["-map", "[vo]", "-map", "[ao]"]

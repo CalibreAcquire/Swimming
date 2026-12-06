@@ -1,0 +1,201 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../raw/IMG_3396.MOV",
+   "in": 1.0,
+   "dur": 3.0667,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.0,
+   "grade": "eq=brightness=-0.10:contrast=0.94:saturation=0.9,vignette=angle=PI/3.2"
+  },
+  {
+   "file": "../raw/IMG_3358.MOV",
+   "in": 1.6,
+   "dur": 1.0333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3357.MOV",
+   "in": 1.0,
+   "dur": 1.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3363.MOV",
+   "in": 0.7,
+   "dur": 1.0333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3366.mov",
+   "in": 4.2,
+   "dur": 1.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3393.MOV",
+   "in": 2.0,
+   "dur": 1.0333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3388.MOV",
+   "in": 2.2,
+   "dur": 1.0333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3380.MOV",
+   "in": 2.0,
+   "dur": 1.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3370.MOV",
+   "in": 1.2,
+   "dur": 1.0333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3356.MOV",
+   "in": 5.0,
+   "dur": 1.0333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3360.MOV",
+   "in": 1.2,
+   "dur": 1.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.9"
+  },
+  {
+   "file": "../raw/IMG_3395.MOV",
+   "in": 1.0,
+   "dur": 3.0667,
+   "move": "pull",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.0,
+   "grade": "eq=brightness=-0.10:contrast=0.94:saturation=0.9,vignette=angle=PI/3.2"
+  }
+ ],
+ "audio": [],
+ "music": {
+  "track": 443,
+  "start": 4.11,
+  "bed": -27
+ },
+ "music_led": true,
+ "text": [
+  {
+   "from": 0.25,
+   "to": 3.0167,
+   "y": 0.4,
+   "fade": 0.8,
+   "halo": false,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON\\N{\\fnCormorant Garamond Medium\\fs118\\fsp0}72 Camberwell\\NChurch Street"
+  },
+  {
+   "from": 14.166500000000001,
+   "to": 16.2832,
+   "y": 0.47,
+   "fade": 0.6,
+   "halo": false,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REGISTER TO SEE IT FIRST\\N{\\fnMontserrat Medium\\fs40\\fsp2}calibreacquire.co.uk/register"
+  }
+ ],
+ "bands": [
+  {
+   "from": 0.25,
+   "to": 3.0167,
+   "y": 0.4,
+   "height": 0.3,
+   "strength": 0.55
+  },
+  {
+   "from": 13.3665,
+   "to": 16.2832,
+   "y": 0.42,
+   "height": 0.3,
+   "strength": 0.5
+  }
+ ],
+ "logos": [
+  {
+   "from": 13.3665,
+   "to": 16.3332,
+   "file": "wordmark-white.png",
+   "width": 560,
+   "y": 0.36
+  }
+ ],
+ "outro": true
+}

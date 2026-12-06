@@ -1,0 +1,55 @@
+"""72 Camberwell Church Street: "Coming soon" reel, early release (6 Dec 2026).
+Format: brand/formats/under_offer_reel.md with the status "COMING SOON". Music only, chilled
+(Jake, 5 Nov: listing reels chilled, not house): Serene View (443, 117.5 bpm, beat 0.5106 s,
+on the beat from 4.11 s). 6-beat opening with the status and address, 2-beat shots, 6-beat close
+on the wordmark and the register link.
+Footage: Kim's 2 Dec shoot (iPhone 4K portrait). Let as a five-room HMO: bedrooms with the tenants'
+belongings and desks are left out (as on Hornsey Road); the shared rooms, stairs, a bathroom,
+the garden and the tidiest top-floor bedroom are used. Text: Cormorant Garamond for socials (Jake,
+6 Dec), small spaced Montserrat label, no glow (halo off, the shot darkened instead), slow fades.
+Listing rules: no "off-market"; registration line only. Run from the project folder."""
+import json
+
+BEAT, FPS = 0.51064, 30
+DARK = "eq=brightness=-0.10:contrast=0.94:saturation=0.9,vignette=angle=PI/3.2"
+TONE = "eq=saturation=0.9"
+shots = [  # (file, in, beats, move, focus, zoom, grade)
+    ("IMG_3396.MOV", 1.0, 6, "push", [0.5, 0.45], 1.0, DARK),    # street frontage, red door (No. 72)
+    ("IMG_3358.MOV", 1.6, 2, "none", [0.5, 0.5], 1.0, None),     # reception room
+    ("IMG_3357.MOV", 1.0, 2, "none", [0.5, 0.5], 1.0, None),     # front room, bay window, fireplace
+    ("IMG_3363.MOV", 0.7, 2, "none", [0.5, 0.5], 1.0, None),     # kitchen
+    ("IMG_3366.mov", 4.2, 2, "none", [0.5, 0.5], 1.0, None),     # lower ground kitchen and dining
+    ("IMG_3393.MOV", 2.0, 2, "none", [0.5, 0.5], 1.0, None),     # hall, timber floor, stairs
+    ("IMG_3388.MOV", 2.2, 2, "none", [0.5, 0.5], 1.0, None),     # stairs and landing
+    ("IMG_3380.MOV", 2.0, 2, "none", [0.5, 0.5], 1.0, None),     # top-floor bedroom
+    ("IMG_3370.MOV", 1.2, 2, "none", [0.5, 0.5], 1.0, None),     # bathroom
+    ("IMG_3356.MOV", 5.0, 2, "none", [0.5, 0.5], 1.0, None),     # front room, other side
+    ("IMG_3360.MOV", 1.2, 2, "none", [0.5, 0.5], 1.0, None),     # rear garden
+    ("IMG_3395.MOV", 1.0, 6, "pull", [0.5, 0.45], 1.0, DARK),    # frontage again, close
+]
+out, t = [], 0
+for f, a, beats, move, focus, zoom, grade in shots:
+    t0 = round(t * BEAT * FPS) / FPS
+    t += beats
+    t1 = round(t * BEAT * FPS) / FPS
+    sh = {"file": f"../raw/{f}", "in": a, "dur": round(t1 - t0, 4), "move": move, "focus": focus, "zoom": zoom,
+          "grade": grade or TONE}
+    out.append(sh)
+total = sum(s["dur"] for s in out)
+close = total - out[-1]["dur"]
+LABEL = r"{\fnMontserrat SemiBold\fs40\fsp6}"
+SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
+edl = {
+    "format": "9x16", "fps": 30, "shots": out, "audio": [],
+    "music": {"track": 443, "start": 4.11, "bed": -27}, "music_led": True,
+    "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.40, "fade": 0.8, "halo": False,
+              "text": LABEL + r"COMING SOON\N" + SERIF + r"72 Camberwell\NChurch Street"},
+             {"from": close + 0.9, "to": total - 0.05, "y": 0.47, "fade": 0.6, "halo": False,
+              "text": LABEL + r"REGISTER TO SEE IT FIRST\N{\fnMontserrat Medium\fs40\fsp2}calibreacquire.co.uk/register"}],
+    "bands": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.40, "height": 0.30, "strength": 0.55},
+              {"from": close + 0.1, "to": total - 0.05, "y": 0.42, "height": 0.30, "strength": 0.5}],
+    "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 560, "y": 0.36}],
+    "outro": True,
+}
+json.dump(edl, open("edl/reel.json", "w"), indent=1)
+print(f"{len(out)} shots, {total:.2f} s + outro")

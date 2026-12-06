@@ -1,0 +1,10 @@
+# 72 Camberwell Church Street: "Coming soon" reel (6 Dec 2026)
+
+Jake: "a 'coming soon' reel for 72 Camberwell Church Street as an early release".
+Footage: Kim's 2 Dec shoot from Drive (72 Camberwell Church Street > Video clips (Kim)), 36 iPhone 4K portrait clips, plus the 14 listing photos. Facts: the brochure.
+
+Edit (`edl/build_reel.py` -> `edl/reel.json`, `scripts/listing_edit.py`): format brand/formats/under_offer_reel.md with the status "COMING SOON". Music only, chilled: Serene View (443, 117.5 bpm), cuts every two beats from 4.11 s. 12 shots: frontage (No. 72, red door) with "COMING SOON / 72 Camberwell Church Street" (small Montserrat label, Cormorant Garamond address: Jake's choice for socials), reception, front room, kitchen, lower ground kitchen/dining, hall, stairs and landing, top-floor bedroom, bathroom, front room, garden, frontage with the wordmark and "Register to see it first / calibreacquire.co.uk/register". Text without glow (new `"halo": false`), with a soft dark band under it (new `bands` in listing_edit), 0.8 s fades.
+Left out: bedrooms with the tenants' belongings, desks and screens (let as five rooms), the dining table with laptops (3355), street shots with cars passing (3397, 3398).
+Listing rules: no "off-market"; "before full public launch" in the caption; no price on screen.
+
+QA v1: 16.33 s + outro = 20.9 s, 1080x1920 30 fps, -14.0 LUFS, -2.0 dBTP. Every shot checked on a contact sheet; opening and closing text checked at full size.
