@@ -29,6 +29,17 @@ for x0, y0, x1, y1 in spec["sky"]["erase"]:
     cv2.fillConvexPoly(em, q.astype(np.int32), 255)
 m = np.maximum(m, cv2.GaussianBlur(em.astype(np.float32) / 255, (0, 0), 2.0))[..., None]
 im = np.clip(im * (1 - m) + ol.sky_plate(h, w, spec["sky"]) * m, 0, 255).astype(np.uint8)
+# v8 (Jake: "it looks wonky"): straighten the perspective. Window centres measured at 3.27 s: the right
+# column stands upright (1352 -> 1351), the left one drifts 28 px left from the second-floor window to the
+# arched window (890 -> 862); a homography stands both columns upright, then a slight crop hides the edges
+RECT = {"src": [[890, 1250], [1352, 1250], [1351, 2160], [862, 2160]],
+        "dst": [[876, 1250], [1352, 1250], [1352, 2160], [876, 2160]], "zoom": 1.1}
+if SHOT == "open" and abs(T - 3.27) < 0.01:
+    Hm = cv2.getPerspectiveTransform(np.float32(RECT["src"]), np.float32(RECT["dst"]))
+    im = cv2.warpPerspective(im, Hm, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    z = RECT["zoom"]; cw, ch = int(w / z), int(h / z); cx = 1090 - cw // 2  # centred on the house (track: 1081 at 3.27 s, +~9 after the warp)
+    cx = max(0, min(w - cw, cx)); cy = (h - ch) // 2 - 120  # up a little: the warp smears the bottom rows
+    im = cv2.resize(im[cy:cy + ch, cx:cx + cw], (w, h), interpolation=cv2.INTER_CUBIC)
 cv2.imwrite(raw, im)
 graded = os.path.join(PROJ, "work", "cover_graded.png")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vf", f"{LUX_EXT},scale=1080:1920:flags=lanczos", graded], check=True)
@@ -49,8 +60,8 @@ def line(text, font, top, sp, fill=(255, 255, 255)):
         d.text((x, top - oy), c, font=font, fill=fill); x += wd + sp * font.size
 
 
-line("COMING SOON", F("Montserrat-500.ttf", 30), 1452, 0.22)
-line("Camberwell Church Street", F("CormorantGaramond-500.ttf", 82), 1500, 0.0)
+line("COMING SOON", F("Montserrat-500.ttf", 30), 1490, 0.22)
+line("Camberwell Church Street", F("CormorantGaramond-500.ttf", 82), 1538, 0.0)
 wm = Image.open(os.path.join(REPO, "brand", "logos", "wordmark-white.png")).convert("RGBA"); wm = wm.crop(wm.getbbox())
 wm = wm.resize((200, round(wm.height * 200 / wm.width)), Image.LANCZOS)
 wm.putalpha(wm.split()[3].point(lambda v: int(v * 0.8)))
