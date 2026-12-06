@@ -199,6 +199,9 @@ def mix_music(voice_wav, out_wav, music):
     music = {"track": <library id>, "start": seconds into the track,
              "bed": LUFS of the bed before ducking (default -30), "duck": dB-ish strength,
              "lift_at": s, "tail_lift": dB}  (optional: bed raised after lift_at)
+             "filter": extra ffmpeg filter on the bed (e.g. softening: lowpass, compression)
+             "master": false keeps the bed at "bed" LUFS (no -14 master): music-only reels
+             that will get a voiceover later
     The bed dips under speech (sidechain compression), fades in/out, and the
     finished mix is normalised to -14 LUFS.
     """
@@ -219,10 +222,14 @@ def mix_music(voice_wav, out_wav, music):
         T, G = music["lift_at"], music.get("tail_lift", 9.0)
         lift = f"volume=volume='pow(10,{G / 20:.4f}*clip((t-{T:.3f})/1.2,0,1))':eval=frame,"
     fc = (f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{dur:.3f},asetpts=N/SR/TB,"
-          f"volume={gain:.2f}dB,{lift}afade=t=in:d=0.8,afade=t=out:st={dur - fade_out:.3f}:d={fade_out:.3f}[m];"
+          f"volume={gain:.2f}dB,{lift}{music.get('filter', 'anull')},afade=t=in:d=0.8,afade=t=out:st={dur - fade_out:.3f}:d={fade_out:.3f}[m];"
           f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][sc];"
           f"[m][sc]sidechaincompress=threshold=0.1:ratio={music.get('duck', 2.5)}:attack=50:release=600:knee=4[md];"
           f"[v][md]amix=inputs=2:normalize=0:duration=first")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voice_wav, "-stream_loop", "-1", "-ss", str(start), "-i", src,
                     "-filter_complex", fc, "-ar", "48000", premix], check=True)
-    loudnorm(premix, out_wav, "anull")
+    if music.get("master", True):
+        loudnorm(premix, out_wav, "anull")
+    else:  # keep the bed at its own level (a music-only reel waiting for a voiceover: Jake, 6 Dec)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", premix, "-af", "alimiter=limit=0.7:level=false",
+                        "-ar", "48000", out_wav], check=True)

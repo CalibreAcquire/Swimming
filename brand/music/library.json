@@ -4,7 +4,7 @@
   {
    "id": 132,
    "title": "Hazy After Hours",
-   "artist": "Alejandro Magaña (A. M.)",
+   "artist": "Alejandro Maga\u00f1a (A. M.)",
    "genre": "Electronica",
    "seconds": 127,
    "url": "https://assets.mixkit.co/music/132/132.mp3",
@@ -14,12 +14,12 @@
   {
    "id": 175,
    "title": "Digital Clouds",
-   "artist": "Alejandro Magaña (A. M.)",
+   "artist": "Alejandro Maga\u00f1a (A. M.)",
    "genre": "Chillout",
    "seconds": 101,
    "url": "https://assets.mixkit.co/music/175/175.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
-   "notes": "Light chill, 129 bpm, low overlap (8%). Short (1:41) — reels."
+   "notes": "Light chill, 129 bpm, low overlap (8%). Short (1:41) \u2014 reels."
   },
   {
    "id": 183,
@@ -29,7 +29,7 @@
    "seconds": 267,
    "url": "https://assets.mixkit.co/music/183/183.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
-   "notes": "Chill, 112 bpm, long (4:27); bigger dynamics — check sections before use."
+   "notes": "Chill, 112 bpm, long (4:27); bigger dynamics \u2014 check sections before use."
   },
   {
    "id": 609,
@@ -74,7 +74,7 @@
   {
    "id": 135,
    "title": "Sleepy Cat",
-   "artist": "Alejandro Magaña (A. M.)",
+   "artist": "Alejandro Maga\u00f1a (A. M.)",
    "genre": "Downtempo",
    "seconds": 119,
    "url": "https://assets.mixkit.co/music/135/135.mp3",
@@ -104,7 +104,7 @@
   {
    "id": 169,
    "title": "Zanarkand Forest",
-   "artist": "Alejandro Magaña (A. M.)",
+   "artist": "Alejandro Maga\u00f1a (A. M.)",
    "genre": "Chillout",
    "seconds": 113,
    "url": "https://assets.mixkit.co/music/169/169.mp3",
@@ -120,6 +120,16 @@
    "url": "https://assets.mixkit.co/music/184/184.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
    "notes": "Slow, spacious, cinematic chill, about 59 bpm. Steady from 30 s."
+  },
+  {
+   "id": 440,
+   "title": "Infinity",
+   "artist": "Arulo",
+   "genre": "Corporate Music",
+   "seconds": 103,
+   "url": "https://assets.mixkit.co/music/440/440.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Modern piano with a soft steady beat, 112 bpm, steady from 18.25 s. Jake's choice for 72 Camberwell (6 Dec 2026) as a quiet background bed (softened: lowpass 4.5 kHz, gentle compression)."
   }
  ]
 }

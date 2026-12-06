@@ -13,7 +13,7 @@ the garden and the tidiest top-floor bedroom are used. Text: Cormorant Garamond 
 Listing rules: no "off-market"; registration line only. Run from the project folder."""
 import json
 
-BEAT, FPS = 0.51064, 30
+BEAT, FPS = 60 / 112.3, 30  # v5: Infinity (440), 112.3 bpm, on the beat from 18.25 s
 DARK = "eq=brightness=-0.10:contrast=0.94:saturation=0.9,vignette=angle=PI/3.2"
 TONE = "eq=saturation=0.9"
 shots = [  # (file, in, beats, move, focus, zoom, grade)
@@ -42,7 +42,11 @@ LABEL = r"{\fnMontserrat SemiBold\fs40\fsp6}"
 SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
 edl = {
     "format": "9x16", "fps": 30, "shots": out, "audio": [],
-    "music": {"track": 443, "start": 4.11, "bed": -27}, "music_led": True,
+    # v5 (Jake: Infinity, "even quieter as I'll include the voiceover on top"): a soft background bed at
+    # -29 LUFS, not mastered up to -14; the voiceover will sit at -14 on top of it
+    "music": {"track": 440, "start": 18.25, "bed": -29, "master": False,
+              "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"},
+    "music_led": True,
     # v5 (Jake: address lines closer together): each line placed on its own, 0.048 of the height apart
     # (was the font's own line gap, 0.063)
     "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.343, "fade": 0.8, "halo": False,
