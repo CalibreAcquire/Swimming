@@ -3,6 +3,9 @@ Format: brand/formats/under_offer_reel.md with the status "COMING SOON". Music o
 (Jake, 5 Nov: listing reels chilled, not house): Serene View (443, 117.5 bpm, beat 0.5106 s,
 on the beat from 4.11 s). 6-beat opening with the status and address, 2-beat shots, 6-beat close
 on the wordmark and the register link.
+6 Dec v2 (Jake: opening far too dark; outline the building): the two street shots carry the
+outline (brand/outlines/72-camberwell-church-street-open/close.json: outside darkened by half, the
+building at its own brightness); no darkening grade; lighter bands under the text.
 Footage: Kim's 2 Dec shoot (iPhone 4K portrait). Let as a five-room HMO: bedrooms with the tenants'
 belongings and desks are left out (as on Hornsey Road); the shared rooms, stairs, a bathroom,
 the garden and the tidiest top-floor bedroom are used. Text: Cormorant Garamond for socials (Jake,
@@ -14,7 +17,7 @@ BEAT, FPS = 0.51064, 30
 DARK = "eq=brightness=-0.10:contrast=0.94:saturation=0.9,vignette=angle=PI/3.2"
 TONE = "eq=saturation=0.9"
 shots = [  # (file, in, beats, move, focus, zoom, grade)
-    ("IMG_3396.MOV", 1.0, 6, "push", [0.5, 0.45], 1.0, DARK),    # street frontage, red door (No. 72)
+    ("../work/open_outline_9x16.mp4", 0.0, 6, "none", [0.5, 0.5], 1.0, "null"),  # No. 72 outlined (outline.py)
     ("IMG_3358.MOV", 1.6, 2, "none", [0.5, 0.5], 1.0, None),     # reception room
     ("IMG_3357.MOV", 1.0, 2, "none", [0.5, 0.5], 1.0, None),     # front room, bay window, fireplace
     ("IMG_3363.MOV", 0.7, 2, "none", [0.5, 0.5], 1.0, None),     # kitchen
@@ -25,14 +28,14 @@ shots = [  # (file, in, beats, move, focus, zoom, grade)
     ("IMG_3370.MOV", 1.2, 2, "none", [0.5, 0.5], 1.0, None),     # bathroom
     ("IMG_3356.MOV", 5.0, 2, "none", [0.5, 0.5], 1.0, None),     # front room, other side
     ("IMG_3360.MOV", 1.2, 2, "none", [0.5, 0.5], 1.0, None),     # rear garden
-    ("IMG_3395.MOV", 1.0, 6, "pull", [0.5, 0.45], 1.0, DARK),    # frontage again, close
+    ("../work/close_outline_9x16.mp4", 0.0, 6, "none", [0.5, 0.5], 1.0, "null"),  # frontage outlined, close
 ]
 out, t = [], 0
 for f, a, beats, move, focus, zoom, grade in shots:
     t0 = round(t * BEAT * FPS) / FPS
     t += beats
     t1 = round(t * BEAT * FPS) / FPS
-    sh = {"file": f"../raw/{f}", "in": a, "dur": round(t1 - t0, 4), "move": move, "focus": focus, "zoom": zoom,
+    sh = {"file": f if f.startswith("..") else f"../raw/{f}", "in": a, "dur": round(t1 - t0, 4), "move": move, "focus": focus, "zoom": zoom,
           "grade": grade or TONE}
     out.append(sh)
 total = sum(s["dur"] for s in out)
@@ -46,8 +49,8 @@ edl = {
               "text": LABEL + r"COMING SOON\N" + SERIF + r"72 Camberwell\NChurch Street"},
              {"from": close + 0.9, "to": total - 0.05, "y": 0.47, "fade": 0.6, "halo": False,
               "text": LABEL + r"REGISTER TO SEE IT FIRST\N{\fnMontserrat Medium\fs40\fsp2}calibreacquire.co.uk/register"}],
-    "bands": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.40, "height": 0.30, "strength": 0.55},
-              {"from": close + 0.1, "to": total - 0.05, "y": 0.42, "height": 0.30, "strength": 0.5}],
+    "bands": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.40, "height": 0.28, "strength": 0.35},
+              {"from": close + 0.1, "to": total - 0.05, "y": 0.42, "height": 0.28, "strength": 0.35}],
     "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 560, "y": 0.36}],
     "outro": True,
 }

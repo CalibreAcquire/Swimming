@@ -58,7 +58,14 @@ def probe(path):
                         "stream=width,height,r_frame_rate", "-of", "csv=p=0", path],
                        capture_output=True, text=True, check=True).stdout.strip().split(",")
     n, d = r[2].split("/")
-    return int(r[0]), int(r[1]), float(n) / float(d)
+    w, h = int(r[0]), int(r[1])
+    # phone clips are stored landscape with a rotation flag; ffmpeg decodes them upright
+    rot = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream_side_data=rotation", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
+    if rot and abs(int(float(rot.split(",")[0] or 0))) % 180 == 90:
+        w, h = h, w
+    return w, h, float(n) / float(d)
 
 
 def frames(path, start, end, W, H, fps=None):

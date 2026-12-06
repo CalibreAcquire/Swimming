@@ -8,3 +8,5 @@ Left out: bedrooms with the tenants' belongings, desks and screens (let as five 
 Listing rules: no "off-market"; "before full public launch" in the caption; no price on screen.
 
 QA v1: 16.33 s + outro = 20.9 s, 1080x1920 30 fps, -14.0 LUFS, -2.0 dBTP. Every shot checked on a contact sheet; opening and closing text checked at full size.
+
+v2 (6 Dec, Jake: "the opening image is far too dark", "outline the building as discussed"): both street shots outlined with `scripts/outline.py` (specs `brand/outlines/72-camberwell-church-street-open.json` and `-close.json`; No. 72 from the party wall between the quoin strips to the outer edge of the entrance pier, pavement to the parapet; corners checked close up at start, middle and end). Outside the building darkened by half (the outline look), the building at its own brightness; the darkening grade and vignette are gone and the text bands are lighter (0.35). No stabilisation on these: the shots are deliberate sideways moves, and locking them stretches the frame edges. outline.py now reads phone clips' rotation. QA: -14.0 LUFS, 16.33 s + outro.
