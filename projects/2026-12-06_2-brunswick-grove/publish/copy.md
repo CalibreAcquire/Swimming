@@ -1,6 +1,6 @@
 # 2 Brunswick Grove, N11: "Coming soon" reel
 
-File: exports/2026-12-06_2-brunswick-grove_coming-soon-reel_v1.mp4 (25.6 s, 1080x1920, 30 fps, music only, no outro)
+File: exports/2026-12-06_2-brunswick-grove_coming-soon-reel_v3.mp4 (25.6 s, 1080x1920, 30 fps, music only, no outro)
 Cover: thumbnails/2026-12-06_2-brunswick-grove_coming-soon-cover_v1.jpg
 Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 Street name without the door number in public copy and on screen (brand/learnings.md).

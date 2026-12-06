@@ -9,3 +9,6 @@ Edit (`edl/build_reel.py` -> `edl/reel.json`, `scripts/listing_edit.py`), the Ca
 - Cover (edl/make_cover.py): clean, no line, blue sky with the overhead wire removed, house centred, "COMING SOON / Brunswick Grove".
 QA v1: 25.6 s, 1080x1920 30 fps, -22.5 LUFS (background level). Every shot checked on a contact sheet; opening and closing frames checked at full size; cover checked in the 3:4 grid crop.
 Open: "comment BRUNSWICK" keyword in the caption is new (Jake to confirm or swap).
+
+v2 (6 Dec): title and register line had the caption glow (same commented-out keys as Camberwell); fixed.
+v3 (6 Dec, Jake: "this is a single residential house listing, no need for the line"): front without the outline or darkening, blue sky, overhead wire painted out (outline.py sky "close" plus a top strip), shot starts at 1.5 s after the wire leaves the corner. 25.6 s, -22.5 LUFS (music only, background level).
