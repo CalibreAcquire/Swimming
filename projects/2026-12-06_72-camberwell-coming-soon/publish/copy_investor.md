@@ -11,7 +11,7 @@ Coming soon: a five-room HMO on Camberwell Church Street, SE5.
 - Freehold four-storey house, 2,059 sq ft
 - Let as five rooms; available with the tenants in place or with vacant possession
 - Estimated rental value £1,000 to £1,100 a room per calendar month
-- Four double bedrooms and two bathrooms over the upper two floors, plus two reception rooms, one of which is used as a fifth bedroom
+- Four double bedrooms and two bathrooms over the upper two floors, plus two reception rooms, one of which can be used as a fifth bedroom
 - Basement kitchen-diner, utility area and rear garden
 
 For early details, comment CAMBERWELL.
