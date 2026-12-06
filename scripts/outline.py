@@ -22,6 +22,8 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "out": "brand/outlines/clips/fieldgate-street.mp4",
     "fps": 30,                                        # optional: read the shot at this rate (60 fps 4K)
     "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
+    "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12},
+                                                      # optional: blue sky over an overcast one
     "variants": [                                     # optional: several files from one track, e.g.
       {"out": "....mp4",                              # a 16:9 master and a 9:16 reel crop, each with its
        "crop": [x, y, w, h], "size": [1080, 1920],    # own on-screen text (pos = centre, 0-1 of the frame;
@@ -324,6 +326,48 @@ def perspective_stab(fr, tr, n):
     return out
 
 
+def sky_mask(img, k=4, grad_max=6.0):
+    """The sky: bright, colourless, smooth pixels joined to the top edge (flood fill stops at the roofline's
+    hard edges, so pale parapets, chimneys and aerials stay). Worked out at 1/k size, feathered, 0-1."""
+    h, w = img.shape[:2]
+    sm = cv2.resize(img, (w // k, h // k), interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(sm, cv2.COLOR_BGR2HSV)
+    g = cv2.GaussianBlur(cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.0)
+    grad = cv2.magnitude(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1))
+    ok = ((hsv[..., 2] > 170) & (hsv[..., 1] < 45) & (grad < grad_max * 4)).astype(np.uint8)
+    n, lab = cv2.connectedComponents(ok, connectivity=4)
+    keep = np.unique(lab[0][ok[0] > 0])
+    m = np.isin(lab, keep[keep > 0]).astype(np.uint8) * 255
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    # the flood stops a pixel or two short of every edge (the gradient is high there): grow it back over
+    # pixels that are still sky-coloured, so no grey rim is left round the roofline and chimneys
+    # brighter than the sky's own darkest values, so thin poles and aerials (a touch darker) stay
+    floor = np.percentile(hsv[..., 2][m > 0], 5) if (m > 0).any() else 170
+    skyish = ((hsv[..., 2] >= floor - 6) & (hsv[..., 1] < 50)).astype(np.uint8) * 255
+    for _ in range(2):
+        m = cv2.bitwise_or(m, cv2.bitwise_and(cv2.dilate(m, np.ones((3, 3), np.uint8)), skyish))
+    m = cv2.resize(m, (w, h), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255
+    return cv2.GaussianBlur(m, (0, 0), 2.0 * k / 4)
+
+
+def sky_plate(h, w, spec, seed=7):
+    """A clear blue sky: deeper at the top, paler at the horizon, faint soft cloud."""
+    top = np.array(spec.get("top", [74, 128, 196])[::-1], np.float32)       # RGB in the spec
+    hor = np.array(spec.get("horizon", [176, 206, 236])[::-1], np.float32)
+    span = spec.get("span", 0.3) * h
+    t = np.clip(np.arange(h, dtype=np.float32) / span, 0, 1)[:, None, None]
+    plate = top * (1 - t) + hor * t
+    plate = np.repeat(plate, w, axis=1)
+    c = spec.get("clouds", 0.12)
+    if c:
+        rng = np.random.default_rng(seed)
+        nz = cv2.resize(rng.random((h // 64 + 2, w // 64 + 2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+        nz = cv2.GaussianBlur(nz, (0, 0), w / 30)
+        nz = np.clip((nz - nz.mean()) / (nz.std() + 1e-6) * 0.5 + 0.2, 0, 1)
+        plate = plate * (1 - c * nz[..., None]) + 245 * c * nz[..., None]
+    return plate
+
+
 def text_layer(t, Wo, Ho):
     """One line of on-screen text as an RGBA layer at the output size. Jake (5 Dec): centred, no glow
     or shadow, letters close together (spacing 0.05); "colour" [r, g, b] (default white)."""
@@ -416,6 +460,11 @@ def render(spec_path):
         t = i / fps
         frac = 1.0 if don <= 0 else min(1.0, t / don)
         frac = frac * frac * (3 - 2 * frac)  # eased
+        if spec.get("sky"):  # replace an overcast sky (Jake, 6 Dec: "add a blue sky")
+            if i == 0:
+                plate = sky_plate(H, W, spec["sky"])
+            m = sky_mask(fr[i])[..., None]
+            fr[i] = np.clip(fr[i].astype(np.float32) * (1 - m) + plate * m, 0, 255).astype(np.uint8)
         if sat != 1.0 or con != 1.0:  # footage only: the line and text stay pure white
             f = fr[i].astype(np.float32)
             L = (0.114 * f[..., 0] + 0.587 * f[..., 1] + 0.299 * f[..., 2])[..., None]

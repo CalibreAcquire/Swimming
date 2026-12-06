@@ -96,7 +96,7 @@ text = [{"from": 0.25, "to": 4.9, "y": 0.343, "fade": 0.8, "halo": False, "shado
 for k, (s0, words) in enumerate(CAPS):
     a = out_t(s0)
     b = out_t(CAP_END[s0]) if s0 in CAP_END else out_t(CAPS[k + 1][0]) - 0.05
-    text.append({"from": a, "to": b, "y": 0.745, "fade": 0.12, "halo": False, "shadow": 2, "size": 58,
+    text.append({"from": a, "to": b, "y": 0.785, "fade": 0.12,  # v12: below the outline, inside the safe zone "halo": False, "shadow": 2, "size": 58,
                  "text": CAP + words})
 text.append({"from": close + 0.4, "to": total - 0.05, "y": 0.765,  # below the house, on the darkened street "fade": 0.6, "halo": False,
              "text": LABEL + r"FOR EARLY DETAILS\N{\fnCormorant Garamond Medium\fs84\fsp0}Comment CAMBERWELL"})
