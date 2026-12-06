@@ -133,7 +133,7 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 - Outline sides must follow the building's real edges: when the camera looks up, verticals lean (6 Dec: Hornsey Road's left line went straight down while the building leaned). Measure the lean on window jambs and set the corners from it.
 - Socials (reels, covers): status text and cover headlines in Cormorant Garamond (6 Dec); a small spaced label above can stay in Montserrat. YouTube (16:9) unchanged.
 - Property footage look (6 Dec, 72 Camberwell): "more luxurious and less vibrant": colour down (saturation ~0.72), softer contrast, lifted shadows, highlights rolled off, tungsten yellow taken out of interiors. Filters in projects/2026-12-06_72-camberwell-coming-soon/edl/build_reel.py (LUX_INT, LUX_EXT); use them on property reels.
-- Property reels, 6 Dec: no highlighted text (no dark bands behind words; a thin crisp shadow is fine for legibility); no street address on screen, door number only (e.g. "COMING SOON / 72"); public copy names the area, not the street.
+- Property reels, 6 Dec: no highlighted text (no dark bands behind words; a thin crisp shadow is fine for legibility); street name on screen and in public copy, but no door number (e.g. "COMING SOON / Camberwell Church Street"; Jake changed this the same day from door number only).
 - No outro on property videos (listings, coming soon, sold/under offer reels): Jake, 6 Dec. EDL "outro": false.
 - Straight top line on building outlines (6 Dec): along the front parapet, not stepping round set-back roof structures.
 - Closing wordmark on property reels: small (about 240 px wide on 1080) and a little faded (75% opacity), fading in (6 Dec).

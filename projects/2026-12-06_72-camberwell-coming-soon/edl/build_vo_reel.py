@@ -12,14 +12,20 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../
 import voice  # noqa: E402
 
 SRC = "raw/voiceover/Co-op 3.m4a"
-CHUNKS = [(10.90, 26.00), (30.35, 35.50), (36.10, 44.20), (46.40, 51.60), (65.38, 69.95), (75.33, 77.80)]
+# v11 (Jake: "the upstairs are set over two floors for the five rooms"): no take says both. In the
+# five-bedrooms take "over" runs into "four" (no clean cut), so that take is used up to "bathrooms"
+# (68.45, the gap before "set") and the last take gives "set over two floors." (from 74.19, the gap
+# before "set"); joined with no pause. Checked by transcribing the join: "...two bathrooms set over two floors."
+CHUNKS = [(10.90, 26.00), (30.35, 35.50), (36.10, 44.20), (46.40, 51.60), (65.38, 68.45), (74.19, 75.33),
+          (75.33, 77.80)]
+GAPS = [0.45, 0.45, 0.45, 0.45, 0.0, 0.45]  # pause after each chunk but the last
 GAP, AT = 0.45, 0.60
 # output time of each chunk start
 starts, t = [], AT
-for a, b in CHUNKS:
+for k, (a, b) in enumerate(CHUNKS):
     starts.append(t)
-    t += (b - a) + GAP
-vo_end = t - GAP
+    t += (b - a) + (GAPS[k] if k < len(GAPS) else 0)
+vo_end = t
 
 
 def out_t(src):
@@ -31,8 +37,8 @@ def out_t(src):
 
 os.makedirs("work", exist_ok=True)
 if not os.path.exists("work/vo_full.wav"):
-    fc = "".join(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.04:.3f}:d=0.04[c{i}];"
-                 + (f"aevalsrc=0:d={GAP}:s=48000:c=stereo[g{i}];" if i < len(CHUNKS) - 1 else "")
+    fc = "".join(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={b - a - 0.015:.3f}:d=0.015[c{i}];"
+                 + (f"aevalsrc=0:d={max(GAPS[i], 0.001)}:s=48000:c=stereo[g{i}];" if i < len(CHUNKS) - 1 else "")
                  for i, (a, b) in enumerate(CHUNKS))
     order = "".join(f"[c{i}]" + (f"[g{i}]" if i < len(CHUNKS) - 1 else "") for i in range(len(CHUNKS)))
     n = len(CHUNKS) * 2 - 1
@@ -49,8 +55,8 @@ CAPS = [(11.04, "Coming soon: a four-storey Georgian house"), (13.52, "in Camber
         (36.20, "Downstairs: two reception rooms,"), (38.12, "joined by opening doors,"), (39.76, "a separate WC"),
         (40.76, "and garden to the rear with private access,"), (43.16, "useful for bikes."),
         (46.50, "In the basement: a kitchen-diner,"), (49.24, "separate utility area and a storage cupboard."),
-        (65.48, "Upstairs: five double bedrooms"), (67.56, "and two bathrooms over four floors.")]
-CAP_END = {43.16: 44.0, 49.24: 51.5, 67.56: 69.75, 24.52: 25.9, 32.80: 35.3, 13.52: 15.2}
+        (65.48, "Upstairs: five double bedrooms"), (67.56, "and two bathrooms over two floors.")]
+CAP_END = {43.16: 44.0, 49.24: 51.5, 67.56: 75.25, 24.52: 25.9, 32.80: 35.3, 13.52: 15.2}
 
 BEAT_SHOTS = [  # (file, in, dur, grade) ; durations fit the words (see notes.md)
     ("../work/open_outline_9x16.mp4", 0.0, 5.0, "EXT"),   # title + "Coming soon ... London"
@@ -83,13 +89,14 @@ LABEL = r"{\fnMontserrat SemiBold\fs40\fsp6}"
 SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
 CAP = r"{\fnMontserrat Medium\fs58\fsp0}"
 # v10 (Jake: "don't include the address, just the door number"; "no highlighted text": no bands)
-text = [{"from": 0.25, "to": 4.9, "y": 0.355, "fade": 0.8, "halo": False, "text": LABEL + "COMING SOON"},
-        {"from": 0.25, "to": 4.9, "y": 0.415, "fade": 0.8, "halo": False,
-         "text": r"{\fnCormorant Garamond Medium\fs190\fsp0}72"}]
+# v11 (Jake: "keep Camberwell Church Street, remove the door number")
+text = [{"from": 0.25, "to": 4.9, "y": 0.343, "fade": 0.8, "halo": False, "shadow": 2, "text": LABEL + "COMING SOON"},
+        {"from": 0.25, "to": 4.9, "y": 0.388, "fade": 0.8, "halo": False, "shadow": 2, "text": SERIF + "Camberwell"},
+        {"from": 0.25, "to": 4.9, "y": 0.436, "fade": 0.8, "halo": False, "shadow": 2, "text": SERIF + "Church Street"}]
 for k, (s0, words) in enumerate(CAPS):
     a = out_t(s0)
     b = out_t(CAP_END[s0]) if s0 in CAP_END else out_t(CAPS[k + 1][0]) - 0.05
-    text.append({"from": a, "to": b, "y": 0.70, "fade": 0.12, "halo": False, "shadow": 2, "size": 58,
+    text.append({"from": a, "to": b, "y": 0.745, "fade": 0.12, "halo": False, "shadow": 2, "size": 58,
                  "text": CAP + words})
 text.append({"from": close + 0.4, "to": total - 0.05, "y": 0.765,  # below the house, on the darkened street "fade": 0.6, "halo": False,
              "text": LABEL + r"FOR EARLY DETAILS\N{\fnCormorant Garamond Medium\fs84\fsp0}Comment CAMBERWELL"})
