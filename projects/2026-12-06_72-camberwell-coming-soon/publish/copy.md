@@ -2,7 +2,7 @@
 
 Street name without the door number in public copy and on screen (Jake, 6 Dec).
 
-File: exports/2026-12-06_72-camberwell_coming-soon-reel_v14.mp4 (44.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
+File: exports/2026-12-06_72-camberwell_coming-soon-reel_v15.mp4 (44.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
 Cover: thumbnails/2026-12-06_72-camberwell_coming-soon-cover_v4.jpg
 Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 

@@ -34,3 +34,5 @@ v12 (6 Dec, Jake: captions lower, they overlapped the line at the start; add a b
 v13 (6 Dec, Jake: remove the aerial so it looks more natural): outline.py sky "erase" boxes (reference-frame pixels, moved with the building by the tracked outline) painted with the sky on both street shots; checked at start, middle and end, chimneys and roofline untouched. 44.0 s, -14.0 LUFS, -1.9 dBTP.
 
 v14 (6 Dec, Jake: "you didn't change the sky on the rear scene"): the rear garden shot gets the same blue sky and loses the aerial on the rear roof (brand/outlines/72-camberwell-church-street-garden.json: outline.py with "outline": false, the rear terrace tracked only to keep the erase boxes on the aerial). 44.0 s, -14.0 LUFS, -1.9 dBTP.
+
+v15 (6 Dec, Jake: the left side of the outline looked diagonal again): left corners reset on the building line, from the parapet joint at the top down the gap between the quoin columns (they lean about 0.6 deg in the picture), instead of a straight vertical; checked close up mid-shot and at the end of both street shots. Learnings: set side edges from building features at top and bottom, never assume a vertical. 44.0 s, -14.0 LUFS.
