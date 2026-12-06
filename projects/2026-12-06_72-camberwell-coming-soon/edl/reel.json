@@ -134,10 +134,26 @@
   {
    "from": 0.25,
    "to": 3.0167,
-   "y": 0.4,
+   "y": 0.343,
    "fade": 0.8,
    "halo": false,
-   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON\\N{\\fnCormorant Garamond Medium\\fs118\\fsp0}72 Camberwell\\NChurch Street"
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
+  },
+  {
+   "from": 0.25,
+   "to": 3.0167,
+   "y": 0.388,
+   "fade": 0.8,
+   "halo": false,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}72 Camberwell"
+  },
+  {
+   "from": 0.25,
+   "to": 3.0167,
+   "y": 0.436,
+   "fade": 0.8,
+   "halo": false,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Church Street"
   },
   {
    "from": 20.299899999999997,

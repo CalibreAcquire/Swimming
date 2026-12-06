@@ -43,8 +43,14 @@ SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
 edl = {
     "format": "9x16", "fps": 30, "shots": out, "audio": [],
     "music": {"track": 443, "start": 4.11, "bed": -27}, "music_led": True,
-    "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.40, "fade": 0.8, "halo": False,
-              "text": LABEL + r"COMING SOON\N" + SERIF + r"72 Camberwell\NChurch Street"},
+    # v5 (Jake: address lines closer together): each line placed on its own, 0.048 of the height apart
+    # (was the font's own line gap, 0.063)
+    "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.343, "fade": 0.8, "halo": False,
+              "text": LABEL + r"COMING SOON"},
+             {"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.388, "fade": 0.8, "halo": False,
+              "text": SERIF + r"72 Camberwell"},
+             {"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.436, "fade": 0.8, "halo": False,
+              "text": SERIF + r"Church Street"},
              {"from": close + 0.9, "to": total - 0.05, "y": 0.47, "fade": 0.6, "halo": False,
               "text": LABEL + r"REGISTER TO SEE IT FIRST\N{\fnMontserrat Medium\fs40\fsp2}calibreacquire.co.uk/register"}],
     "bands": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.40, "height": 0.28, "strength": 0.35},
