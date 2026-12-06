@@ -29,66 +29,6 @@
  "note": "Front elevation only (street-level gimbal shot, the rear can't be seen). Shop with the white first floor and two brick floors above, between the shopfront pilasters; includes the flat door (479) on the right. 6 Dec: sides follow the building's lean (camera tilted up: the left edge leans right towards the top, measured on the window jambs), not straight verticals.",
  "variants": [
   {
-   "out": "projects/2026-11-25_hornsey-road-sold-stc/exports/2026-11-25_hornsey-road_agreed-outline_9x16_v10.mp4",
-   "crop": [
-    1165,
-    30,
-    1181,
-    2100
-   ],
-   "size": [
-    1080,
-    1920
-   ],
-   "texts": [
-    {
-     "text": "SOLD STC",
-     "from": 0.3,
-     "to": 2.7,
-     "pos": [
-      0.5,
-      0.483
-     ],
-     "size": 56,
-     "spacing": 0.04,
-     "shadow": 0,
-     "colour": [
-      17,
-      17,
-      17
-     ],
-     "fade": 0.8,
-     "font": "CormorantGaramond-500.ttf"
-    },
-    {
-     "text": "OFF-MARKET",
-     "from": 2.9,
-     "to": 5.45,
-     "pos": [
-      0.5,
-      0.483
-     ],
-     "size": 56,
-     "spacing": 0.04,
-     "shadow": 0,
-     "colour": [
-      17,
-      17,
-      17
-     ],
-     "fade": 0.8,
-     "font": "CormorantGaramond-500.ttf"
-    }
-   ],
-   "stabilise": "perspective"
-  }
- ],
- "grade": {
-  "saturation": 0.72,
-  "contrast": 0.94
- },
- "_all_variants": [
-  {
    "out": "brand/outlines/clips/479-hornsey-road.mp4"
   },
   {
@@ -190,5 +130,9 @@
    ],
    "stabilise": "perspective"
   }
- ]
+ ],
+ "grade": {
+  "saturation": 0.72,
+  "contrast": 0.94
+ }
 }
