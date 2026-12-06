@@ -8,16 +8,19 @@ Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 
 ## Instagram caption (copy and paste)
 
-Coming soon: a four-storey house on Camberwell Church Street, SE5.
+Coming soon: a four-storey Georgian house on Camberwell Church Street, SE5.
 
-- Freehold four-storey terraced house, 1,927 sq ft
-- Four double bedrooms and two bathrooms over two floors; two reception rooms, one of which can be used as a fifth bedroom
-- Basement kitchen-diner, separate WC, rear garden with private access
-- Currently let as five rooms; available with vacant possession or with the tenants in place
+- Freehold mid-terrace house over four floors, 1,927 sq ft
+- Four double bedrooms and two bathrooms over the upper two floors
+- Two reception rooms joined by opening doors, one of which can be used as a fifth bedroom
+- Basement kitchen-diner, utility area, separate WC
+- Rear garden with private access
+- Currently let as a five-room HMO, estimated rental value £1,000 to £1,100 a room per calendar month
+- Available with the tenants in place or with vacant possession
 
 For early details, comment CAMBERWELL.
 
-Registered buyers see it before full public launch. Apply to join the list: calibreacquire.co.uk/register
+Registered buyers see new buildings before full public launch. Apply to join the list: calibreacquire.co.uk/register
 
 ## YouTube Short
 
