@@ -1,8 +1,8 @@
 """72 Camberwell Church Street: coming-soon reel WITH Jake's voiceover (v8, 6 Dec 2026).
 VO: raw/voiceover/Co-op 3.m4a (phone, 82 s). Takes (transcript/vo_phrases.json, word times from large-v3):
-  one read of the whole script; the "Upstairs..." line and the CTA retaken at the end:
-  take 1 at 53.6 is clean, take 2 at 65.5 says "five double bedrooms ... four floors" (wrong), take 3 at 71.8
-  is clean and last -> used, with its CTA (75.4).
+  one read of the whole script; the "Upstairs..." line and the CTA retaken at the end. v9 (Jake: "there's five
+  double bedrooms - use that take"): the 65.5 take ("five double bedrooms and two bathrooms set over four
+  floors"), then the last CTA read (75.4).
 Chunks (source s) joined with 0.45 s pauses, cleaned with voice.py "full" (Jake's preset), laid from 0.6 s.
 Shots follow the words; captions are phrases of the VO in plain white Montserrat on a soft band low in frame;
 title over the opening, CTA card ("comment CAMBERWELL", as Jake says) over the outlined close.
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../
 import voice  # noqa: E402
 
 SRC = "raw/voiceover/Co-op 3.m4a"
-CHUNKS = [(10.90, 26.00), (30.35, 35.50), (36.10, 44.20), (46.40, 51.60), (71.74, 77.80)]
+CHUNKS = [(10.90, 26.00), (30.35, 35.50), (36.10, 44.20), (46.40, 51.60), (65.38, 69.95), (75.33, 77.80)]
 GAP, AT = 0.45, 0.60
 # output time of each chunk start
 starts, t = [], AT
@@ -49,8 +49,8 @@ CAPS = [(11.04, "Coming soon: a four-storey Georgian house"), (13.52, "in Camber
         (36.20, "Downstairs: two reception rooms,"), (38.12, "joined by opening doors,"), (39.76, "a separate WC"),
         (40.76, "and garden to the rear with private access,"), (43.16, "useful for bikes."),
         (46.50, "In the basement: a kitchen-diner,"), (49.24, "separate utility area and a storage cupboard."),
-        (71.84, "Upstairs: four double bedrooms"), (73.42, "and two bathrooms over two floors.")]
-CAP_END = {43.16: 44.0, 49.24: 51.5, 73.42: 75.2, 24.52: 25.9, 32.80: 35.3, 13.52: 15.2}
+        (65.48, "Upstairs: five double bedrooms"), (67.56, "and two bathrooms over four floors.")]
+CAP_END = {43.16: 44.0, 49.24: 51.5, 67.56: 69.75, 24.52: 25.9, 32.80: 35.3, 13.52: 15.2}
 
 BEAT_SHOTS = [  # (file, in, dur, grade) ; durations fit the words (see notes.md)
     ("../work/open_outline_9x16.mp4", 0.0, 5.0, "EXT"),   # title + "Coming soon ... London"
@@ -67,8 +67,8 @@ BEAT_SHOTS = [  # (file, in, dur, grade) ; durations fit the words (see notes.md
     ("IMG_3366.mov", 4.2, 2.0, "INT"),                    # basement: kitchen-diner
     ("IMG_3363.MOV", 0.7, 1.8, "INT"),                    # kitchen
     ("IMG_3364.MOV", 1.0, 1.85, "INT"),                   # dining end
-    ("IMG_3382.MOV", 3.0, 1.9, "INT"),                    # upstairs: bedroom
-    ("IMG_3370.MOV", 1.2, 1.85, "INT"),                   # bathroom
+    ("IMG_3382.MOV", 3.0, 2.45, "INT"),                    # upstairs: bedroom
+    ("IMG_3370.MOV", 1.2, 2.75, "INT"),                   # bathroom
     ("../work/close_outline_9x16.mp4", 0.0, 4.0, "EXT"),  # CTA: comment CAMBERWELL
 ]
 sys.path.insert(0, "edl")

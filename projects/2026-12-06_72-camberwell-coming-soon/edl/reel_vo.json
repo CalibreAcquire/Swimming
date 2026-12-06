@@ -173,7 +173,7 @@
   {
    "file": "../raw/IMG_3382.MOV",
    "in": 3.0,
-   "dur": 1.9,
+   "dur": 2.45,
    "move": "none",
    "focus": [
     0.5,
@@ -185,7 +185,7 @@
   {
    "file": "../raw/IMG_3370.MOV",
    "in": 1.2,
-   "dur": 1.85,
+   "dur": 2.75,
    "move": "none",
    "focus": [
     0.5,
@@ -211,7 +211,7 @@
   {
    "file": "../work/vo_full.wav",
    "a": 0,
-   "b": 41.71,
+   "b": 43.14,
    "at": 0.6,
    "gain": 0
   }
@@ -384,25 +384,25 @@
   },
   {
    "from": 36.05,
-   "to": 37.580000000000005,
+   "to": 38.080000000000005,
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
    "size": 58,
-   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: four double bedrooms"
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}Upstairs: five double bedrooms"
   },
   {
-   "from": 37.63,
-   "to": 39.41,
+   "from": 38.13,
+   "to": 40.32,
    "y": 0.7,
    "fade": 0.12,
    "halo": false,
    "size": 58,
-   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and two bathrooms over two floors."
+   "text": "{\\fnMontserrat Medium\\fs58\\fsp0}and two bathrooms over four floors."
   },
   {
-   "from": 39.9,
-   "to": 43.45,
+   "from": 41.35,
+   "to": 44.900000000000006,
    "y": 0.47,
    "fade": 0.6,
    "halo": false,
@@ -419,15 +419,15 @@
   },
   {
    "from": 5.0,
-   "to": 39.5,
+   "to": 40.95,
    "y": 0.7,
    "height": 0.17,
    "strength": 0.5,
    "fade": 0.3
   },
   {
-   "from": 39.6,
-   "to": 43.45,
+   "from": 41.050000000000004,
+   "to": 44.900000000000006,
    "y": 0.44,
    "height": 0.28,
    "strength": 0.35
@@ -435,8 +435,8 @@
  ],
  "logos": [
   {
-   "from": 39.6,
-   "to": 43.5,
+   "from": 41.050000000000004,
+   "to": 44.95,
    "file": "wordmark-white.png",
    "width": 240,
    "y": 0.39,

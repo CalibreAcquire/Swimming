@@ -1,6 +1,6 @@
 # 72 Camberwell Church Street: "Coming soon" reel (early release)
 
-File: exports/2026-12-06_72-camberwell_coming-soon-reel_v8.mp4 (43.5 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
+File: exports/2026-12-06_72-camberwell_coming-soon-reel_v9.mp4 (45.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed)
 Cover: thumbnails/2026-12-06_72-camberwell_coming-soon-cover_v2.jpg
 Post as: Instagram reel, YouTube Short, TikTok (same file and cover).
 
