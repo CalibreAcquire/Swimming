@@ -1,0 +1,212 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../raw/pdfimg/img-024.jpg",
+   "in": 0,
+   "dur": 2.9667,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../work/stills/img-000.jpg",
+   "in": 0,
+   "dur": 2.2333,
+   "move": "push",
+   "focus": [
+    0.4,
+    0.55
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../raw/pdfimg/img-008.jpg",
+   "in": 0,
+   "dur": 2.2333,
+   "move": "push",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../work/stills/img-009.jpg",
+   "in": 0,
+   "dur": 2.2333,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../raw/pdfimg/img-010.jpg",
+   "in": 0,
+   "dur": 2.2333,
+   "move": "push",
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../raw/pdfimg/img-017.jpg",
+   "in": 0,
+   "dur": 2.2333,
+   "move": "push",
+   "focus": [
+    0.4,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../work/stills/img-016.jpg",
+   "in": 0,
+   "dur": 2.2,
+   "move": "push",
+   "focus": [
+    0.45,
+    0.55
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../raw/pdfimg/img-014.jpg",
+   "in": 0,
+   "dur": 2.2333,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../work/stills/img-011.jpg",
+   "in": 0,
+   "dur": 2.2333,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  },
+  {
+   "file": "../work/stills/img-019.jpg",
+   "in": 0,
+   "dur": 2.9667,
+   "move": "push",
+   "focus": [
+    0.38,
+    0.55
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.86:contrast=0.97"
+  }
+ ],
+ "audio": [],
+ "music": {
+  "track": 664,
+  "start": 1.533,
+  "bed": -17,
+  "master": false,
+  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"
+ },
+ "music_led": true,
+ "text": [
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.25,
+   "to": 2.9167,
+   "y": 0.105,
+   "fade": 0.8,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR SALE"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.25,
+   "to": 2.9167,
+   "y": 0.15,
+   "fade": 0.8,
+   "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}High Road, Seven Kings"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 3.2167,
+   "to": 5.1000000000000005,
+   "y": 0.76,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FREEHOLD\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}A public house"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 7.6833,
+   "to": 9.566600000000001,
+   "y": 0.76,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}GROUND FLOOR\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}5,588 sq ft of bar and dining"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 14.3832,
+   "to": 16.2332,
+   "y": 0.76,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}UPPER FLOORS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}11 en-suite guest rooms"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 18.8165,
+   "to": 20.6998,
+   "y": 0.76,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}VACANT POSSESSION\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}8,278 sq ft in total"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 21.6998,
+   "to": 23.7165,
+   "y": 0.155,
+   "fade": 0.6,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment SEVENKINGS"
+  }
+ ],
+ "logos": [
+  {
+   "from": 20.899800000000003,
+   "to": 23.7665,
+   "file": "wordmark-white.png",
+   "width": 240,
+   "y": 0.075,
+   "opacity": 0.75,
+   "fade": 0.8
+  }
+ ],
+ "outro": false
+}
