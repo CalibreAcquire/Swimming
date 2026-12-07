@@ -48,7 +48,8 @@ edl = {
              {"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.15, "fade": 0.8, "halo": False, "shadow": 2,
               "text": SERIF + "Brunswick Grove"},
              {"from": close + 0.9, "to": total - 0.05, "y": 0.545, "fade": 0.6, "halo": False, "shadow": 2,  # open sky below the branches
-              "text": LABEL + r"REGISTER TO SEE IT FIRST\N{\fnMontserrat Medium\fs40\fsp2}calibreacquire.co.uk/register"}],
+              "text": LABEL + r"FOR DETAILS\N{\fnCormorant Garamond Medium\fs84\fsp0}Comment BRUNSWICK"}],
+    # v4 (Jake, 7 Dec): a residential house, not the core offer: no register line, no early-access framing
     "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.475,
                "opacity": 0.75, "fade": 0.8}],
     "outro": False,

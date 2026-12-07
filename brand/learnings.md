@@ -127,6 +127,7 @@ file and CLAUDE.md disagree, ask Jake once, then record the answer here.
 - Logo, 4 Dec 2026 (Vendor VSL carousel): Jake: "You haven't used our logo in the carousel." Every slide, card and post carries the Calibre Acquire wordmark from `brand/logos/` (black on white, white on photos), never the name typed out in a font. Check designer packs for this before sending them on.
 
 ## Property outlines (5 Dec 2026)
+- Residential house listings (not the core offer: Jake, 7 Dec, 2 Brunswick Grove): no register link or "registered buyers see it first / before full public launch" line in the video or caption, nothing that reads as off-market; CTA is "for details or to arrange a viewing, comment <KEYWORD> or send us a message". Keep the core-offer register CTA for investment and commercial buildings.
 - Outlines are for investment and commercial buildings. A single residential house listing gets no line (Jake, 6 Dec: 2 Brunswick Grove): clean front, blue sky, no darkening.
 - Outline the whole building, front and back (rear roof edge and rear walls), not only the front elevation.
 - Line drawn on slowly (1.5 s, 5 Dec).

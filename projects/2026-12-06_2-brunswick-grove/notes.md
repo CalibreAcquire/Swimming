@@ -12,3 +12,4 @@ Open: "comment BRUNSWICK" keyword in the caption is new (Jake to confirm or swap
 
 v2 (6 Dec): title and register line had the caption glow (same commented-out keys as Camberwell); fixed.
 v3 (6 Dec, Jake: "this is a single residential house listing, no need for the line"): front without the outline or darkening, blue sky, overhead wire painted out (outline.py sky "close" plus a top strip), shot starts at 1.5 s after the wire leaves the corner. 25.6 s, -22.5 LUFS (music only, background level).
+v4 (7 Dec, Jake: "a residential house, not our core offer... the register link isn't suitable here and it's not off market"): closing card now "FOR DETAILS / Comment BRUNSWICK" (no register URL, no early-access line); caption ends "For details or to arrange a viewing, comment BRUNSWICK or send us a message." 25.6 s, -22.5 LUFS (music only, as v3). Closing frame checked. Rule logged in brand/learnings.md.
