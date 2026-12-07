@@ -1,11 +1,4 @@
-# ManyChat DM: Church Lane carousels (7 Dec 2026)
-
-Jake: "Let's just automatically send them both", then "As individual buildings" (no whole-lot option). One automation for both posts, keyword CHURCHLANE, same DM every time.
-Links are the website listing pages (checked 7 Dec: live, no "off-market" wording). No figures in the DM: the pages carry them.
-
-Public reply to the comment: Thanks, we've sent you a message with the details.
-
-DM:
+# ManyChat Message 1 (sent on the comment):
 Hi, thanks for your interest in Church Lane, East Finchley.
 
 There are two buildings for sale, each on its own:
@@ -13,7 +6,11 @@ There are two buildings for sale, each on its own:
 No. 5: a barber's shop, a studio with its own courtyard and a two-bedroom flat.
 No. 7: a commercial unit let to a gym and a three-bedroom flat with its own entrance.
 
-You'll find the brochure, floor plans and tenancy schedule for each on the pages below.
+Tap below and we'll send you the details for both.
+[Button: Send me the details] -> Message 2
+
+Message 2 (with the links):
+Here you go. You'll find the brochure, floor plans and tenancy schedule for each building on its page.
 [Button: View No. 5] calibreacquire.co.uk/listings/5-church-lane
 [Button: View No. 7] calibreacquire.co.uk/listings/7-church-lane
 
