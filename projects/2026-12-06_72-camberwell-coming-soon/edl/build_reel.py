@@ -71,5 +71,6 @@ edl = {
                "opacity": 0.75, "fade": 0.8}],
     "outro": False,  # Jake, 6 Dec: no outro on property videos
 }
-json.dump(edl, open("edl/reel.json", "w"), indent=1)
-print(f"{len(out)} shots, {total:.2f} s")
+if __name__ == "__main__":  # other builds import LUX_INT/LUX_EXT from here: never write their reel.json
+    json.dump(edl, open("edl/reel.json", "w"), indent=1)
+    print(f"{len(out)} shots, {total:.2f} s")
