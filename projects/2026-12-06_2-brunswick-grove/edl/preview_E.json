@@ -1,0 +1,188 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../work/front_sky_9x16.mp4",
+   "in": 0.0,
+   "dur": 3.4667,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 19.6,
+   "dur": 2.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 25.4,
+   "dur": 2.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 87.6,
+   "dur": 2.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 91.6,
+   "dur": 2.0667,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 44.4,
+   "dur": 2.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 104.6,
+   "dur": 2.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 112.2,
+   "dur": 2.0667,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 120.6,
+   "dur": 2.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/2Brunswick walkthough.mov",
+   "in": 145.6,
+   "dur": 2.1,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/park_sky_9x16.mp4",
+   "in": 0.0,
+   "dur": 3.4667,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  }
+ ],
+ "audio": [],
+ "music": {
+  "track": 599,
+  "start": 23.15,
+  "bed": -17.0,
+  "master": false,
+  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"
+ },
+ "music_led": true,
+ "text": [
+  {
+   "from": 0.25,
+   "to": 3.4167,
+   "y": 0.105,
+   "fade": 0.8,
+   "halo": false,
+   "shadow": 2,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
+  },
+  {
+   "from": 0.25,
+   "to": 3.4167,
+   "y": 0.15,
+   "fade": 0.8,
+   "halo": false,
+   "shadow": 2,
+   "text": "{\\fnCormorant Garamond Medium\\fs118\\fsp0}Brunswick Grove"
+  },
+  {
+   "from": 23.2003,
+   "to": 25.717,
+   "y": 0.545,
+   "fade": 0.6,
+   "halo": false,
+   "shadow": 2,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment BRUNSWICK"
+  }
+ ],
+ "logos": [
+  {
+   "from": 22.4003,
+   "to": 25.767,
+   "file": "wordmark-white.png",
+   "width": 240,
+   "y": 0.475,
+   "opacity": 0.75,
+   "fade": 0.8
+  }
+ ],
+ "outro": false
+}

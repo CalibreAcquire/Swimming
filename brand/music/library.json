@@ -4,7 +4,7 @@
   {
    "id": 132,
    "title": "Hazy After Hours",
-   "artist": "Alejandro Maga\u00f1a (A. M.)",
+   "artist": "Alejandro Magaña (A. M.)",
    "genre": "Electronica",
    "seconds": 127,
    "url": "https://assets.mixkit.co/music/132/132.mp3",
@@ -14,12 +14,12 @@
   {
    "id": 175,
    "title": "Digital Clouds",
-   "artist": "Alejandro Maga\u00f1a (A. M.)",
+   "artist": "Alejandro Magaña (A. M.)",
    "genre": "Chillout",
    "seconds": 101,
    "url": "https://assets.mixkit.co/music/175/175.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
-   "notes": "Light chill, 129 bpm, low overlap (8%). Short (1:41) \u2014 reels."
+   "notes": "Light chill, 129 bpm, low overlap (8%). Short (1:41) — reels."
   },
   {
    "id": 183,
@@ -29,7 +29,7 @@
    "seconds": 267,
    "url": "https://assets.mixkit.co/music/183/183.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
-   "notes": "Chill, 112 bpm, long (4:27); bigger dynamics \u2014 check sections before use."
+   "notes": "Chill, 112 bpm, long (4:27); bigger dynamics — check sections before use."
   },
   {
    "id": 609,
@@ -74,7 +74,7 @@
   {
    "id": 135,
    "title": "Sleepy Cat",
-   "artist": "Alejandro Maga\u00f1a (A. M.)",
+   "artist": "Alejandro Magaña (A. M.)",
    "genre": "Downtempo",
    "seconds": 119,
    "url": "https://assets.mixkit.co/music/135/135.mp3",
@@ -104,7 +104,7 @@
   {
    "id": 169,
    "title": "Zanarkand Forest",
-   "artist": "Alejandro Maga\u00f1a (A. M.)",
+   "artist": "Alejandro Magaña (A. M.)",
    "genre": "Chillout",
    "seconds": 113,
    "url": "https://assets.mixkit.co/music/169/169.mp3",
@@ -130,6 +130,86 @@
    "url": "https://assets.mixkit.co/music/440/440.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
    "notes": "Modern piano with a soft steady beat, 112 bpm, steady from 18.25 s. Jake's choice for 72 Camberwell (6 Dec 2026) as a quiet background bed (softened: lowpass 4.5 kHz, gentle compression)."
+  },
+  {
+   "id": 529,
+   "title": "Walking in the Park",
+   "artist": "Diego Nava",
+   "genre": "Folk Pop",
+   "seconds": 95,
+   "url": "https://assets.mixkit.co/music/529/529.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
+  },
+  {
+   "id": 655,
+   "title": "Chillax",
+   "artist": "Francisco Alvear",
+   "genre": "New Age",
+   "seconds": 144,
+   "url": "https://assets.mixkit.co/music/655/655.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
+  },
+  {
+   "id": 351,
+   "title": "Slow Pop",
+   "artist": "Arulo",
+   "genre": "Dream Pop",
+   "seconds": 98,
+   "url": "https://assets.mixkit.co/music/351/351.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
+  },
+  {
+   "id": 854,
+   "title": "Old Letter",
+   "artist": "Michael Ramir C.",
+   "genre": "Pop",
+   "seconds": 165,
+   "url": "https://assets.mixkit.co/music/854/854.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
+  },
+  {
+   "id": 599,
+   "title": "Possible Dreams",
+   "artist": "Eugenio Mininni",
+   "genre": "Classical",
+   "seconds": 159,
+   "url": "https://assets.mixkit.co/music/599/599.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
+  },
+  {
+   "id": 493,
+   "title": "Beautiful Dream",
+   "artist": "Diego Nava",
+   "genre": "Jazz",
+   "seconds": 97,
+   "url": "https://assets.mixkit.co/music/493/493.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
+  },
+  {
+   "id": 664,
+   "title": "Pop One",
+   "artist": "Francisco Alvear",
+   "genre": "Lounge",
+   "seconds": 130,
+   "url": "https://assets.mixkit.co/music/664/664.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
+  },
+  {
+   "id": 617,
+   "title": "Wind Leaves",
+   "artist": "Eugenio Mininni",
+   "genre": "Country",
+   "seconds": 205,
+   "url": "https://assets.mixkit.co/music/617/617.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Candidate for residential listings (warm, calm); previewed for 2 Brunswick Grove, 7 Dec 2026."
   }
  ]
 }

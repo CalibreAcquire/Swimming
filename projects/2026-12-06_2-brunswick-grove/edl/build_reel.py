@@ -12,20 +12,24 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../2026-12-06_72-camberwell-coming-soon/edl"))
 from build_reel import LUX_INT, LUX_EXT  # noqa: E402  (the Camberwell look Jake approved)
 
-BEAT, FPS = 60 / 112.3, 30  # Infinity (440), on the beat from 18.25 s
+# Music: Infinity (440) to v4. Music previews (7 Dec, Jake "not keen on the music"): env TRACK, BPM, START,
+# BEATS (per interior shot), OPEN (beats on the front and park shots), BED (LUFS), OUT (EDL path).
+TRACK, BPM, START = int(os.environ.get("TRACK", 440)), float(os.environ.get("BPM", 112.3)), float(os.environ.get("START", 18.25))
+NB, NO = int(os.environ.get("BEATS", 4)), int(os.environ.get("OPEN", 6))
+BEAT, FPS = 60 / BPM, 30  # on the beat from START
 W = "../raw/2Brunswick walkthough.mov"
 shots = [  # (file, in, beats, grade)
-    ("../work/front_sky_9x16.mp4", 0.0, 6, LUX_EXT),  # front, blue sky, no outline (single house); title
-    (W, 19.6, 4, LUX_INT),     # kitchen island under the roof lights
-    (W, 25.4, 4, LUX_INT),     # kitchen to the garden doors
-    (W, 87.6, 4, LUX_INT),     # dining area
-    (W, 91.6, 4, LUX_INT),     # living room
-    (W, 44.4, 4, LUX_EXT),     # deck looking over the garden to the park
-    (W, 104.6, 4, LUX_INT),    # bedroom
-    (W, 112.2, 4, LUX_INT),    # bedroom
-    (W, 120.6, 4, LUX_INT),    # bathroom
-    (W, 145.6, 4, LUX_INT),    # shower room
-    ("../work/park_sky_9x16.mp4", 0.0, 6, LUX_EXT),  # the park behind the garden, blue sky; wordmark, register
+    ("../work/front_sky_9x16.mp4", 0.0, NO, LUX_EXT),  # front, blue sky, no outline (single house); title
+    (W, 19.6, NB, LUX_INT),     # kitchen island under the roof lights
+    (W, 25.4, NB, LUX_INT),     # kitchen to the garden doors
+    (W, 87.6, NB, LUX_INT),     # dining area
+    (W, 91.6, NB, LUX_INT),     # living room
+    (W, 44.4, NB, LUX_EXT),     # deck looking over the garden to the park
+    (W, 104.6, NB, LUX_INT),    # bedroom
+    (W, 112.2, NB, LUX_INT),    # bedroom
+    (W, 120.6, NB, LUX_INT),    # bathroom
+    (W, 145.6, NB, LUX_INT),    # shower room
+    ("../work/park_sky_9x16.mp4", 0.0, NO, LUX_EXT),  # the park behind the garden, blue sky; wordmark, register
 ]
 out, t = [], 0
 for f, a, beats, grade in shots:
@@ -41,7 +45,10 @@ SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
 edl = {
     "format": "9x16", "fps": 30, "shots": out, "audio": [],
     "music": {"track": 440, "start": 18.25, "bed": -8, "master": False,  # about -20 LUFS after the softening
-              "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"},
+              "filter": "lowpass=f=4500,highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=300:release=1500"}
+             if TRACK == 440 else  # previews: a music-only reel at its own level, no muffling
+             {"track": TRACK, "start": START, "bed": float(os.environ.get("BED", -17)), "master": False,
+              "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"},
     "music_led": True,
     "text": [{"from": 0.25, "to": out[0]["dur"] - 0.05, "y": 0.105, "fade": 0.8, "halo": False, "shadow": 2,  # in the sky above the house
               "text": LABEL + "COMING SOON"},
@@ -54,5 +61,5 @@ edl = {
                "opacity": 0.75, "fade": 0.8}],
     "outro": False,
 }
-json.dump(edl, open("edl/reel.json", "w"), indent=1)
+json.dump(edl, open(os.environ.get("OUT", "edl/reel.json"), "w"), indent=1)
 print(f"{len(out)} shots, {total:.2f} s")
