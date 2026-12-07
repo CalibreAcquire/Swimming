@@ -6,7 +6,7 @@ Links are the website listing pages (checked 7 Dec: live, no "off-market" wordin
 Public reply to the comment: Thanks, we've sent you a message with the details.
 
 DM:
-Hi {first name}, thanks for your interest in Church Lane, East Finchley.
+Hi, thanks for your interest in Church Lane, East Finchley.
 
 There are two buildings for sale, each on its own:
 
