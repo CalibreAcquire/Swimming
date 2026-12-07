@@ -29,18 +29,18 @@ Subject to contract.
 
 ## B: the investment (slides carousel-B_investor_01 to 05)
 
-1. COMING SOON / A five-room HMO / CAMBERWELL CHURCH STREET · SE5
-2. LET AS FIVE ROOMS / Tenants in place or vacant (hall and stairs)
+1. COMING SOON / A four-room HMO / CAMBERWELL CHURCH STREET · SE5
+2. LET AS FOUR ROOMS / Can be let as five / TENANTS IN PLACE OR VACANT (hall and stairs)
 3. UPPER FLOORS / Four double bedrooms / AND TWO BATHROOMS
 4. FREEHOLD / Four storeys, 2,059 sq ft
 5. Black card, as A
 
 Caption (copy and paste):
 
-Coming soon: a five-room HMO on Camberwell Church Street, SE5.
+Coming soon: a four-room HMO on Camberwell Church Street, SE5.
 
 → Freehold four-storey house, 2,059 sq ft
-→ Let as five rooms, available with the tenants in place or with vacant possession
+→ Let as four rooms and can be let as five, available with the tenants in place or with vacant possession
 → Four double bedrooms and two bathrooms, plus two reception rooms, one of which can be a fifth bedroom
 → Lower ground floor kitchen-diner and a rear garden
 

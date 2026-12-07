@@ -6,10 +6,10 @@ Post as: Instagram reel (a second post after the coming-soon reel), YouTube Shor
 
 ## Instagram caption (copy and paste)
 
-Coming soon: a five-room HMO on Camberwell Church Street, SE5.
+Coming soon: an HMO on Camberwell Church Street, SE5, let as four rooms.
 
 - Freehold four-storey house, 2,059 sq ft
-- Let as five rooms; available with the tenants in place or with vacant possession
+- Let as four rooms and can be let as five; available with the tenants in place or with vacant possession
 - Estimated rental value £1,000 to £1,100 a room per calendar month
 - Four double bedrooms and two bathrooms over the upper two floors, plus two reception rooms, one of which can be used as a fifth bedroom
 - Basement kitchen-diner, utility area and rear garden
@@ -20,9 +20,9 @@ Registered buyers see new buildings before full public launch. Apply to join the
 
 ## YouTube Short
 
-Title: Coming soon: five-room HMO on Camberwell Church Street, SE5
+Title: Coming soon: HMO on Camberwell Church Street, SE5
 
-Description: For early details, comment CAMBERWELL on Instagram. A freehold four-storey house in Camberwell, 2,059 sq ft, let as five rooms, available with the tenants in place or with vacant possession. Estimated rental value £1,000 to £1,100 a room per calendar month. Registered buyers see it before full public launch: calibreacquire.co.uk/register
+Description: For early details, comment CAMBERWELL on Instagram. A freehold four-storey house in Camberwell, 2,059 sq ft, let as four rooms (can be five), available with the tenants in place or with vacant possession. Estimated rental value £1,000 to £1,100 a room per calendar month. Registered buyers see it before full public launch: calibreacquire.co.uk/register
 
 Tags: Camberwell, SE5, HMO for sale, HMO investment, property investment, investment property, London property, Calibre Acquire, coming soon, Southwark
 

@@ -66,7 +66,8 @@ LABEL = r"{\fnMontserrat SemiBold\fs40\fsp6}"
 SERIF = r"{\fnCormorant Garamond Medium\fs118\fsp0}"
 CAP = r"{\fnMontserrat Medium\fs58\fsp0}"
 NOGLOW = {"halo": False, "shadow": 2}
-text = [dict(NOGLOW, **{"from": 0.25, "to": 4.9, "y": 0.343, "fade": 0.8, "text": LABEL + "FIVE-ROOM HMO · COMING SOON"}),
+# v2 (Jake, 7 Dec): let as four rooms, can be five; the VO says "permitted for five"
+text = [dict(NOGLOW, **{"from": 0.25, "to": 4.9, "y": 0.343, "fade": 0.8, "text": LABEL + "HMO · COMING SOON"}),
         dict(NOGLOW, **{"from": 0.25, "to": 4.9, "y": 0.388, "fade": 0.8, "text": SERIF + "Camberwell"}),
         dict(NOGLOW, **{"from": 0.25, "to": 4.9, "y": 0.436, "fade": 0.8, "text": SERIF + "Church Street"})]
 for k, (s0, words) in enumerate(CAPS):

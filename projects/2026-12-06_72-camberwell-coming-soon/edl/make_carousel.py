@@ -107,8 +107,9 @@ sets = {
         cta,
     ],
     "B_investor": [
-        lambda: cover("A five-room HMO", "CAMBERWELL CHURCH STREET · SE5"),
-        lambda: photo(R(3393), 1.05, "LET AS FIVE ROOMS", "Tenants in place or vacant", y=900),
+        # Jake, 7 Dec: let as four rooms, can be let as five
+        lambda: cover("A four-room HMO", "CAMBERWELL CHURCH STREET · SE5"),
+        lambda: photo(R(3393), 1.05, "LET AS FOUR ROOMS", "Can be let as five", "TENANTS IN PLACE OR VACANT", y=900),
         lambda: photo(R(3380), 4.83, "UPPER FLOORS", "Four double bedrooms", "AND TWO BATHROOMS", w=1900, x=260, y=900),
         lambda: photo(R(3356), 1.74, "FREEHOLD", "Four storeys, 2,059 sq ft", w=1620, x=300, y=1000),
         cta,
