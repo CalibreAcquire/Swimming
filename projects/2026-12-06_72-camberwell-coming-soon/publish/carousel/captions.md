@@ -1,16 +1,16 @@
 # 72 Camberwell Church Street: Instagram carousels (7 Dec 2026)
 
-Two 5-slide carousels, 1080x1350 (calibre-listing-suite format). Built by edl/make_carousel.py.
+Two 5-slide carousels, 1080x1350. v2 (Jake: "luxurious, sophisticated, professional and on brand"): house card style, black/white/grey only. Built by edl/make_carousel.py.
 No price, yield, return or rent figure on Instagram. Street name without the door number.
 Not posted. Nothing goes live without Jake's yes.
 
 ## A: the house (slides carousel-A_house_01 to 05)
 
-1. Coming soon / A four-storey Georgian house / CAMBERWELL CHURCH STREET · SE5
-2. Two reception rooms / joined by opening doors
-3. Kitchen-diner / on the lower ground floor
-4. Four double bedrooms / and two bathrooms upstairs
-5. Would you like the full details? / Comment / CAMBERWELL / and we'll send them over.
+1. COMING SOON / Camberwell Church Street / A FOUR-STOREY GEORGIAN HOUSE · SE5 (clean front, blue sky)
+2. TWO RECEPTION ROOMS / Joined by opening doors (arched window)
+3. LOWER GROUND FLOOR / The kitchen-diner
+4. UPPER FLOORS / Four double bedrooms / AND TWO BATHROOMS
+5. Black card: COMING SOON / Would you like the full details? / COMMENT / CAMBERWELL / and we'll send them over. / Subject to contract
 
 Caption (copy and paste):
 
@@ -29,11 +29,11 @@ Subject to contract.
 
 ## B: the investment (slides carousel-B_investor_01 to 05)
 
-1. Coming soon / A five-room HMO / CAMBERWELL CHURCH STREET · SE5
-2. Let as five rooms / tenants in place or vacant possession
-3. Freehold / four floors, 2,059 sq ft
-4. Two reception rooms / one can be a fifth bedroom
-5. Would you like the full details? / Comment / CAMBERWELL / and we'll send them over.
+1. COMING SOON / A five-room HMO / CAMBERWELL CHURCH STREET · SE5
+2. LET AS FIVE ROOMS / Tenants in place or vacant (hall and stairs)
+3. UPPER FLOORS / Four double bedrooms / AND TWO BATHROOMS
+4. FREEHOLD / Four storeys, 2,059 sq ft
+5. Black card, as A
 
 Caption (copy and paste):
 
