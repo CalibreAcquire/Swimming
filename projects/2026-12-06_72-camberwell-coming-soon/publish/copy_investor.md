@@ -1,6 +1,6 @@
 # 72 Camberwell Church Street: investor reel (HMO angle)
 
-File: exports/2026-12-06_72-camberwell_investor-reel_v1.mp4 (24.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed, no outro)
+File: exports/2026-12-06_72-camberwell_investor-reel_v2.mp4 (24.0 s, 1080x1920, 30 fps, Jake's voiceover, captions, music bed, no outro)
 Cover: reuse thumbnails/2026-12-06_72-camberwell_coming-soon-cover_v8.jpg, or ask for an investor version.
 Post as: Instagram reel (a second post after the coming-soon reel), YouTube Short, TikTok.
 
