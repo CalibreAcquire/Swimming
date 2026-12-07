@@ -14,8 +14,9 @@ from build_reel import LUX_INT, LUX_EXT  # noqa: E402  (the Camberwell look Jake
 
 # Music: Infinity (440) to v4. Music previews (7 Dec, Jake "not keen on the music"): env TRACK, BPM, START,
 # BEATS (per interior shot), OPEN (beats on the front and park shots), BED (LUFS), OUT (EDL path).
-TRACK, BPM, START = int(os.environ.get("TRACK", 440)), float(os.environ.get("BPM", 112.3)), float(os.environ.get("START", 18.25))
-NB, NO = int(os.environ.get("BEATS", 4)), int(os.environ.get("OPEN", 6))
+# v5 (Jake, 7 Dec: "G is fine"): Pop One (Mixkit 664), 80.75 bpm from 1.533 s, 3-beat interiors, 4-beat front and park.
+TRACK, BPM, START = int(os.environ.get("TRACK", 664)), float(os.environ.get("BPM", 80.750)), float(os.environ.get("START", 1.533))
+NB, NO = int(os.environ.get("BEATS", 3)), int(os.environ.get("OPEN", 4))
 BEAT, FPS = 60 / BPM, 30  # on the beat from START
 W = "../raw/2Brunswick walkthough.mov"
 shots = [  # (file, in, beats, grade)
