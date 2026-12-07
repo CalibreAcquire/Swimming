@@ -53,3 +53,6 @@ the golden-hour walk-up, Las Tapas / the Italian / the Indian inside and out, pl
 (ambience stays at its set level, no ducking). v1 had the side-on walk past another business's
 shopfront under "Now available for sale"; v2 drops that shot. −14.1 LUFS, −1.4 dBTP.
 v3 (28 Oct): Jake: the walk past Gail's was aesthetic and intentional. Shot restored with no text on it; 'Now available for sale' moved to the next shot. 22.0 s + outro, −14.0 LUFS.
+
+## Instagram carousel (7 Dec)
+Jake: "We need a carousel for 64 high street". 5 slides in the house card style used for 72 Camberwell (edl/make_carousel.py -> publish/carousel/, caption in publish/carousel/captions.md). Kim's 21 photos downloaded to raw/photos/ (Drive, link-shared). Photos calmed slightly (saturation 0.82, contrast 0.96). Facts from the 25 Nov brochure; no price, rent or yield; "High Street, Brentwood" without the door number. Keyword BRENTWOOD (as the October reels).
