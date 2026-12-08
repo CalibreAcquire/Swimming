@@ -15,6 +15,18 @@
    "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
+   "file": "../work/floors.mp4",
+   "in": 0.0,
+   "dur": 11.4333,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
    "file": "../raw/15Dufferin_slow_luxury1.mov",
    "in": 0.05,
    "dur": 2.1333,
@@ -42,18 +54,6 @@
    "file": "../raw/IMG_7099.MOV",
    "in": 0.4,
    "dur": 3.0,
-   "move": "none",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "zoom": 1.0,
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
-  },
-  {
-   "file": "../raw/15Dufferin_slow_luxury1.mov",
-   "in": 26.48,
-   "dur": 2.8333,
    "move": "none",
    "focus": [
     0.5,
@@ -137,8 +137,8 @@
  ],
  "audio": [],
  "music": {
-  "track": 744,
-  "start": 30,
+  "track": 443,
+  "start": 14,
   "bed": -17,
   "master": true,
   "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"
@@ -166,8 +166,62 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 4.25,
-   "to": 6.0333000000000006,
+   "from": 4.4830000000000005,
+   "to": 5.912999999999999,
+   "y": 0.725,
+   "fade": 0.3,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}GROUND & LOWER GROUND · RETAIL\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Under offer at £100,000 pa"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 6.183,
+   "to": 7.613,
+   "y": 0.725,
+   "fade": 0.3,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FIRST FLOOR · OFFICE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Vacant · ERV £65,000 pa"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 7.883000000000001,
+   "to": 9.313,
+   "y": 0.725,
+   "fade": 0.3,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}SECOND FLOOR · OFFICE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Let at £65,000 pa"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 9.583,
+   "to": 11.013,
+   "y": 0.725,
+   "fade": 0.3,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}THIRD FLOOR · OFFICE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Vacant · ERV £65,000 pa"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 11.283,
+   "to": 12.713000000000001,
+   "y": 0.725,
+   "fade": 0.3,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOURTH FLOOR · OFFICE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Vacant · ERV £65,000 pa"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 13.133000000000001,
+   "to": 15.313,
+   "y": 0.725,
+   "fade": 0.3,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}ONCE FULLY LET\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}£360,000 pa · 9% gross yield"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 15.6833,
+   "to": 17.4666,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FREEHOLD · 7,765 SQ FT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lower ground to fourth floor"
@@ -175,8 +229,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 6.3833,
-   "to": 11.066600000000001,
+   "from": 17.8166,
+   "to": 22.4999,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}GROUND & LOWER GROUND\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Retail with full-height glazing"
@@ -184,8 +238,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 14.2499,
-   "to": 16.566599999999998,
+   "from": 22.8499,
+   "to": 25.1666,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FIRST TO FOURTH FLOORS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Four self-contained offices"
@@ -193,8 +247,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 16.9166,
-   "to": 18.3666,
+   "from": 25.5166,
+   "to": 26.9666,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}CITY FRINGE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Barbican, Old Street, Moorgate"
@@ -202,8 +256,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 18.7166,
-   "to": 23.2332,
+   "from": 27.3166,
+   "to": 31.833199999999998,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REFURBISHED THROUGHOUT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lift, air conditioning, oak floors"
@@ -211,8 +265,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 26.8999,
-   "to": 30.3999,
+   "from": 35.499900000000004,
+   "to": 38.9999,
    "y": 0.74,
    "fade": 0.6,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment DUFFERIN"
@@ -220,8 +274,8 @@
  ],
  "logos": [
   {
-   "from": 26.6999,
-   "to": 30.3999,
+   "from": 35.2999,
+   "to": 38.9999,
    "file": "wordmark-white.png",
    "width": 240,
    "y": 0.665,

@@ -38,14 +38,20 @@ FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)
 # work/outline_crop.mp4 and shown whole as a panel over a blurred, darkened frame of the street, work/outline_bg.png).
 # Jake's new clips: IMG_7099 (retail, ground floor) used; IMG_7095 shows a parked car's number plate and IMG_7098 the
 # door number, so both stay out.
+FLOOR_TIMES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../work/floors_times.json")))
+FLOOR_DUR = FLOOR_TIMES[-1][2]
 OUTLINE = "../../../brand/outlines/clips/15-16-dufferin-street-block.mp4"  # v4: ../work/outline_side_crop.mp4  # v3: ../work/outline_crop.mp4 (front)
 NEW = "../raw/IMG_7099.MOV"
 shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.21 13.01 15.14 17.43 19.64 26.44 29.40 ...)
     (0.0, 4.0, LUX_EXT, "15-16 outlined within the whole block; title", OUTLINE),
+    # v10 (Jake: "Let's do more work to explain the building using different outlines of the building"): the same
+    # frame held, each floor outlined in turn with its status and rent, then the whole building with the floor lines
+    # and the total (edl/make_floors.py -> work/floors.mp4; text times in work/floors_times.json)
+    (0.0, FLOOR_DUR, LUX_EXT, "floor by floor: status and rent", "../work/floors.mp4"),
     (0.05, 2.17, SUN_EXT, "front, street level"),
     (13.05, 15.10, LUX_INT + "," + FALL, "retail, ground floor from the stair"),
     (0.40, 3.40, LUX_INT + "," + FALL, "retail, ground floor (Jake's clip)", NEW),
-    (26.48, 29.30, LUX_INT + "," + FALL, "retail, columns and timber walls"),
+    # (26.48, 29.30, retail columns and timber walls): dropped in v10 to make room for the floors
     (47.42, 50.10, LUX_INT + "," + FALL, "office floor, timber feature wall"),
     (43.92, 45.71, LUX_INT + "," + FALL, "office, sash windows"),
     (63.31, 65.53, LUX_INT + "," + FALL, "office, column and lighting"),
@@ -57,7 +63,8 @@ shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.2
 ]
 out = [{"file": (x[0] if x else SRC), "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none",  # noqa
         "focus": [0.5, 0.5], "zoom": 1.0, "grade": g} for a, b, g, _, *x in shots]
-out[-1].update({"move": "push", "focus": [0.5, 0.4]})  # the held night frame: slow 5% push-in, seamless from the shot before
+out[-1].update({"move": "push", "focus": [0.5, 0.4]})
+out[1].update({"move": "push", "focus": [0.5, 0.35]})  # the floors: a slow 5% push-in over the held frame  # the held night frame: slow 5% push-in, seamless from the shot before
 # v3/v4 showed a landscape outline as a panel: out[0]["fit"] = {"bg": "../work/outline_side_bg.png", "width": 1080, "y": 0.40, "radius": 0}
 st = [0.0]
 for s in out: st.append(round(st[-1] + s["dur"], 4))
@@ -74,17 +81,31 @@ def line(i, label, serif, j=None, y=0.77):  # over shot i (to the end of shot j)
                       "text": LABEL + label + r"\N" + SMALL + serif})
 
 
+# Jake, 8 Dec: ground floor under offer on a lease at £100,000 pa; second floor let at £65,000 pa; first, third and
+# fourth vacant, ERV £65,000 pa each; £360,000 pa in total, a 9% gross yield
+FLOOR_COPY = {
+    "ground": ("GROUND & LOWER GROUND · RETAIL", "Under offer at £100,000 pa"),
+    "first": ("FIRST FLOOR · OFFICE", "Vacant · ERV £65,000 pa"),
+    "second": ("SECOND FLOOR · OFFICE", "Let at £65,000 pa"),
+    "third": ("THIRD FLOOR · OFFICE", "Vacant · ERV £65,000 pa"),
+    "fourth": ("FOURTH FLOOR · OFFICE", "Vacant · ERV £65,000 pa"),
+    "summary": ("ONCE FULLY LET", "£360,000 pa · 9% gross yield"),
+}
+floor_text = [dict(N, **{"from": st[1] + a + (0.15 if k != "summary" else 0.3), "to": st[1] + b - 0.12, "y": 0.725,
+                         "fade": 0.3, "text": LABEL + FLOOR_COPY[k][0] + r"\N" + SMALL + FLOOR_COPY[k][1]})
+              for k, a, b in FLOOR_TIMES if k in FLOOR_COPY]
 text = [dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.70, "fade": 0.8, "text": LABEL + "FOR SALE"}),
         dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.745, "fade": 0.8, "text": SERIF + "Dufferin Street, EC1"}),
-        line(1, "FREEHOLD · 7,765 SQ FT", "Lower ground to fourth floor"),
-        line(2, "GROUND & LOWER GROUND", "Retail with full-height glazing", 3),
+        *floor_text,
+        line(2, "FREEHOLD · 7,765 SQ FT", "Lower ground to fourth floor"),
+        line(3, "GROUND & LOWER GROUND", "Retail with full-height glazing", 4),
         line(5, "FIRST TO FOURTH FLOORS", "Four self-contained offices"),
         line(6, "CITY FRINGE", "Barbican, Old Street, Moorgate"),
         line(7, "REFURBISHED THROUGHOUT", "Lift, air conditioning, oak floors", 8),
         dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame; clear of the bottom 20%
                    "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment DUFFERIN"})]
 edl = {"format": "9x16", "fps": FPS, "shots": out, "audio": [],
-       "music": {"track": 744, "start": 30, "bed": -17, "master": True,  # v9 (Jake: "I don't like the music"): House 02, was Pop One (664)
+       "music": {"track": 443, "start": 14, "bed": -17, "master": True,  # v10: Serene View (Jake picked option D); v9 House 02, v1-8 Pop One
                   # v2 (Jake: "This is a reel for Instagram"): mastered to -14 LUFS
                  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"},
        "music_led": True, "text": text,
