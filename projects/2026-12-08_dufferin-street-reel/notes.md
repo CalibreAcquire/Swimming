@@ -52,3 +52,9 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - edl/make_floors.py -> work/floors.mp4 (11.4 s): continues the opener on its held frame (blue sky kept), outlines each floor in turn, ground to fourth (floor lines measured on the reference frame: fascia top, second- and third-floor window sills, parapet), then the whole building with the floor lines and the total. Text per floor (label + line) from FLOOR_COPY in edl/build_reel.py.
 - Dropped the retail columns shot to make room. 11 shots, 38.0 s. QA: -14.1 LUFS, -2.0 dBTP, no caption overlaps.
 - Occupancy settled by Jake: only the second floor is let (the 28 Nov post said café and second floor). The Instagram caption still holds back rent and yield (listing caption rule); update it if Jake wants the figures there too.
+
+## v11 (8 Dec): change of angle in the floors
+- Jake: "We could use the video footage from the other side of the building for a change of scene to keep viewers interested".
+- Ground, first and second floors stay on IMG_7093 (held frame, edl/make_floors.py); the third, fourth and the total move to his IMG_7092 from the other end of the street (edl/make_floors_east.py on work/block_7092.mp4: steady first 3 s slowed 2x; plates, the For Sale board with the agent's name and the van's company livery blurred). Outline spec brand/outlines/15-16-dufferin-street-block-east.json (tracked 180/180 frames, corners read); floor lines run to the street's vanishing point (1448, 1001); blue sky kept blue.
+- 12 shots, 38.0 s. QA: -14.1 LUFS, -2.0 dBTP, no caption overlaps.
+- To do: the same agent's board is in the IMG_7093 opener (darkened, outside the line, right of the building). Blur it there too on the next revision if Jake wants it gone.

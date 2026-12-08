@@ -17,11 +17,23 @@
   {
    "file": "../work/floors.mp4",
    "in": 0.0,
-   "dur": 11.4333,
+   "dur": 5.4333,
    "move": "push",
    "focus": [
     0.5,
     0.35
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/floors_east.mp4",
+   "in": 0.0,
+   "dur": 6.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
    ],
    "zoom": 1.0,
    "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
@@ -193,8 +205,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 9.583,
-   "to": 11.013,
+   "from": 9.5833,
+   "to": 11.1133,
    "y": 0.725,
    "fade": 0.3,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}THIRD FLOOR · OFFICE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Vacant · ERV £65,000 pa"
@@ -202,8 +214,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 11.283,
-   "to": 12.713000000000001,
+   "from": 11.3833,
+   "to": 12.9133,
    "y": 0.725,
    "fade": 0.3,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOURTH FLOOR · OFFICE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Vacant · ERV £65,000 pa"
@@ -211,8 +223,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 13.133000000000001,
-   "to": 15.313,
+   "from": 13.3333,
+   "to": 15.3133,
    "y": 0.725,
    "fade": 0.3,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}ONCE FULLY LET\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}£360,000 pa · 9% gross yield"

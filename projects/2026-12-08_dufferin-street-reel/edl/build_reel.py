@@ -38,8 +38,10 @@ FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)
 # work/outline_crop.mp4 and shown whole as a panel over a blurred, darkened frame of the street, work/outline_bg.png).
 # Jake's new clips: IMG_7099 (retail, ground floor) used; IMG_7095 shows a parked car's number plate and IMG_7098 the
 # door number, so both stay out.
-FLOOR_TIMES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../work/floors_times.json")))
-FLOOR_DUR = FLOOR_TIMES[-1][2]
+HERE = os.path.dirname(os.path.abspath(__file__))
+FLOOR_TIMES = json.load(open(os.path.join(HERE, "../work/floors_times.json")))      # ground, first, second (IMG_7093)
+EAST_TIMES = json.load(open(os.path.join(HERE, "../work/floors_east_times.json")))  # third, fourth, total (IMG_7092)
+FLOOR_DUR, EAST_DUR = FLOOR_TIMES[-1][2], EAST_TIMES[-1][2]
 OUTLINE = "../../../brand/outlines/clips/15-16-dufferin-street-block.mp4"  # v4: ../work/outline_side_crop.mp4  # v3: ../work/outline_crop.mp4 (front)
 NEW = "../raw/IMG_7099.MOV"
 shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.21 13.01 15.14 17.43 19.64 26.44 29.40 ...)
@@ -47,7 +49,10 @@ shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.2
     # v10 (Jake: "Let's do more work to explain the building using different outlines of the building"): the same
     # frame held, each floor outlined in turn with its status and rent, then the whole building with the floor lines
     # and the total (edl/make_floors.py -> work/floors.mp4; text times in work/floors_times.json)
-    (0.0, FLOOR_DUR, LUX_EXT, "floor by floor: status and rent", "../work/floors.mp4"),
+    (0.0, FLOOR_DUR, LUX_EXT, "floor by floor: ground to second", "../work/floors.mp4"),
+    # v11 (Jake: "use the video footage from the other side of the building for a change of scene to keep viewers
+    # interested"): third, fourth and the total from the other end of the street (edl/make_floors_east.py)
+    (0.0, EAST_DUR, LUX_EXT, "floor by floor from the other end: third, fourth, total", "../work/floors_east.mp4"),
     (0.05, 2.17, SUN_EXT, "front, street level"),
     (13.05, 15.10, LUX_INT + "," + FALL, "retail, ground floor from the stair"),
     (0.40, 3.40, LUX_INT + "," + FALL, "retail, ground floor (Jake's clip)", NEW),
@@ -91,17 +96,17 @@ FLOOR_COPY = {
     "fourth": ("FOURTH FLOOR · OFFICE", "Vacant · ERV £65,000 pa"),
     "summary": ("ONCE FULLY LET", "£360,000 pa · 9% gross yield"),
 }
-floor_text = [dict(N, **{"from": st[1] + a + (0.15 if k != "summary" else 0.3), "to": st[1] + b - 0.12, "y": 0.725,
+floor_text = [dict(N, **{"from": st[i] + a + (0.15 if k != "summary" else 0.3), "to": st[i] + b - 0.12, "y": 0.725,
                          "fade": 0.3, "text": LABEL + FLOOR_COPY[k][0] + r"\N" + SMALL + FLOOR_COPY[k][1]})
-              for k, a, b in FLOOR_TIMES if k in FLOOR_COPY]
+              for i, times in ((1, FLOOR_TIMES), (2, EAST_TIMES)) for k, a, b in times if k in FLOOR_COPY]
 text = [dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.70, "fade": 0.8, "text": LABEL + "FOR SALE"}),
         dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.745, "fade": 0.8, "text": SERIF + "Dufferin Street, EC1"}),
         *floor_text,
-        line(2, "FREEHOLD · 7,765 SQ FT", "Lower ground to fourth floor"),
-        line(3, "GROUND & LOWER GROUND", "Retail with full-height glazing", 4),
-        line(5, "FIRST TO FOURTH FLOORS", "Four self-contained offices"),
-        line(6, "CITY FRINGE", "Barbican, Old Street, Moorgate"),
-        line(7, "REFURBISHED THROUGHOUT", "Lift, air conditioning, oak floors", 8),
+        line(3, "FREEHOLD · 7,765 SQ FT", "Lower ground to fourth floor"),
+        line(4, "GROUND & LOWER GROUND", "Retail with full-height glazing", 5),
+        line(6, "FIRST TO FOURTH FLOORS", "Four self-contained offices"),
+        line(7, "CITY FRINGE", "Barbican, Old Street, Moorgate"),
+        line(8, "REFURBISHED THROUGHOUT", "Lift, air conditioning, oak floors", 9),
         dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame; clear of the bottom 20%
                    "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment DUFFERIN"})]
 edl = {"format": "9x16", "fps": FPS, "shots": out, "audio": [],

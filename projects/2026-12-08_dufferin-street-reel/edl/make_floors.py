@@ -89,8 +89,11 @@ def main():
     def drawn(poly):
         return keep_sky(draw(base, to_out(poly), 1.0, width, glow, dim, gamt), base, skym, to_out(poly), SPEC)
 
+    # v11 (Jake: "use the video footage from the other side of the building for a change of scene"): this angle
+    # shows the ground, first and second floors; the third, fourth and the total go to edl/make_floors_east.py
+    shown = [f for f in FLOORS if f[0] in ("ground", "first", "second")]
     states = [drawn(WHOLE)]
-    for _, poly in FLOORS:
+    for _, poly in shown:
         states.append(drawn(poly))
     # the end: whole building, floor lines thinner and softer inside it
     end = drawn(WHOLE).astype(np.float32)
@@ -99,9 +102,8 @@ def main():
         cv2.polylines(lay, [(to_out(ln) * 4).astype(np.int32).reshape(-1, 1, 2)], False, 255, 3, cv2.LINE_AA, shift=2)
         a = (cv2.GaussianBlur(lay, (0, 0), 0.8).astype(np.float32) / 255 * 0.8)[..., None]
         end = end * (1 - a) + 255 * a
-    states.append(np.clip(end, 0, 255).astype(np.uint8))
-    durs = [LEAD] + [HOLD] * len(FLOORS) + [END]
-    names = ["whole"] + [f[0] for f in FLOORS] + ["summary"]
+    durs = [LEAD] + [HOLD] * len(shown)
+    names = ["whole"] + [f[0] for f in shown]
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../work/floors.mp4")
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "14",

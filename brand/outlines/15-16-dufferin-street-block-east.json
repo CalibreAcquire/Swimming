@@ -1,0 +1,91 @@
+{
+ "name": "15-16-dufferin-street-block-east",
+ "source": "projects/2026-12-08_dufferin-street-reel/work/block_7092.mp4",
+ "start": 0.0,
+ "end": 6.0,
+ "ref": 1.0,
+ "draw_on": 1.0,
+ "dim": 0.5,
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 0.97
+ },
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.3,
+  "clouds": 0.12
+ },
+ "points": [
+  [
+   318,
+   121
+  ],
+  [
+   428,
+   206
+  ],
+  [
+   516,
+   277
+  ],
+  [
+   616,
+   352
+  ],
+  [
+   682,
+   401
+  ],
+  [
+   736,
+   443
+  ],
+  [
+   773,
+   474
+  ],
+  [
+   780,
+   476
+  ],
+  [
+   783,
+   527
+  ],
+  [
+   825,
+   556
+  ],
+  [
+   832,
+   905
+  ],
+  [
+   836,
+   1096
+  ],
+  [
+   306,
+   1178
+  ],
+  [
+   306,
+   822
+  ],
+  [
+   308,
+   200
+  ]
+ ],
+ "note": "15-16 Dufferin Street from the other end of the street (Jake, 8 Dec: 'use the video footage from the other side of the building for a change of scene'): his IMG_7092, the steady first 3 s slowed 2x (work/block_7092.mp4; number plates, the agent's board and the van's livery blurred). Six bays between the black neighbour shopfront (left) and the white pier with the green door (right); six dormers (peaks); the right party wall goes from the parapet back up the mansard to the roof. Base estimated behind the van and the car on the line to the street's vanishing point (1448, 1001), which the roofline and the fascia share. Right end: over the last dormer to the chimney stack on the party wall, down to the parapet and along it to the party line at the front (the neighbour's first dormer sits just past it).",
+ "out": "brand/outlines/clips/15-16-dufferin-street-block-east.mp4"
+}
