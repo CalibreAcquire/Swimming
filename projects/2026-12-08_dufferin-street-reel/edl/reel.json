@@ -128,7 +128,7 @@
   "track": 664,
   "start": 1.533,
   "bed": -17,
-  "master": false,
+  "master": true,
   "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"
  },
  "music_led": true,

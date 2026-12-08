@@ -52,7 +52,7 @@ text = [dict(N, **{"from": 0.3, "to": st[2] - 0.1, "y": 0.74, "fade": 0.8, "text
         dict(N, **{"from": close + 0.9, "to": total - 0.05, "y": 0.755, "fade": 0.6,  # clear of the bottom 20% (Reels UI)
                    "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment DUFFERIN"})]
 edl = {"format": "9x16", "fps": FPS, "shots": out, "audio": [],
-       "music": {"track": 664, "start": 1.533, "bed": -17, "master": False,
+       "music": {"track": 664, "start": 1.533, "bed": -17, "master": True,  # v2 (Jake: "This is a reel for Instagram"): mastered to -14 LUFS
                  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"},
        "music_led": True, "text": text,
        "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.69,

@@ -1,6 +1,7 @@
 # 15-16 Dufferin Street, EC1: Instagram reel (8 Dec 2026)
 
-File: exports/2026-12-08_dufferin-street_reel_v1.mp4 (23.5 s, 1080x1920, 30 fps, music only, no voiceover, no outro)
+File: exports/2026-12-08_dufferin-street_reel_v2.mp4 (23.5 s, 1080x1920, 30 fps, -14 LUFS, music only, no voiceover, no outro)
+Cover: thumbnails/2026-12-08_dufferin-street_reel-cover_v1.jpg
 Facts: 15-16-Dufferin-Street-Brochure-Mobile.pdf (28 Nov). No price, rent, yield or income on Instagram; no door number.
 Not posted. Nothing goes live without Jake's yes.
 
