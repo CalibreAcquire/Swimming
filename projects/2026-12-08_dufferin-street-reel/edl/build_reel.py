@@ -84,7 +84,8 @@ text = [dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.70, "fade": 0.8, "text
         dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame; clear of the bottom 20%
                    "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment DUFFERIN"})]
 edl = {"format": "9x16", "fps": FPS, "shots": out, "audio": [],
-       "music": {"track": 664, "start": 1.533, "bed": -17, "master": True,  # v2 (Jake: "This is a reel for Instagram"): mastered to -14 LUFS
+       "music": {"track": 744, "start": 30, "bed": -17, "master": True,  # v9 (Jake: "I don't like the music"): House 02, was Pop One (664)
+                  # v2 (Jake: "This is a reel for Instagram"): mastered to -14 LUFS
                  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"},
        "music_led": True, "text": text,
        "logos": [{"from": close + 0.5, "to": total + 1.0, "file": "wordmark-white.png", "width": 240, "y": 0.665,

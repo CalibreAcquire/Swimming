@@ -37,3 +37,8 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - Block outline spec now has "sky" (clear blue plate over the overcast sky; it dims with the rest outside the line once the outline draws on).
 - Second scene (Kim's sunlit front) uses SUN_EXT: colour temperature 8200 K, reds and yellows desaturated 70%, saturation 0.55, gamma 0.95. Measured and read side by side with the opener.
 - QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps. 29.4 s.
+
+## v9 (8 Dec): blue sky kept, new music
+- Jake: "Actually it's fine. Just make the sky blue. I don't like the music. Remember this as a rule for property listings, if the sky isn't already blue". Rule added to brand/learnings.md.
+- outline.py: a replaced sky now stays blue outside the line (keep_sky: a 9 px band round the line is left as drawn); "dim": true in the sky spec darkens it as before.
+- Music: House 02 (744) from 30 s, mastered: -14.1 LUFS, -1.0 dBTP. Second scene grade (SUN_EXT) unchanged.

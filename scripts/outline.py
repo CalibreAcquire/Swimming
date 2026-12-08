@@ -24,7 +24,8 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "outline": false,                                 # optional: no line or darkening (sky work only)
     "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
     "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12,
-            "erase": [[x0, y0, x1, y1]], "close": 17},  # erase: boxes painted with sky (e.g. an aerial);
+            "erase": [[x0, y0, x1, y1]], "close": 17,     # erase: boxes painted with sky (e.g. an aerial);
+            "dim": false},                            # the new sky stays blue outside the line (default; true darkens it);
                                                       # close: px, thin lines across the sky (wires) painted over
                                                       # optional: blue sky over an overcast one
     "variants": [                                     # optional: several files from one track, e.g.
@@ -365,6 +366,23 @@ def sky_mask(img, k=4, grad_max=6.0):
     return cv2.GaussianBlur(m, (0, 0), 2.0 * k / 4)
 
 
+def keep_sky(img, base, skym, poly, spec):
+    """A replaced sky stays blue outside the line instead of being darkened with the rest (Jake, 8 Dec: "Just
+    make the sky blue"; sky "dim": false to darken it as before). A band round the line is left as drawn so the
+    line and its glow are never cut."""
+    if skym is None or not spec.get("sky") or spec["sky"].get("dim", False) is not False:
+        return img
+    h, w = img.shape[:2]
+    band = np.zeros((h, w), np.uint8)
+    cv2.polylines(band, [poly.astype(np.int32)], True, 255, 1)
+    band = cv2.dilate(band, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))  # the line itself (5 px at 1080)
+    inside = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(inside, [poly.astype(np.int32)], 255)
+    keep = cv2.GaussianBlur(((band == 0) & (inside == 0)).astype(np.float32), (0, 0), 1.2)
+    wgt = (skym * keep)[..., None]
+    return np.clip(img.astype(np.float32) * (1 - wgt) + base.astype(np.float32) * wgt, 0, 255).astype(np.uint8)
+
+
 def sky_plate(h, w, spec, seed=7):
     """A clear blue sky: deeper at the top, paler at the horizon, faint soft cloud."""
     top = np.array(spec.get("top", [74, 128, 196])[::-1], np.float32)       # RGB in the spec
@@ -497,6 +515,9 @@ def render(spec_path):
                 m = np.maximum(m, cv2.GaussianBlur(em.astype(np.float32) / 255, (0, 0), 2.0))
             m = m[..., None]
             fr[i] = np.clip(fr[i].astype(np.float32) * (1 - m) + plate * m, 0, 255).astype(np.uint8)
+            skym = m[..., 0]
+        else:
+            skym = None
         if sat != 1.0 or con != 1.0:  # footage only: the line and text stay pure white
             f = fr[i].astype(np.float32)
             L = (0.114 * f[..., 0] + 0.587 * f[..., 1] + 0.299 * f[..., 2])[..., None]
@@ -505,6 +526,7 @@ def render(spec_path):
             fr[i] = np.clip(f, 0, 255).astype(np.uint8)
         if spec.get("outline", True):
             img = draw(fr[i], np.array(tr["polys"][i], np.float32), frac, width, glow, dim, gamt)
+            img = keep_sky(img, fr[i], skym, np.array(tr["polys"][i], np.float32), spec)
         else:  # tracking only (e.g. to keep a sky "erase" box on an aerial), no line drawn
             img = fr[i]
         if i in (0, n // 2, n - 1):
@@ -522,8 +544,13 @@ def render(spec_path):
                                                   borderMode=cv2.BORDER_REPLICATE)
                 else:
                     src_img = cv2.warpAffine(fr[i], M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                base_img = src_img
                 src_img = draw(src_img, np.array(tr["polys"][tr["ref_frame"]], np.float32), frac, width, glow,
                                dim, gamt)
+                if skym is not None:
+                    wm = (cv2.warpPerspective(skym, M, (W, H), flags=cv2.INTER_LINEAR) if M.shape == (3, 3)
+                          else cv2.warpAffine(skym, M, (W, H), flags=cv2.INTER_LINEAR))
+                    src_img = keep_sky(src_img, base_img, wm, np.array(tr["polys"][tr["ref_frame"]], np.float32), spec)
             o = src_img[y0:y0 + ch, x0:x0 + cw]
             if (Wo, Ho) != (cw, ch):
                 o = cv2.resize(o, (Wo, Ho), interpolation=cv2.INTER_AREA)
