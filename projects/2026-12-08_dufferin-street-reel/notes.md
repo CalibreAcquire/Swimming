@@ -42,3 +42,6 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - Jake: "Actually it's fine. Just make the sky blue. I don't like the music. Remember this as a rule for property listings, if the sky isn't already blue". Rule added to brand/learnings.md.
 - outline.py: a replaced sky now stays blue outside the line (keep_sky: a 9 px band round the line is left as drawn); "dim": true in the sky spec darkens it as before.
 - Music: House 02 (744) from 30 s, mastered: -14.1 LUFS, -1.0 dBTP. Second scene grade (SUN_EXT) unchanged.
+
+## Music options (8 Dec)
+- Jake: "Different music" (after House 02). Four previews on the v9 picture in exports/music_options/ (not in git): A Autofahren (770 from 20 s), B Infinity (440 from 18.25 s), C Moon Walk (609 from 10 s), D Serene View (443 from 14 s). Waiting for his pick; the final goes through edl/build_reel.py.
