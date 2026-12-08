@@ -58,3 +58,6 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - Ground, first and second floors stay on IMG_7093 (held frame, edl/make_floors.py); the third, fourth and the total move to his IMG_7092 from the other end of the street (edl/make_floors_east.py on work/block_7092.mp4: steady first 3 s slowed 2x; plates, the For Sale board with the agent's name and the van's company livery blurred). Outline spec brand/outlines/15-16-dufferin-street-block-east.json (tracked 180/180 frames, corners read); floor lines run to the street's vanishing point (1448, 1001); blue sky kept blue.
 - 12 shots, 38.0 s. QA: -14.1 LUFS, -2.0 dBTP, no caption overlaps.
 - To do: the same agent's board is in the IMG_7093 opener (darkened, outside the line, right of the building). Blur it there too on the next revision if Jake wants it gone.
+
+## v12 (8 Dec): music H
+- Jake: "You went back to the old music". His "D is fine" meant the fourth of the second set (H, Mixkit 186), not Serene View from the first set. v12 = v11 with Mixkit 186 from 20 s (added to brand/music/library.json): -14.1 LUFS, -1.5 dBTP, level even through the reel.

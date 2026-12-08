@@ -110,7 +110,7 @@ text = [dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.70, "fade": 0.8, "text
         dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame; clear of the bottom 20%
                    "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment DUFFERIN"})]
 edl = {"format": "9x16", "fps": FPS, "shots": out, "audio": [],
-       "music": {"track": 443, "start": 14, "bed": -17, "master": True,  # v10: Serene View (Jake picked option D); v9 House 02, v1-8 Pop One
+       "music": {"track": 186, "start": 20, "bed": -17, "master": True,  # v12: Mixkit 186, option H (Jake: "D is fine" = the fourth of the second set); v10-11 Serene View by mistake, v9 House 02, v1-8 Pop One
                   # v2 (Jake: "This is a reel for Instagram"): mastered to -14 LUFS
                  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"},
        "music_led": True, "text": text,

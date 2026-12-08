@@ -69,7 +69,7 @@
    "seconds": 114,
    "url": "https://assets.mixkit.co/music/443/443.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
-   "notes": "Chilled, atmospheric, soft (dark tone, gentle beat). Steady from 14 s. Dubai reels, 5 Nov. Jake's pick for the Dufferin Street commercial listing reel (8 Dec 2026), from 14 s, mastered to -14 LUFS."
+   "notes": "Chilled, atmospheric, soft (dark tone, gentle beat). Steady from 14 s. Dubai reels, 5 Nov. Used by mistake on Dufferin Street v10-v11 (8 Dec 2026): Jake's 'D' meant the fourth of the second set (186)."
   },
   {
    "id": 135,
@@ -210,6 +210,16 @@
    "url": "https://assets.mixkit.co/music/617/617.mp3",
    "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
    "notes": "Previewed for 2 Brunswick Grove (7 Dec 2026), not chosen (Jake picked Pop One)."
+  },
+  {
+   "id": 186,
+   "title": "Savana (probably; matched by file length)",
+   "artist": "Andrew Ev",
+   "genre": "House",
+   "seconds": 296,
+   "url": "https://assets.mixkit.co/music/186/186.mp3",
+   "licence": "Mixkit Stock Music Free License (commercial use, no attribution)",
+   "notes": "Deep house close in sound to Autofahren (770). Jake's pick for the Dufferin Street commercial listing reel (8 Dec 2026), from 20 s, mastered to -14 LUFS."
   }
  ]
 }
