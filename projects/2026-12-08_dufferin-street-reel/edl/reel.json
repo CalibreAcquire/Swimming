@@ -111,16 +111,28 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
-   "file": "../raw/15Dufferin_slow_luxury1.mov",
-   "in": 60.27,
-   "dur": 2.9333,
+   "file": "../work/end_shot.mp4",
+   "in": 0.0,
+   "dur": 2.8667,
    "move": "none",
    "focus": [
     0.5,
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.6:contrast=0.94:gamma=1.0,colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.78*pow(max(0,(Y/H-0.45)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=saturation=0.6:contrast=0.94:gamma=1.0,colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/end_night.png",
+   "in": 0.0,
+   "dur": 3.2,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.6:contrast=0.94:gamma=1.0,colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.72*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))'"
   }
  ],
  "audio": [],
@@ -199,20 +211,20 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 24.2332,
-   "to": 26.2165,
-   "y": 0.755,
+   "from": 26.8999,
+   "to": 30.3999,
+   "y": 0.74,
    "fade": 0.6,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment DUFFERIN"
   }
  ],
  "logos": [
   {
-   "from": 23.433200000000003,
-   "to": 26.2665,
+   "from": 26.6999,
+   "to": 30.3999,
    "file": "wordmark-white.png",
    "width": 240,
-   "y": 0.69,
+   "y": 0.665,
    "opacity": 0.75,
    "fade": 0.8
   }

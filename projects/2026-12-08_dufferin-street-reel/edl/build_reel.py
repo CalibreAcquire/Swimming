@@ -17,6 +17,9 @@ FPS = 30
 from build_reel import CURVE  # noqa: E402
 NEUTRAL_EXT = ("eq=saturation=0.6:contrast=0.94:gamma=1.0,"
                "colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03," + CURVE)
+END_DARK = ("geq=lum='lum(X,Y)*(1-0.72*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))'"
+            ":cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))'"
+            ":cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))'")  # eases in over 0.8 s  # dark from just under the windows down
 FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'")  # darker toward the bottom
 # v5 (Jake: "There's footage which shows the whole block"): opens on his IMG_7093, the whole block from along the
 # street, with 15-16 outlined in it (brand/outlines/15-16-dufferin-street-block.json; portrait, so full frame, no
@@ -41,10 +44,14 @@ shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.2
     (43.92, 45.71, LUX_INT + "," + FALL, "office, sash windows"),
     (63.31, 65.53, LUX_INT + "," + FALL, "office, column and lighting"),
     (67.77, 70.40, LUX_INT, "office with furniture"),
-    (60.27, 63.20, NEUTRAL_EXT + "," + FALL.replace("0.62", "0.78").replace("0.52", "0.45"), "frontage; close (stronger fall-off under the words)"),
+    (0.0, 2.85, NEUTRAL_EXT, "frontage, day into night (no words: the background changes under them)", "../work/end_shot.mp4"),
+    # v7 (Jake: "The last scene always needs work"): end on a held night frame (the last frame of Kim's day-to-night
+    # shot) with a slow push-in, the lower half darkened, and the CTA held fully readable to the last frame
+    (0.0, 3.2, NEUTRAL_EXT + "," + END_DARK, "close: night frontage held; CTA", "../work/end_night.png"),  # last frame of work/end_shot.mp4 (Kim's 60.27-63.17 with the door number blurred)
 ]
-out = [{"file": (x[0] if x else SRC), "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none",
+out = [{"file": (x[0] if x else SRC), "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none",  # noqa
         "focus": [0.5, 0.5], "zoom": 1.0, "grade": g} for a, b, g, _, *x in shots]
+out[-1].update({"move": "push", "focus": [0.5, 0.4]})  # the held night frame: slow 5% push-in, seamless from the shot before
 # v3/v4 showed a landscape outline as a panel: out[0]["fit"] = {"bg": "../work/outline_side_bg.png", "width": 1080, "y": 0.40, "radius": 0}
 st = [0.0]
 for s in out: st.append(round(st[-1] + s["dur"], 4))
@@ -68,13 +75,13 @@ text = [dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.70, "fade": 0.8, "text
         line(5, "FIRST TO FOURTH FLOORS", "Four self-contained offices"),
         line(6, "CITY FRINGE", "Barbican, Old Street, Moorgate"),
         line(7, "REFURBISHED THROUGHOUT", "Lift, air conditioning, oak floors", 8),
-        dict(N, **{"from": close + 0.9, "to": total - 0.05, "y": 0.755, "fade": 0.6,  # clear of the bottom 20% (Reels UI)
+        dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame; clear of the bottom 20%
                    "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment DUFFERIN"})]
 edl = {"format": "9x16", "fps": FPS, "shots": out, "audio": [],
        "music": {"track": 664, "start": 1.533, "bed": -17, "master": True,  # v2 (Jake: "This is a reel for Instagram"): mastered to -14 LUFS
                  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"},
        "music_led": True, "text": text,
-       "logos": [{"from": close + 0.1, "to": total, "file": "wordmark-white.png", "width": 240, "y": 0.69,
+       "logos": [{"from": close + 0.5, "to": total + 1.0, "file": "wordmark-white.png", "width": 240, "y": 0.665,
                   "opacity": 0.75, "fade": 0.8}],
        "outro": False}  # Jake, 6 Dec: no outro on property videos
 if __name__ == "__main__":

@@ -26,3 +26,8 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - Outline v2 (brand/outlines/15-16-dufferin-street-block.json): the top line now sits on every dormer cap (it cut through the dormer windows), it stops at the chimney on the right party wall instead of rising into the sky, the base is lifted to the shopfront step (it ran into the road on the right), and the right side is on the grey frontage's edge. Checked by drawing the tracked polygon on source frames 0, 24, 60 and 119 and on the _corners sheet.
 - Kim's sunlit exteriors (front street level; frontage at dusk) now use NEUTRAL_EXT in edl/build_reel.py (saturation 0.6, red and yellow pulled back) instead of LUX_EXT, so they don't jump to orange after the overcast opener.
 - QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps. 26.3 s.
+
+## v7 (8 Dec): closing scene
+- Jake: "The last scene always needs work". The end had the CTA over Kim's day-to-night shot (busy, changing background), faded out before the last frame, and showed the door number on the entrance glass.
+- Now: the day-to-night shot plays clean (work/end_shot.mp4 = Kim's 60.27-63.17 with the door number blurred, box following the camera: `crop=104:60:282:1395+34*t,boxblur=10:3`), then cuts seamlessly to its last frame held (work/end_night.png) with a slow 5% push-in; the lower half darkens over 0.8 s (END_DARK) and the wordmark, FOR DETAILS and Comment DUFFERIN come in and stay fully readable to the last frame. 11 shots, 29.4 s.
+- QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps; frames read across the ending.
