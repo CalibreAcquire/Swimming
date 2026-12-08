@@ -6,3 +6,11 @@ Facts: 15-16-Dufferin-Street-Brochure-Mobile.pdf (28 Nov). Property (Master) ite
 Edit: edl/build_reel.py -> edl/reel.json -> scripts/listing_edit.py. Ten shots (two exterior angles with the title, retail floors, office floors, dusk frontage to close), luxury grade, soft fall-off (geq) behind the words, music Pop One (Mixkit 664) music-only, no outro, keyword DUFFERIN.
 QA v1: 23.5 s, -22.1 LUFS (music only, as the other property reels), frames checked at every text line; text kept above the bottom 20%.
 v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was at the -22 LUFS background level used for reels waiting on a voiceover), -2.0 dBTP, 1080x1920 30 fps H.264 + AAC 48 kHz. Reel cover v1 (edl/make_cover.py): clean front, FOR SALE / Dufferin Street, EC1, wordmark, inside the 3:4 grid crop.
+
+## v3 (8 Dec): whole-building outline
+- Jake added three clips (IMG_7095, 7098, 7099) "for better angles to outline the whole building". All three are close-ups: none shows the whole building. The only full-facade angle is Kim's landscape wide shot (slow_luxury2 17.47-19.59 s), slowed 1.5x into work/front_wide_slow.mp4 (`ffmpeg -ss 17.47 -t 2.12 -i raw/15Dufferin_slow_luxury2.mov -vf "minterpolate=fps=47.952:mi_mode=mci:mc_mode=aobmc:vsbmc=1,setpts=1.5*PTS,fps=30" -an`).
+- Outline spec brand/outlines/15-16-dufferin-street-front.json: grey ground floor with both entrances, six window columns above, dormer floor; sides follow the lean. Tracked 96/96 frames, corners within 1.5 px; check sheets read.
+- Opens the reel as a full-width panel (crop 1440x1080 at x 200, work/outline_crop.mp4) over a blurred, darkened frame of the street (work/outline_bg.png), title under it.
+- IMG_7099 (retail) used under the retail line. IMG_7095 left out (a parked car's number plate fills the frame), IMG_7098 left out (door number "15").
+- Dropped Kim's second front shot (the outline now covers it) and the retail glazing shot. 10 shots, 25.5 s.
+- QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps; text clear of the bottom 20%.

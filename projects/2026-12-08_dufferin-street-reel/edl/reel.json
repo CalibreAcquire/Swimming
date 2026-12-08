@@ -3,20 +3,26 @@
  "fps": 30,
  "shots": [
   {
-   "file": "../raw/15Dufferin_slow_luxury1.mov",
-   "in": 0.05,
-   "dur": 2.1333,
+   "file": "../work/outline_crop.mp4",
+   "in": 0.0,
+   "dur": 3.2,
    "move": "none",
    "focus": [
     0.5,
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'",
+   "fit": {
+    "bg": "../work/outline_bg.png",
+    "width": 1080,
+    "y": 0.4,
+    "radius": 0
+   }
   },
   {
    "file": "../raw/15Dufferin_slow_luxury1.mov",
-   "in": 17.47,
+   "in": 0.05,
    "dur": 2.1333,
    "move": "none",
    "focus": [
@@ -39,9 +45,9 @@
    "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
-   "file": "../raw/15Dufferin_slow_luxury1.mov",
-   "in": 26.48,
-   "dur": 2.8333,
+   "file": "../raw/IMG_7099.MOV",
+   "in": 0.4,
+   "dur": 3.0,
    "move": "none",
    "focus": [
     0.5,
@@ -52,8 +58,8 @@
   },
   {
    "file": "../raw/15Dufferin_slow_luxury1.mov",
-   "in": 30.53,
-   "dur": 2.1333,
+   "in": 26.48,
+   "dur": 2.8333,
    "move": "none",
    "focus": [
     0.5,
@@ -137,8 +143,8 @@
    "halo": false,
    "shadow": 2,
    "from": 0.3,
-   "to": 4.166600000000001,
-   "y": 0.74,
+   "to": 3.1,
+   "y": 0.7,
    "fade": 0.8,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR SALE"
   },
@@ -146,16 +152,16 @@
    "halo": false,
    "shadow": 2,
    "from": 0.3,
-   "to": 4.166600000000001,
-   "y": 0.785,
+   "to": 3.1,
+   "y": 0.745,
    "fade": 0.8,
    "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}Dufferin Street, EC1"
   },
   {
    "halo": false,
    "shadow": 2,
-   "from": 6.5499,
-   "to": 9.0332,
+   "from": 3.45,
+   "to": 5.233300000000001,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FREEHOLD · 7,765 SQ FT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lower ground to fourth floor"
@@ -163,8 +169,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 9.3832,
-   "to": 11.166500000000001,
+   "from": 5.5833,
+   "to": 10.2666,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}GROUND & LOWER GROUND\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Retail with full-height glazing"
@@ -172,8 +178,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 11.5165,
-   "to": 13.8332,
+   "from": 13.4499,
+   "to": 15.7666,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FIRST TO FOURTH FLOORS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Four self-contained offices"
@@ -181,8 +187,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 14.1832,
-   "to": 15.6332,
+   "from": 16.1166,
+   "to": 17.566599999999998,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}CITY FRINGE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Barbican, Old Street, Moorgate"
@@ -190,8 +196,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 15.9832,
-   "to": 20.499799999999997,
+   "from": 17.9166,
+   "to": 22.4332,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REFURBISHED THROUGHOUT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lift, air conditioning, oak floors"
@@ -199,8 +205,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 21.499799999999997,
-   "to": 23.4831,
+   "from": 23.4332,
+   "to": 25.4165,
    "y": 0.755,
    "fade": 0.6,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment DUFFERIN"
@@ -208,8 +214,8 @@
  ],
  "logos": [
   {
-   "from": 20.6998,
-   "to": 23.5331,
+   "from": 22.633200000000002,
+   "to": 25.4665,
    "file": "wordmark-white.png",
    "width": 240,
    "y": 0.69,

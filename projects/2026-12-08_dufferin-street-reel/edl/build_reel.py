@@ -13,20 +13,28 @@ from build_reel import LUX_INT, LUX_EXT  # noqa: E402  (the luxury grade Jake ap
 SRC = "../raw/15Dufferin_slow_luxury1.mov"
 FPS = 30
 FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'")  # darker toward the bottom
+# v3 (Jake: "They might be better angles to outline the whole building"): opens on the whole-building outline
+# (brand/outlines/15-16-dufferin-street-front.json, on Kim's landscape wide shot; cropped to the building in
+# work/outline_crop.mp4 and shown whole as a panel over a blurred, darkened frame of the street, work/outline_bg.png).
+# Jake's new clips: IMG_7099 (retail, ground floor) used; IMG_7095 shows a parked car's number plate and IMG_7098 the
+# door number, so both stay out.
+OUTLINE = "../work/outline_crop.mp4"
+NEW = "../raw/IMG_7099.MOV"
 shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.21 13.01 15.14 17.43 19.64 26.44 29.40 ...)
-    (0.05, 2.17, LUX_EXT, "front, street level; title"),
-    (17.47, 19.60, LUX_EXT, "front, the other side; title"),
+    (0.0, 3.2, LUX_EXT, "whole-building outline; title", OUTLINE),
+    (0.05, 2.17, LUX_EXT, "front, street level"),
     (13.05, 15.10, LUX_INT + "," + FALL, "retail, ground floor from the stair"),
+    (0.40, 3.40, LUX_INT + "," + FALL, "retail, ground floor (Jake's clip)", NEW),
     (26.48, 29.30, LUX_INT + "," + FALL, "retail, columns and timber walls"),
-    (30.53, 32.66, LUX_INT + "," + FALL, "retail, glazing"),
     (47.42, 50.10, LUX_INT + "," + FALL, "office floor, timber feature wall"),
     (43.92, 45.71, LUX_INT + "," + FALL, "office, sash windows"),
     (63.31, 65.53, LUX_INT + "," + FALL, "office, column and lighting"),
     (67.77, 70.40, LUX_INT, "office with furniture"),
     (60.27, 63.20, LUX_EXT + "," + FALL.replace("0.62", "0.78").replace("0.52", "0.45"), "frontage; close (stronger fall-off under the words)"),
 ]
-out = [{"file": SRC, "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none", "focus": [0.5, 0.5], "zoom": 1.0,
-        "grade": g} for a, b, g, _ in shots]
+out = [{"file": (x[0] if x else SRC), "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none",
+        "focus": [0.5, 0.5], "zoom": 1.0, "grade": g} for a, b, g, _, *x in shots]
+out[0]["fit"] = {"bg": "../work/outline_bg.png", "width": 1080, "y": 0.40, "radius": 0}
 st = [0.0]
 for s in out: st.append(round(st[-1] + s["dur"], 4))
 total, close = st[-1], st[-2]
@@ -42,10 +50,10 @@ def line(i, label, serif, j=None, y=0.77):  # over shot i (to the end of shot j)
                       "text": LABEL + label + r"\N" + SMALL + serif})
 
 
-text = [dict(N, **{"from": 0.3, "to": st[2] - 0.1, "y": 0.74, "fade": 0.8, "text": LABEL + "FOR SALE"}),
-        dict(N, **{"from": 0.3, "to": st[2] - 0.1, "y": 0.785, "fade": 0.8, "text": SERIF + "Dufferin Street, EC1"}),
-        line(3, "FREEHOLD · 7,765 SQ FT", "Lower ground to fourth floor"),
-        line(4, "GROUND & LOWER GROUND", "Retail with full-height glazing"),
+text = [dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.70, "fade": 0.8, "text": LABEL + "FOR SALE"}),
+        dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.745, "fade": 0.8, "text": SERIF + "Dufferin Street, EC1"}),
+        line(1, "FREEHOLD · 7,765 SQ FT", "Lower ground to fourth floor"),
+        line(2, "GROUND & LOWER GROUND", "Retail with full-height glazing", 3),
         line(5, "FIRST TO FOURTH FLOORS", "Four self-contained offices"),
         line(6, "CITY FRINGE", "Barbican, Old Street, Moorgate"),
         line(7, "REFURBISHED THROUGHOUT", "Lift, air conditioning, oak floors", 8),

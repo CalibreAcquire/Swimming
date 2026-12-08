@@ -1,0 +1,14 @@
+{
+ "name": "15-16-dufferin-street-front",
+ "source": "projects/2026-12-08_dufferin-street-reel/work/front_wide_slow.mp4",
+ "start": 0.0,
+ "end": 3.2,
+ "ref": 1.0,
+ "draw_on": 1.5,
+ "dim": 0.5,
+ "grade": {"saturation": 0.85, "contrast": 0.97},
+ "points": [[522, 70], [1302, 38], [1322, 150], [1346, 300], [1392, 470], [1432, 612], [1446, 1040],
+            [330, 1045], [350, 612], [393, 470], [452, 300], [490, 160]],
+ "note": "15-16 Dufferin Street from across the street (Kim's landscape 'slow luxury2' 17.47-19.59 s, slowed 1.5x with motion interpolation to fit a 1.5 s draw-on; work/front_wide_slow.mp4, rebuild with the ffmpeg line in the project notes). Extent from the brochure street photo: the grey-painted ground floor with the 15 and 16 entrances, the six window columns above it (three each side of the downpipe) and the dormer floor. Left neighbour: black-framed windows, lower roof; right neighbour: white pier and green door. Sides follow the wide-lens lean through points at each floor (party line midway between the neighbours' windows and ours); straight top from dormer to dormer.",
+ "out": "brand/outlines/clips/15-16-dufferin-street-front.mp4"
+}
