@@ -12,44 +12,48 @@
  },
  "points": [
   [
-   262,
-   494
+   275,
+   486
   ],
   [
-   327,
-   465
+   316,
+   464
   ],
   [
-   457,
-   385
+   375,
+   426
   ],
   [
-   557,
-   317
+   441,
+   382
   ],
   [
-   652,
-   257
+   543,
+   315
   ],
   [
-   786,
-   186
+   637,
+   255
   ],
   [
-   786,
+   744,
+   182
+  ],
+  [
+   780,
+   188
+  ],
+  [
+   783,
    520
   ],
   [
-   779,
+   776,
    905
   ],
   [
-   778,
-   1226
-  ],
-  [
-   600,
-   1198
+   775,
+   1202
   ],
   [
    198,
@@ -65,7 +69,7 @@
   ],
   [
    213,
-   560
+   557
   ]
  ],
  "variants": [
@@ -84,6 +88,6 @@
    "stabilise": "perspective"
   }
  ],
- "note": "15-16 Dufferin Street within the whole block (Jake, 8 Dec: 'There's footage which shows the whole block'): his IMG_7093 (iPhone, 4K portrait), from along the street with the near end on the right, scaled to 1080x1920 with the van's and the Saab's number plates blurred (work/block_7093.mp4; see the project notes). Extent: the grey ground floor (black neighbour shopfront to the left, white pier and green door to the right), three window columns each side of the downpipe, six dormers. Top through the dormer tops (the lens bows the roofline), from the left party wall at the mansard to the chimney stack on the right party wall. Left side: party line between the neighbour's tighter window bays and ours, up the parapet then back up the mansard slope. Base estimated behind the parked van and cars from the pavement at the door (a man standing there) and the shopfront step.",
+ "note": "15-16 Dufferin Street within the whole block (Jake, 8 Dec: 'There's footage which shows the whole block'): his IMG_7093 (iPhone, 4K portrait), from along the street with the near end on the right, scaled to 1080x1920 with the van's and the Saab's number plates blurred (work/block_7093.mp4; see the project notes). Extent: the grey ground floor (black neighbour shopfront to the left, white pier and green door to the right), three window columns each side of the downpipe, six dormers. Top through the dormer tops (the lens bows the roofline), from the left party wall at the mansard to the chimney stack on the right party wall. Left side: party line between the neighbour's tighter window bays and ours, up the parapet then back up the mansard slope. Base estimated behind the parked van and cars from the pavement at the door (a man standing there) and the shopfront step. v2 (8 Dec, Jake: 'more accurately'): top on each dormer cap (apex of every cap, 3 px above so the line sits on it), base lifted to the shopfront step (it ran into the road at the right), right side on the grey's edge.",
  "out": "brand/outlines/clips/15-16-dufferin-street-block.mp4"
 }

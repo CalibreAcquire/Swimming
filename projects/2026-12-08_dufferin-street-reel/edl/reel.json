@@ -24,7 +24,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=0.6:contrast=0.94:gamma=1.0,colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/15Dufferin_slow_luxury1.mov",
@@ -120,7 +120,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.78*pow(max(0,(Y/H-0.45)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=saturation=0.6:contrast=0.94:gamma=1.0,colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.78*pow(max(0,(Y/H-0.45)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   }
  ],
  "audio": [],

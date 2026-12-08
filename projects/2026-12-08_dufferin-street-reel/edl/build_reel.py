@@ -12,6 +12,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../
 from build_reel import LUX_INT, LUX_EXT  # noqa: E402  (the luxury grade Jake approved; importing writes nothing)
 SRC = "../raw/15Dufferin_slow_luxury1.mov"
 FPS = 30
+# v6 (Jake: "Some scenes after this show the building that appear very orange/yellow"): Kim's sunlit exteriors get a
+# cooler, less saturated grade than LUX_EXT (the opener is overcast and neutral, so they jumped to orange after it).
+from build_reel import CURVE  # noqa: E402
+NEUTRAL_EXT = ("eq=saturation=0.6:contrast=0.94:gamma=1.0,"
+               "colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03," + CURVE)
 FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'")  # darker toward the bottom
 # v5 (Jake: "There's footage which shows the whole block"): opens on his IMG_7093, the whole block from along the
 # street, with 15-16 outlined in it (brand/outlines/15-16-dufferin-street-block.json; portrait, so full frame, no
@@ -28,7 +33,7 @@ OUTLINE = "../../../brand/outlines/clips/15-16-dufferin-street-block.mp4"  # v4:
 NEW = "../raw/IMG_7099.MOV"
 shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.21 13.01 15.14 17.43 19.64 26.44 29.40 ...)
     (0.0, 4.0, LUX_EXT, "15-16 outlined within the whole block; title", OUTLINE),
-    (0.05, 2.17, LUX_EXT, "front, street level"),
+    (0.05, 2.17, NEUTRAL_EXT, "front, street level"),
     (13.05, 15.10, LUX_INT + "," + FALL, "retail, ground floor from the stair"),
     (0.40, 3.40, LUX_INT + "," + FALL, "retail, ground floor (Jake's clip)", NEW),
     (26.48, 29.30, LUX_INT + "," + FALL, "retail, columns and timber walls"),
@@ -36,7 +41,7 @@ shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.2
     (43.92, 45.71, LUX_INT + "," + FALL, "office, sash windows"),
     (63.31, 65.53, LUX_INT + "," + FALL, "office, column and lighting"),
     (67.77, 70.40, LUX_INT, "office with furniture"),
-    (60.27, 63.20, LUX_EXT + "," + FALL.replace("0.62", "0.78").replace("0.52", "0.45"), "frontage; close (stronger fall-off under the words)"),
+    (60.27, 63.20, NEUTRAL_EXT + "," + FALL.replace("0.62", "0.78").replace("0.52", "0.45"), "frontage; close (stronger fall-off under the words)"),
 ]
 out = [{"file": (x[0] if x else SRC), "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none",
         "focus": [0.5, 0.5], "zoom": 1.0, "grade": g} for a, b, g, _, *x in shots]

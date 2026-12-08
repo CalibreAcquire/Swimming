@@ -20,3 +20,9 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - Jake: "There's footage which shows the whole block". His Drive folder had eight more clips I had not pulled (IMG_7092-7094, 7096, 7097, 7100-7102); all now in raw/. IMG_7092 and IMG_7093 show the whole block from each end of the street; 7100-7102 are the ground-floor retail.
 - v5 opens on IMG_7093 with 15-16 outlined in the block (brand/outlines/15-16-dufferin-street-block.json, stabilised): grey ground floor, three bays each side of the downpipe, six dormers, top through the dormer tops. work/block_7093.mp4 = IMG_7093 scaled to 1080x1920 at 30 fps with two number plates blurred: `[b]crop=180:100:16:1300,hue=s=0,boxblur=18:3` (van) and `[c]crop=64:32:548:1170,hue=s=0,scale=8:4,scale=64:32:flags=bicubic` (Saab), overlaid at the same offsets.
 - Title over the darkened street under the outline. 10 shots, 26.3 s. QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps.
+
+## v6 (8 Dec): tighter outline, cooler exteriors
+- Jake: "I want the line drawn more accurately around the building. Some scenes after this show the building that appear very orange/yellow".
+- Outline v2 (brand/outlines/15-16-dufferin-street-block.json): the top line now sits on every dormer cap (it cut through the dormer windows), it stops at the chimney on the right party wall instead of rising into the sky, the base is lifted to the shopfront step (it ran into the road on the right), and the right side is on the grey frontage's edge. Checked by drawing the tracked polygon on source frames 0, 24, 60 and 119 and on the _corners sheet.
+- Kim's sunlit exteriors (front street level; frontage at dusk) now use NEUTRAL_EXT in edl/build_reel.py (saturation 0.6, red and yellow pulled back) instead of LUX_EXT, so they don't jump to orange after the overcast opener.
+- QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps. 26.3 s.
