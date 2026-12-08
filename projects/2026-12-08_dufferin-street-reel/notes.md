@@ -45,3 +45,4 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 
 ## Music options (8 Dec)
 - Jake: "Different music" (after House 02). Four previews on the v9 picture in exports/music_options/ (not in git): A Autofahren (770 from 20 s), B Infinity (440 from 18.25 s), C Moon Walk (609 from 10 s), D Serene View (443 from 14 s). Waiting for his pick; the final goes through edl/build_reel.py.
+- Jake liked A (Autofahren) but has used it elsewhere. Four unused Mixkit tracks closest to it in sound (MFCC similarity over 60 s, ids found by matching file length to the house listing, since mixkit.co blocks page reads): E 572, F 1, G 910, H 186, each from 20 s. Previews in exports/music_options/. Waiting for his pick; add the chosen one to brand/music/library.json.
