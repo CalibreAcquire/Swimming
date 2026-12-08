@@ -1,0 +1,221 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 0.05,
+   "dur": 2.1333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 17.47,
+   "dur": 2.1333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 13.05,
+   "dur": 2.0333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 26.48,
+   "dur": 2.8333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 30.53,
+   "dur": 2.1333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 47.42,
+   "dur": 2.6667,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 43.92,
+   "dur": 1.8,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 63.31,
+   "dur": 2.2333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 67.77,
+   "dur": 2.6333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/15Dufferin_slow_luxury1.mov",
+   "in": 60.27,
+   "dur": 2.9333,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.78*pow(max(0,(Y/H-0.45)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  }
+ ],
+ "audio": [],
+ "music": {
+  "track": 664,
+  "start": 1.533,
+  "bed": -17,
+  "master": false,
+  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"
+ },
+ "music_led": true,
+ "text": [
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.3,
+   "to": 4.166600000000001,
+   "y": 0.74,
+   "fade": 0.8,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR SALE"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 0.3,
+   "to": 4.166600000000001,
+   "y": 0.785,
+   "fade": 0.8,
+   "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}Dufferin Street, EC1"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 6.5499,
+   "to": 9.0332,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FREEHOLD · 7,765 SQ FT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lower ground to fourth floor"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 9.3832,
+   "to": 11.166500000000001,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}GROUND & LOWER GROUND\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Retail with full-height glazing"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 11.5165,
+   "to": 13.8332,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FIRST TO FOURTH FLOORS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Four self-contained offices"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 14.1832,
+   "to": 15.6332,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}CITY FRINGE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Barbican, Old Street, Moorgate"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 15.9832,
+   "to": 20.499799999999997,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REFURBISHED THROUGHOUT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lift, air conditioning, oak floors"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 21.499799999999997,
+   "to": 23.4831,
+   "y": 0.755,
+   "fade": 0.6,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment DUFFERIN"
+  }
+ ],
+ "logos": [
+  {
+   "from": 20.6998,
+   "to": 23.5331,
+   "file": "wordmark-white.png",
+   "width": 240,
+   "y": 0.69,
+   "opacity": 0.75,
+   "fade": 0.8
+  }
+ ],
+ "outro": false
+}
