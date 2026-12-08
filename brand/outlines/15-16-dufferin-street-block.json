@@ -1,0 +1,89 @@
+{
+ "name": "15-16-dufferin-street-block",
+ "source": "projects/2026-12-08_dufferin-street-reel/work/block_7093.mp4",
+ "start": 0.2,
+ "end": 4.2,
+ "ref": 1.0,
+ "draw_on": 1.5,
+ "dim": 0.5,
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 0.97
+ },
+ "points": [
+  [
+   262,
+   494
+  ],
+  [
+   327,
+   465
+  ],
+  [
+   457,
+   385
+  ],
+  [
+   557,
+   317
+  ],
+  [
+   652,
+   257
+  ],
+  [
+   786,
+   186
+  ],
+  [
+   786,
+   520
+  ],
+  [
+   779,
+   905
+  ],
+  [
+   778,
+   1226
+  ],
+  [
+   600,
+   1198
+  ],
+  [
+   198,
+   1134
+  ],
+  [
+   198,
+   940
+  ],
+  [
+   207,
+   700
+  ],
+  [
+   213,
+   560
+  ]
+ ],
+ "variants": [
+  {
+   "out": "brand/outlines/clips/15-16-dufferin-street-block.mp4",
+   "crop": [
+    24,
+    42,
+    1032,
+    1835
+   ],
+   "size": [
+    1080,
+    1920
+   ],
+   "stabilise": "perspective"
+  }
+ ],
+ "note": "15-16 Dufferin Street within the whole block (Jake, 8 Dec: 'There's footage which shows the whole block'): his IMG_7093 (iPhone, 4K portrait), from along the street with the near end on the right, scaled to 1080x1920 with the van's and the Saab's number plates blurred (work/block_7093.mp4; see the project notes). Extent: the grey ground floor (black neighbour shopfront to the left, white pier and green door to the right), three window columns each side of the downpipe, six dormers. Top through the dormer tops (the lens bows the roofline), from the left party wall at the mansard to the chimney stack on the right party wall. Left side: party line between the neighbour's tighter window bays and ours, up the parapet then back up the mansard slope. Base estimated behind the parked van and cars from the pavement at the door (a man standing there) and the shopfront step.",
+ "out": "brand/outlines/clips/15-16-dufferin-street-block.mp4"
+}

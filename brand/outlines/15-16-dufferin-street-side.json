@@ -1,0 +1,69 @@
+{
+ "name": "15-16-dufferin-street-side",
+ "source": "projects/2026-12-08_dufferin-street-reel/work/side_slow.mp4",
+ "start": 0.0,
+ "end": 2.93,
+ "ref": 1.0,
+ "draw_on": 1.5,
+ "dim": 0.5,
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 0.97
+ },
+ "points": [
+  [
+   433,
+   310
+  ],
+  [
+   500,
+   211
+  ],
+  [
+   551,
+   150
+  ],
+  [
+   640,
+   0
+  ],
+  [
+   1221,
+   -980
+  ],
+  [
+   1790,
+   0
+  ],
+  [
+   1920,
+   225
+  ],
+  [
+   2515,
+   1250
+  ],
+  [
+   1100,
+   1140
+  ],
+  [
+   800,
+   1086
+  ],
+  [
+   560,
+   1043
+  ],
+  [
+   298,
+   1001
+  ],
+  [
+   367,
+   655
+  ]
+ ],
+ "note": "15-16 Dufferin Street from the side (Jake, 8 Dec: 'try the angle from the side'). Kim's landscape 'slow luxury2' 6.50-7.64 s from the 16 end looking along the street, slowed 2.5x with motion interpolation (work/side_slow.mp4). Far end: party line from the pavement just left of the left ground-floor window (the black neighbour's pilaster beyond) up the wide-lens lean (about 0.2 px across per px up, from the window fins) to the rainwater hopper at the roofline, where the neighbour's lower parapet starts. Top follows the roofline to where it leaves the frame; near end: the white neighbour's edge at the top right; top-right and bottom-right corners lie outside the frame.",
+ "out": "brand/outlines/clips/15-16-dufferin-street-side.mp4"
+}

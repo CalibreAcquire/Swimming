@@ -14,3 +14,9 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - IMG_7099 (retail) used under the retail line. IMG_7095 left out (a parked car's number plate fills the frame), IMG_7098 left out (door number "15").
 - Dropped Kim's second front shot (the outline now covers it) and the retail glazing shot. 10 shots, 25.5 s.
 - QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps; text clear of the bottom 20%.
+
+## v4 / v5 (8 Dec): whole block
+- Jake: "You haven't highlighted the whole building, try the angle from the side". v4 (not sent) outlined Kim's side angle from the 16 end (brand/outlines/15-16-dufferin-street-side.json, slow_luxury2 6.50-7.64 s slowed 2.5x).
+- Jake: "There's footage which shows the whole block". His Drive folder had eight more clips I had not pulled (IMG_7092-7094, 7096, 7097, 7100-7102); all now in raw/. IMG_7092 and IMG_7093 show the whole block from each end of the street; 7100-7102 are the ground-floor retail.
+- v5 opens on IMG_7093 with 15-16 outlined in the block (brand/outlines/15-16-dufferin-street-block.json, stabilised): grey ground floor, three bays each side of the downpipe, six dormers, top through the dormer tops. work/block_7093.mp4 = IMG_7093 scaled to 1080x1920 at 30 fps with two number plates blurred: `[b]crop=180:100:16:1300,hue=s=0,boxblur=18:3` (van) and `[c]crop=64:32:548:1170,hue=s=0,scale=8:4,scale=64:32:flags=bicubic` (Saab), overlaid at the same offsets.
+- Title over the darkened street under the outline. 10 shots, 26.3 s. QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps.

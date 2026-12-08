@@ -13,15 +13,21 @@ from build_reel import LUX_INT, LUX_EXT  # noqa: E402  (the luxury grade Jake ap
 SRC = "../raw/15Dufferin_slow_luxury1.mov"
 FPS = 30
 FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'")  # darker toward the bottom
+# v5 (Jake: "There's footage which shows the whole block"): opens on his IMG_7093, the whole block from along the
+# street, with 15-16 outlined in it (brand/outlines/15-16-dufferin-street-block.json; portrait, so full frame, no
+# panel; number plates blurred in work/block_7093.mp4).
+# v4 (Jake: "You haven't highlighted the whole building, try the angle from the side"): the outline is now drawn on
+# Kim's side angle from the 16 end (brand/outlines/15-16-dufferin-street-side.json; work/outline_side_crop.mp4 over
+# work/outline_side_bg.png), which shows the full length and height of the frontage.
 # v3 (Jake: "They might be better angles to outline the whole building"): opens on the whole-building outline
 # (brand/outlines/15-16-dufferin-street-front.json, on Kim's landscape wide shot; cropped to the building in
 # work/outline_crop.mp4 and shown whole as a panel over a blurred, darkened frame of the street, work/outline_bg.png).
 # Jake's new clips: IMG_7099 (retail, ground floor) used; IMG_7095 shows a parked car's number plate and IMG_7098 the
 # door number, so both stay out.
-OUTLINE = "../work/outline_crop.mp4"
+OUTLINE = "../../../brand/outlines/clips/15-16-dufferin-street-block.mp4"  # v4: ../work/outline_side_crop.mp4  # v3: ../work/outline_crop.mp4 (front)
 NEW = "../raw/IMG_7099.MOV"
 shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.21 13.01 15.14 17.43 19.64 26.44 29.40 ...)
-    (0.0, 3.2, LUX_EXT, "whole-building outline; title", OUTLINE),
+    (0.0, 4.0, LUX_EXT, "15-16 outlined within the whole block; title", OUTLINE),
     (0.05, 2.17, LUX_EXT, "front, street level"),
     (13.05, 15.10, LUX_INT + "," + FALL, "retail, ground floor from the stair"),
     (0.40, 3.40, LUX_INT + "," + FALL, "retail, ground floor (Jake's clip)", NEW),
@@ -34,7 +40,7 @@ shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.2
 ]
 out = [{"file": (x[0] if x else SRC), "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none",
         "focus": [0.5, 0.5], "zoom": 1.0, "grade": g} for a, b, g, _, *x in shots]
-out[0]["fit"] = {"bg": "../work/outline_bg.png", "width": 1080, "y": 0.40, "radius": 0}
+# v3/v4 showed a landscape outline as a panel: out[0]["fit"] = {"bg": "../work/outline_side_bg.png", "width": 1080, "y": 0.40, "radius": 0}
 st = [0.0]
 for s in out: st.append(round(st[-1] + s["dur"], 4))
 total, close = st[-1], st[-2]

@@ -3,22 +3,16 @@
  "fps": 30,
  "shots": [
   {
-   "file": "../work/outline_crop.mp4",
+   "file": "../../../brand/outlines/clips/15-16-dufferin-street-block.mp4",
    "in": 0.0,
-   "dur": 3.2,
+   "dur": 4.0,
    "move": "none",
    "focus": [
     0.5,
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'",
-   "fit": {
-    "bg": "../work/outline_bg.png",
-    "width": 1080,
-    "y": 0.4,
-    "radius": 0
-   }
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/15Dufferin_slow_luxury1.mov",
@@ -143,7 +137,7 @@
    "halo": false,
    "shadow": 2,
    "from": 0.3,
-   "to": 3.1,
+   "to": 3.9,
    "y": 0.7,
    "fade": 0.8,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR SALE"
@@ -152,7 +146,7 @@
    "halo": false,
    "shadow": 2,
    "from": 0.3,
-   "to": 3.1,
+   "to": 3.9,
    "y": 0.745,
    "fade": 0.8,
    "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}Dufferin Street, EC1"
@@ -160,8 +154,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 3.45,
-   "to": 5.233300000000001,
+   "from": 4.25,
+   "to": 6.0333000000000006,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FREEHOLD · 7,765 SQ FT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lower ground to fourth floor"
@@ -169,8 +163,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 5.5833,
-   "to": 10.2666,
+   "from": 6.3833,
+   "to": 11.066600000000001,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}GROUND & LOWER GROUND\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Retail with full-height glazing"
@@ -178,8 +172,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 13.4499,
-   "to": 15.7666,
+   "from": 14.2499,
+   "to": 16.566599999999998,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FIRST TO FOURTH FLOORS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Four self-contained offices"
@@ -187,8 +181,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 16.1166,
-   "to": 17.566599999999998,
+   "from": 16.9166,
+   "to": 18.3666,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}CITY FRINGE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Barbican, Old Street, Moorgate"
@@ -196,8 +190,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 17.9166,
-   "to": 22.4332,
+   "from": 18.7166,
+   "to": 23.2332,
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REFURBISHED THROUGHOUT\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Lift, air conditioning, oak floors"
@@ -205,8 +199,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 23.4332,
-   "to": 25.4165,
+   "from": 24.2332,
+   "to": 26.2165,
    "y": 0.755,
    "fade": 0.6,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment DUFFERIN"
@@ -214,8 +208,8 @@
  ],
  "logos": [
   {
-   "from": 22.633200000000002,
-   "to": 25.4665,
+   "from": 23.433200000000003,
+   "to": 26.2665,
    "file": "wordmark-white.png",
    "width": 240,
    "y": 0.69,
