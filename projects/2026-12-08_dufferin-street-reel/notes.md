@@ -31,3 +31,9 @@ v2 (8 Dec, Jake: "This is a reel for Instagram"): mastered to -14 LUFS (v1 was a
 - Jake: "The last scene always needs work". The end had the CTA over Kim's day-to-night shot (busy, changing background), faded out before the last frame, and showed the door number on the entrance glass.
 - Now: the day-to-night shot plays clean (work/end_shot.mp4 = Kim's 60.27-63.17 with the door number blurred, box following the camera: `crop=104:60:282:1395+34*t,boxblur=10:3`), then cuts seamlessly to its last frame held (work/end_night.png) with a slow 5% push-in; the lower half darkens over 0.8 s (END_DARK) and the wordmark, FOR DETAILS and Comment DUFFERIN come in and stay fully readable to the last frame. 11 shots, 29.4 s.
 - QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps; frames read across the ending.
+
+## v8 (8 Dec): blue sky, cooler second scene
+- Jake: "Make the sky blue in first scene. The building is still orange/yellow in the second scene".
+- Block outline spec now has "sky" (clear blue plate over the overcast sky; it dims with the rest outside the line once the outline draws on).
+- Second scene (Kim's sunlit front) uses SUN_EXT: colour temperature 8200 K, reds and yellows desaturated 70%, saturation 0.55, gamma 0.95. Measured and read side by side with the opener.
+- QA: -14.0 LUFS, -2.0 dBTP, no caption overlaps. 29.4 s.

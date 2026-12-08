@@ -24,7 +24,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.6:contrast=0.94:gamma=1.0,colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "colortemperature=temperature=8200:mix=1,huesaturation=saturation=-0.7:colors=r+y,eq=saturation=0.55:contrast=0.95:gamma=0.95,colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
   },
   {
    "file": "../raw/15Dufferin_slow_luxury1.mov",

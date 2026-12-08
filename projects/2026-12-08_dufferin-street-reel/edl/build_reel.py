@@ -20,7 +20,13 @@ NEUTRAL_EXT = ("eq=saturation=0.6:contrast=0.94:gamma=1.0,"
 END_DARK = ("geq=lum='lum(X,Y)*(1-0.72*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))'"
             ":cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))'"
             ":cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.46)/0.18)))'")  # eases in over 0.8 s  # dark from just under the windows down
+# v8 (Jake: "The building is still orange/yellow in the second scene"): Kim's sunlit front gets the colour temperature
+# cooled and the reds and yellows desaturated on top of NEUTRAL_EXT
+SUN_EXT = ("colortemperature=temperature=8200:mix=1,huesaturation=saturation=-0.7:colors=r+y,"
+           "eq=saturation=0.55:contrast=0.95:gamma=0.95,"
+           "colorbalance=rs=-0.03:bs=0.03:rm=-0.04:gm=-0.005:bm=0.04:rh=-0.03:bh=0.03," + CURVE)
 FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'")  # darker toward the bottom
+# v8 (Jake: "Make the sky blue in first scene"): the block clip's overcast sky is replaced (outline spec "sky").
 # v5 (Jake: "There's footage which shows the whole block"): opens on his IMG_7093, the whole block from along the
 # street, with 15-16 outlined in it (brand/outlines/15-16-dufferin-street-block.json; portrait, so full frame, no
 # panel; number plates blurred in work/block_7093.mp4).
@@ -36,7 +42,7 @@ OUTLINE = "../../../brand/outlines/clips/15-16-dufferin-street-block.mp4"  # v4:
 NEW = "../raw/IMG_7099.MOV"
 shots = [  # (in, out, grade, note); each inside one of Kim's shots (cuts at 2.21 13.01 15.14 17.43 19.64 26.44 29.40 ...)
     (0.0, 4.0, LUX_EXT, "15-16 outlined within the whole block; title", OUTLINE),
-    (0.05, 2.17, NEUTRAL_EXT, "front, street level"),
+    (0.05, 2.17, SUN_EXT, "front, street level"),
     (13.05, 15.10, LUX_INT + "," + FALL, "retail, ground floor from the stair"),
     (0.40, 3.40, LUX_INT + "," + FALL, "retail, ground floor (Jake's clip)", NEW),
     (26.48, 29.30, LUX_INT + "," + FALL, "retail, columns and timber walls"),
