@@ -2,6 +2,10 @@
 
 I can't build these: there's no ManyChat connector, and ManyChat's API can't create comment automations. Build them in the ManyChat app (Automation > New Automation), one per keyword, in the order below. WOODGREEN first, because that post is already live. CAMBERWELL already exists; just check it still fires.
 
+## Stories (added 13 Dec)
+
+Every post has a matching Story (publish/stories/) that says "Reply <KEYWORD>". In each automation, add a second trigger: Instagram > "User replies to your Story", "Any Story", message contains the keyword. The same DM then works for comments and Story replies.
+
 ## The same setup for every keyword
 
 1. **Trigger:** Instagram > "User comments on your Post or Reel".
