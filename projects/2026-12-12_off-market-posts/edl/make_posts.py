@@ -47,6 +47,10 @@ POSTS = [
      ["FREEHOLD · VACANT POSSESSION"], "BRIXTON"),  # 64 Morrish Road
     ("forest-gate", "FOREST GATE · E7", ["A Grade II listed", "former pub"],
      ["RESOLUTION TO GRANT PLANNING FOR", "22 FLATS AND 14 SERVICED APARTMENTS"], "FORESTGATE"),  # Old Spotted Dog
+    # Jake, 13 Dec: four flats, Knightsbridge, very discreet, bulk sale only, details after proof of funds
+    # (price in the region of £5m and "below market value" kept off Instagram: no prices on Instagram)
+    ("knightsbridge", "KNIGHTSBRIDGE · PRIME CENTRAL LONDON", ["Four flats,", "sold together"],
+     ["AVAILABLE AS ONE LOT ONLY", "DETAILS ON PROOF OF FUNDS"], "KNIGHTSBRIDGE"),
 ]
 
 

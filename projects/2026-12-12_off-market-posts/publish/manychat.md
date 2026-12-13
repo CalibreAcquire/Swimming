@@ -127,6 +127,24 @@ Already set up. Check it sends calibreacquire.co.uk/72-camberwell-church-street.
 
 **Message 2:** as NW10. You send the confidential details PDF yourself.
 
+## KNIGHTSBRIDGE: four flats, Prime Central London (proof of funds first)
+
+**Message 1:**
+
+> Hi, thanks for your interest in the four flats in Knightsbridge. They're off market and offered very discreetly, as one lot only. Tap below and we'll take it from there.
+>
+> [Send me the details]
+
+**Message 2:**
+
+> Full details are shared once we've seen proof of funds, as the seller needs a buyer who can proceed quickly. What's the best email and phone number to reach you on?
+
+Then the email and phone inputs, then:
+
+> Thank you. We'll be in touch shortly about proof of funds and next steps.
+
+Nothing is sent automatically. You follow up and send the details once funds are proven.
+
 ## Optional: log every enquiry on monday
 
 The existing Make scenario "Instagram SELL comments (ManyChat) → Leads (Master) + alert Jake" shows the pattern: a ManyChat "External Request" step posts to a Make webhook. I can build the same for these keywords (keyword, username, email, phone → Enquiries on monday, plus an alert to you). You'd then add one External Request step to each automation.

@@ -208,3 +208,21 @@ For the others it can send the landing page or brochure:
 Suggested DM (no first name):
 
 > Thanks for your interest. This one is off market, so we share the details directly. Reply with your name, email and phone number and we'll send them over.
+
+## 11. Knightsbridge, Prime Central London (added 13 Dec): KNIGHTSBRIDGE
+
+From Jake, 13 Dec: four flats, very discreet, bulk sale only, details only after proof of funds. The price (in the region of £5m) and "significantly below market value" are kept off Instagram (no prices on Instagram).
+
+Off market: four flats in Knightsbridge, Prime Central London.
+
+→ Available as one lot only, not individually
+
+→ Full details on proof of funds, for buyers able to proceed quickly
+
+Comment "KNIGHTSBRIDGE" and we'll be in touch.
+
+To hear about off-market buildings first, apply to join our list: calibreacquire.co.uk/register
+
+Subject to contract.
+
+#Knightsbridge #PrimeCentralLondon #PCL #OffMarket #PropertyInvestment #LondonProperty #CalibreAcquire
