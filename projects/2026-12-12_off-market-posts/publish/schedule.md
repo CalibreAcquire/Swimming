@@ -15,5 +15,6 @@ Greenhill Road (NW10) and The Bell (HOTEL) go first because both go on Rightmove
 | Sat 2 Jan 11:30 | BAYSWATER (Clanricarde Gardens) | 2026-12-12_off-market_bayswater.jpg | AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AetV7L6Ps9kOttSjakFRACwADGtmtoAAA |
 | Tue 5 Jan 12:00 | BRIXTON (64 Morrish Road) | 2026-12-12_off-market_brixton-hill.jpg | AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AetV7L6Ps9kOttSjakFRACwADGtmtowAA |
 | Fri 8 Jan 11:30 | FORESTGATE (Old Spotted Dog) | 2026-12-12_off-market_forest-gate.jpg | AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AetV7L6Ps9kOttSjakFRACwADGtmtpgAA |
+| Mon 11 Jan 12:30 | KNIGHTSBRIDGE (four flats) + Story | 2026-12-12_off-market_knightsbridge.jpg | AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AetV7L6Ps9kOttSjakFRACwADGtnO4QAA |
 
-13 Dec: each post now has a Story (publish/stories/2026-12-13_off-market-story_<slug>.jpg, "Reply <KEYWORD>"). The nine Outlook events were renamed "... post + Story ..." with the Story file and the ManyChat Story-reply trigger added. The Wood Green Story can go up any time (post already live). Knightsbridge (post and Story) isn't scheduled yet.
+13 Dec: each post now has a Story (publish/stories/2026-12-13_off-market-story_<slug>.jpg, "Reply <KEYWORD>"). The nine Outlook events were renamed "... post + Story ..." with the Story file and the ManyChat Story-reply trigger added. The Wood Green Story can go up any time (post already live). Knightsbridge (post and Story) scheduled Mon 11 Jan 12:30 (13 Dec), after that morning's YouTube post block.
