@@ -34,3 +34,9 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
    - Possibly Reel C: the floor-by-floor or building-by-building outline sequence, as on Dufferin Street.
 2. YouTube listing video, structured as hook → location and building breakdown → deal status → register CTA, with no self-introduction, calculator CTA or share prompt (CLAUDE.md, listing videos). A talking head from Jake makes this one much stronger (see the hand-back).
 3. Off-market rules: never say "off-market" on YouTube or Instagram listing videos; use "available before full public launch". The off-market Instagram post (MILLHILL, 20 Dec) stays discreet: no street.
+
+## Jake's answers (15 Dec)
+- In the sale: the corner suit shop through to the betting shop. The pharmacy is not included. Five shops: the suit shop spans more than one unit, plus the barber and the betting shop. The outline runs from the corner to the betting shop's far side.
+- Make the reels and hold them; they don't go out until the off-market period ends. The discreet MILLHILL post still goes on 20 Dec.
+- Homes: six one-bedroom flats and two four-bedroom flats (monday says "two 3-4 bed maisonettes": Jake's wording wins).
+- Fine to show: rear parking, and long-standing tenants (without names).
