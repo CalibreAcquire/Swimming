@@ -1,0 +1,164 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../../../brand/outlines/clips/631-639-watford-way-parade.mp4",
+   "in": 0.0,
+   "dur": 6.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/IMG_3503.MOV",
+   "in": 1.0,
+   "dur": 2.4,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/IMG_3582.MOV",
+   "in": 1.0,
+   "dur": 2.4,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/IMG_3528.MOV",
+   "in": 1.0,
+   "dur": 2.4,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/rear-sky.mp4",
+   "in": 0.2,
+   "dur": 2.8,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/end_outline.png",
+   "in": 0.0,
+   "dur": 3.6,
+   "move": "push",
+   "focus": [
+    0.9,
+    0.4
+   ],
+   "zoom": 1.0,
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'"
+  }
+ ],
+ "audio": [],
+ "music": {
+  "track": 186,
+  "start": 20,
+  "bed": -17,
+  "master": true,
+  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"
+ },
+ "music_led": true,
+ "text": [
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 1.6,
+   "to": 3.6,
+   "y": 0.72,
+   "fade": 0.7,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 1.6,
+   "to": 3.6,
+   "y": 0.765,
+   "fade": 0.7,
+   "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}Watford Way, Mill Hill"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 3.9,
+   "to": 5.9,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}ONE FREEHOLD PARADE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Five shops, eight flats above"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 6.25,
+   "to": 10.700000000000001,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FIVE SHOPS · FULLY LET\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Long-standing tenants"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 11.05,
+   "to": 13.1,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}EIGHT FLATS ABOVE\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Six one-bed, two four-bed"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 13.45,
+   "to": 15.9,
+   "y": 0.77,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REAR PARKING · PLANNING GRANTED\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}For two studio flats"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 16.7,
+   "to": 20.6,
+   "y": 0.74,
+   "fade": 0.6,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment MILLHILL"
+  }
+ ],
+ "logos": [
+  {
+   "from": 16.5,
+   "to": 20.6,
+   "file": "wordmark-white.png",
+   "width": 240,
+   "y": 0.665,
+   "opacity": 0.75,
+   "fade": 0.8
+  }
+ ],
+ "outro": false
+}

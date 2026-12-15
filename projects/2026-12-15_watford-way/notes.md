@@ -40,3 +40,11 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
 - Make the reels and hold them; they don't go out until the off-market period ends. The discreet MILLHILL post still goes on 20 Dec.
 - Homes: six one-bedroom flats and two four-bedroom flats (monday says "two 3-4 bed maisonettes": Jake's wording wins).
 - Fine to show: rear parking, and long-standing tenants (without names).
+
+## Delivered (15 Dec) — held, not for posting until the off-market period ends
+- `exports/2026-12-15_watford-way_reel_v2.mp4` (27.0 s): street with a blue sky → suit shop → barber → four-bed flat (living room, kitchen, bedroom) → one-bed flat → rear yard → the front held with "Comment MILLHILL". Built by `edl/build_reel.py`. v1 had a legible number plate on the opening shot; v2 blurs it (`work/front-sky_blur.mp4`) and darkens the close a little more behind the wordmark.
+- `exports/2026-12-15_watford-way_outline-reel_v2.mp4` (19.6 s): the whole parade outlined from the corner suit shop to the betting shop's party wall (pharmacy left out), on IMG_3491 with a blue sky kept blue outside the line → suit shop → barber → flat → rear yard → the outline held with "Comment MILLHILL". Built by `edl/build_outline_reel.py`; outline spec `brand/outlines/631-639-watford-way-parade.json` (reusable). v1's closing push cropped the right-hand line; v2 pushes towards the right.
+- Plates: `edl/blur_plates.py` follows each plate by template matching and pixelates it (front shot, IMG_3491); the rear yard's three plates are blurred in `work/rear_blur.mp4`.
+- On screen: COMING SOON, Watford Way, Mill Hill; five buildings, freehold; five shops, fully let, long-standing tenants; eight flats above (six one-bed, two four-bed); 7,185 sq ft over three floors; rear parking, planning granted for two studio flats. No door numbers, price, rent, yield, tenant names or "off-market". No text over a shopfront.
+- QA: both −14.2 LUFS, −1.4/−1.6 dBTP, music only; frames checked at every shot and the last frame (CTA fully readable to the end); safe zone clear (text between 0.66 and 0.80 of the height).
+- Still to do once Jake says they can go public: covers, Instagram captions (`publish/copy.md`), diary slots. YouTube listing video waits on Jake's talking head.

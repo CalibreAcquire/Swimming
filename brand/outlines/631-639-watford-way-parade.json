@@ -1,0 +1,95 @@
+{
+ "name": "631-639-watford-way-parade",
+ "source": "projects/2026-12-15_watford-way/work/IMG_3491_blur.mp4",
+ "start": 0.0,
+ "end": 6.0,
+ "ref": 0.5,
+ "draw_on": 1.5,
+ "dim": 0.5,
+ "grade": {
+  "saturation": 0.9,
+  "contrast": 0.97
+ },
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.3,
+  "clouds": 0.12
+ },
+ "points": [
+  [
+   86,
+   1092
+  ],
+  [
+   86,
+   812
+  ],
+  [
+   175,
+   702
+  ],
+  [
+   226,
+   697
+  ],
+  [
+   226,
+   637
+  ],
+  [
+   262,
+   635
+  ],
+  [
+   262,
+   690
+  ],
+  [
+   336,
+   628
+  ],
+  [
+   368,
+   543
+  ],
+  [
+   410,
+   605
+  ],
+  [
+   468,
+   485
+  ],
+  [
+   515,
+   537
+  ],
+  [
+   986,
+   302
+  ],
+  [
+   986,
+   153
+  ],
+  [
+   1020,
+   150
+  ],
+  [
+   1020,
+   1150
+  ]
+ ],
+ "note": "631-639 Watford Way, Mill Hill (15 Dec 2026 shoot, IMG_3491, plates blurred by edl/blur_plates.py). Jake, 15 Dec: the sale runs from the corner suit shop to the betting shop; the pharmacy next door is not in it. Left: the corner wall under the hipped roof; over the corner chimney, the two front gables, then the main roof's back edge up to the party wall on the white pier between the betting shop and the pharmacy (x 1020), over the left half of the chimney stack that sits on it. Base along the pavement behind the parked cars.",
+ "out": "brand/outlines/clips/631-639-watford-way-parade.mp4"
+}
