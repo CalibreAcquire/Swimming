@@ -1,0 +1,47 @@
+{
+ "name": "631-639-watford-way-rear-talk-p",
+ "source": "projects/2026-12-15_watford-way/work/IMG_3597_p_blur.mp4",
+ "start": 0.0,
+ "end": 18.0,
+ "ref": 1.0,
+ "outline": false,
+ "grade": {
+  "saturation": 0.9,
+  "contrast": 0.97
+ },
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.3,
+  "clouds": 0.12,
+  "fill_above": 0.25
+ },
+ "points": [
+  [
+   20,
+   700
+  ],
+  [
+   1060,
+   700
+  ],
+  [
+   1060,
+   1000
+  ],
+  [
+   20,
+   1000
+  ]
+ ],
+ "note": "Watford Way rear yard, Jake and Lee talking (IMG_3597, segment p): blue sky over the overcast one; the track also carries the plate blurs (scripts/blur_by_track.py). Tracking only, no line.",
+ "out": "projects/2026-12-15_watford-way/work/rear-talk-p-sky.mp4"
+}

@@ -62,3 +62,12 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
 - Jake is sending more clips of him and Lee discussing the property; `edl/build_talk_reel.py` keeps the walk-up, outline, shops (IMG_3597), flat walk-in, tenants (IMG_3598), rear and close, ready for the new lines.
 - From IMG_3597 / IMG_3598, left out: tenant names, the lease guesses, "Barbershop, I'm not sure. We'll cut that out", the income take (IMG_3597_b, a false start; no figures on Instagram).
 - Plate blurring and blue sky as before: IMG_3590 (scripts/blur_plates.py), rear yard long version (IMG_3520, 5.7 s, brand/outlines/631-639-watford-way-rear-sky-long.json).
+
+## Talking reel v2 (16 Dec): Jake and Lee only
+- `exports/2026-12-15_watford-way_talk-reel_v2.mp4` (41.2 s), `edl/build_talk_reel.py`.
+- Sound: IMG_3597 ("Tell me about the commercial" / "Now the commercial…"; the planning and the loft) and IMG_3598 ("Tenants are good…").
+- Picture:
+  - Jake and Lee in sync in the rear yard: IMG_3597 segments. Plates blurred along the building's own track (`scripts/blur_by_track.py --soft`, new: a soft feathered blur, as people walk in front of the cars). Blue sky.
+  - The outline, walking into the suit shop and a flat, the rear extension, the close.
+- Re-transcribed render: every word present, nothing clipped ("Now" checked on the raw). −14.1 LUFS, −1.9 dBTP.
+- Asked Jake for an opening line, a flats line over the walk-in, a closing CTA and a street-to-flat walk-in clip (see the hand-back).

@@ -5,9 +5,10 @@ factual lines: no tenant names, no lease guesses, no figures. 16 Dec: Jake's own
 for investors, sent by mistake; deleted with everything made from them (v1 withdrawn). Jake is sending more clips of
 him and Lee discussing the property: rebuild the reel from those. Word timings: transcript/talk_words.json
 (edl/talk_words.py, large-v3); cut points set in the pauses (energy, 10 ms).
-Picture: the walk-up along the parade, the outline (brand/outlines/631-639-watford-way-parade.json), walking into the
-suit shop, the barber, into a flat (door, landing, bedroom), the rear yard, the
-outline held for the close. Captions phrase by phrase as the 64 High Street reel (plain Montserrat, centred), kept low
+Picture: the walk-up along the parade, Jake and Lee in the rear yard (IMG_3597: plates blurred along the building's
+track, scripts/blur_by_track.py --soft; blue sky, brand/outlines/631-639-watford-way-rear-talk-{q,p}.json), the outline
+(brand/outlines/631-639-watford-way-parade.json), walking into the suit shop, the barber, into a flat (door, landing,
+bedroom, living room), the rear, the outline held for the close. Captions phrase by phrase as the 64 High Street reel (plain Montserrat, centred), kept low
 (y 0.70) so they sit over pavement on the exteriors, not over a shopfront. Run from the project folder; writes
 edl/talk_reel.json. Held until the off-market period ends."""
 import importlib.util, json, os
@@ -47,27 +48,35 @@ t1 = t
 shot("../work/IMG_3590_blur.mp4", 0.05, 1.7, M.LUX_EXT + "," + M.FALL)  # round the corner; title over the pavement
 text += [dict(M.N, **{"from": t1 + 0.1, "to": t - 0.1, "y": 0.72, "fade": 0.5, "text": M.LABEL + "COMING SOON"}),
          dict(M.N, **{"from": t1 + 0.1, "to": t - 0.1, "y": 0.765, "fade": 0.5, "text": M.SERIF + "Watford Way, Mill Hill"})]
-# ---- 2. what it is, over the outline being drawn, then held (the opening line comes from Jake and Lee's new clips)
-shot(OUTLINE, 0.0, 4.0, M.LUX_EXT + "," + M.FALL, move="none")
-shot("../work/end_outline.png", 0.0, 2.0, M.LUX_EXT + "," + M.FALL, focus=[0.9, 0.4])
-# ---- 3. the shops: walking into the suit shop, the barber, the betting shop's front
-d = speech("IMG_3597.mov", 3.55, 12.2, [(3.55, "Now the commercial,"), (4.24, "we've got three of the units"),
-                                         (5.78, "that are occupied by a clothing store,"), (9.71, "barbers,"),
-                                         (10.6, "and then the bookmakers at the end")])
+# ---- 2. the question, then the shops: the outline being drawn, walking into the suit shop, the barber, the front
+d = speech("IMG_3597.mov", 2.0, 12.2, [(2.0, "Tell me about the commercial"), (3.55, "Now the commercial,"),
+                                       (4.24, "we've got three of the units"), (5.78, "that are occupied by a clothing store,"),
+                                       (9.55, "barbers,"), (10.5, "and then the bookmakers at the end")])
+shot("../work/rear-talk-q-sky.mp4", 0.0, 1.55, M.LUX_EXT, move="none")  # Jake and Lee in the rear yard (plates blurred, blue sky)
+shot(OUTLINE, 0.0, 4.0, M.LUX_EXT + "," + M.FALL, move="none")         # "Now the commercial…" over the whole parade
+shot(R(3507), 0.5, 2.0)                                                # walking into the suit shop
+shot(R(3582), 1.0, 0.95)                                               # the barber
+shot("../work/front-sky_blur.mp4", 2.4, d - 1.55 - 4.0 - 2.0 - 0.95, M.LUX_EXT + "," + M.FALL, focus=[0.8, 0.5])
+# ---- 3. into a flat: the door, the landing, a bedroom, the living room (a flats line in Jake's voice goes here)
 a0 = t
-shot(R(3507), 0.5, 3.0)
-shot(R(3503), 1.0, 9.71 - 3.55 - 3.0)
-shot(R(3582), 1.0, 10.6 - 9.71)
-shot("../work/front-sky_blur.mp4", 2.4, d - (t - a0), M.LUX_EXT + "," + M.FALL, focus=[0.8, 0.5])
-# ---- 4. into a flat: the door, the landing, a bedroom, the living room (the flats line: from the new clips)
-shot(R(3524), 0.3, 2.3)
-shot(R(3530), 1.0, 1.8)
-d = speech("IMG_3598.MOV", 12.95, 17.76, [(12.95, "Tenants are good,"), (14.04, "long-term tenants,"),
-                                          (15.94, "paying close to the market rate")])
-shot(R(3535), 0.2, 2.4)
-shot(R(3553), 1.0, d - 2.4)
-# ---- 5. the rear (the planning lines: from the new clips)
-shot("../work/rear-sky-long.mp4", 0.0, 5.6, M.LUX_EXT + "," + M.FALL)  # plates blurred, blue sky
+shot(R(3524), 0.3, 2.0)
+shot(R(3530), 1.0, 1.6)
+shot(R(3535), 0.2, 1.6)
+shot(R(3553), 1.0, 1.6)
+speech("IMG_3598.MOV", 12.95, 17.76, [(12.95, "Tenants are good,"), (14.04, "long-term tenants,"),
+                                      (15.94, "paying close to the market rate")], at=a0 + 0.9)
+# ---- 4. the rear: planning and the loft, Jake and Lee in sync, cutaways to the rear extension
+RT = "../work/rear-talk-p-sky.mp4"  # IMG_3597 from 37.6 s (plates blurred by the building's track, blue sky)
+d = speech("IMG_3597.mov", 37.66, 55.53, [
+    (37.66, "And then it's got planning consent"), (40.0, "to convert the existing extension"),
+    (42.55, "of the commercial shop,"), (44.3, "and then add a brand new unit here as well"),
+    (46.6, "Exactly, planning for two more units"), (47.81, "And potential to add residential"),
+    (51.4, "in the loft, potentially?"), (52.87, "Yeah, it appears so,"), (54.23, "there's a precedent surrounding")])
+shot(RT, 0.06, 3.34, M.LUX_EXT, move="none")
+shot("../work/rear-sky-long.mp4", 0.3, 3.2, M.LUX_EXT + "," + M.FALL)  # the rear and its extension
+shot(RT, 6.6, 3.6, M.LUX_EXT)
+shot(RT, 10.2, 4.1, M.LUX_EXT, zoom=1.12, focus=[0.5, 0.3])            # the loft question: in on the roofline
+shot(RT, 14.3, d - 3.34 - 3.2 - 3.6 - 4.1, M.LUX_EXT, move="none")
 # ---- 6. close: the outline held, CTA to the last frame
 close = t
 shot("../work/end_outline.png", 0.0, 3.6, M.LUX_EXT + "," + M.END_DARK, focus=[0.9, 0.4])

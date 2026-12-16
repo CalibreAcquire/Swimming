@@ -1,0 +1,348 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../raw/IMG_3589.MOV",
+   "in": 9.8,
+   "dur": 1.0,
+   "move": "push",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/IMG_3590_blur.mp4",
+   "in": 0.05,
+   "dur": 1.7,
+   "move": "push",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/rear-talk-q-sky.mp4",
+   "in": 0.0,
+   "dur": 1.55,
+   "move": "none",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../../../brand/outlines/clips/631-639-watford-way-parade.mp4",
+   "in": 0.0,
+   "dur": 4.0,
+   "move": "none",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../raw/IMG_3507.MOV",
+   "in": 0.5,
+   "dur": 2.0,
+   "move": "push",
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3582.MOV",
+   "in": 1.0,
+   "dur": 0.95,
+   "move": "push",
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/front-sky_blur.mp4",
+   "in": 2.4,
+   "dur": 1.7,
+   "move": "push",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'",
+   "focus": [
+    0.8,
+    0.5
+   ]
+  },
+  {
+   "file": "../raw/IMG_3524.MOV",
+   "in": 0.3,
+   "dur": 2.0,
+   "move": "push",
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3530.MOV",
+   "in": 1.0,
+   "dur": 1.6,
+   "move": "push",
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3535.MOV",
+   "in": 0.2,
+   "dur": 1.6,
+   "move": "push",
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../raw/IMG_3553.MOV",
+   "in": 1.0,
+   "dur": 1.6,
+   "move": "push",
+   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/rear-talk-p-sky.mp4",
+   "in": 0.06,
+   "dur": 3.34,
+   "move": "none",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/rear-sky-long.mp4",
+   "in": 0.3,
+   "dur": 3.2,
+   "move": "push",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/rear-talk-p-sky.mp4",
+   "in": 6.6,
+   "dur": 3.6,
+   "move": "push",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/rear-talk-p-sky.mp4",
+   "in": 10.2,
+   "dur": 4.1,
+   "move": "push",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'",
+   "zoom": 1.12,
+   "focus": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "file": "../work/rear-talk-p-sky.mp4",
+   "in": 14.3,
+   "dur": 3.63,
+   "move": "none",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+  },
+  {
+   "file": "../work/end_outline.png",
+   "in": 0.0,
+   "dur": 3.6,
+   "move": "push",
+   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'",
+   "focus": [
+    0.9,
+    0.4
+   ]
+  }
+ ],
+ "audio": [
+  {
+   "file": "../raw/IMG_3597.mov",
+   "a": 2.0,
+   "b": 12.2,
+   "at": 2.7
+  },
+  {
+   "file": "../raw/IMG_3598.MOV",
+   "a": 12.95,
+   "b": 17.76,
+   "at": 13.8
+  },
+  {
+   "file": "../raw/IMG_3597.mov",
+   "a": 37.66,
+   "b": 55.53,
+   "at": 19.7
+  }
+ ],
+ "text": [
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 1.1,
+   "to": 2.6,
+   "y": 0.72,
+   "fade": 0.5,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 1.1,
+   "to": 2.6,
+   "y": 0.765,
+   "fade": 0.5,
+   "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}Watford Way, Mill Hill"
+  },
+  {
+   "from": 2.7,
+   "to": 4.21,
+   "text": "Tell me about the commercial",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 4.25,
+   "to": 4.9,
+   "text": "Now the commercial,",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 4.94,
+   "to": 6.44,
+   "text": "we've got three of the units",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 6.48,
+   "to": 10.21,
+   "text": "that are occupied by a clothing store,",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 10.25,
+   "to": 11.16,
+   "text": "barbers,",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 11.2,
+   "to": 12.86,
+   "text": "and then the bookmakers at the end",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 13.8,
+   "to": 14.85,
+   "text": "Tenants are good,",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 14.89,
+   "to": 16.75,
+   "text": "long-term tenants,",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 16.79,
+   "to": 18.57,
+   "text": "paying close to the market rate",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 19.7,
+   "to": 22.0,
+   "text": "And then it's got planning consent",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 22.04,
+   "to": 24.55,
+   "text": "to convert the existing extension",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 24.59,
+   "to": 26.3,
+   "text": "of the commercial shop,",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 26.34,
+   "to": 28.6,
+   "text": "and then add a brand new unit here as well",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 28.64,
+   "to": 29.81,
+   "text": "Exactly, planning for two more units",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 29.85,
+   "to": 33.4,
+   "text": "And potential to add residential",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 33.44,
+   "to": 34.87,
+   "text": "in the loft, potentially?",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 34.91,
+   "to": 36.23,
+   "text": "Yeah, it appears so,",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "from": 36.27,
+   "to": 37.53,
+   "text": "there's a precedent surrounding",
+   "y": 0.7,
+   "size": 50,
+   "fade": 0.1
+  },
+  {
+   "halo": false,
+   "shadow": 2,
+   "from": 38.27,
+   "to": 42.17,
+   "y": 0.74,
+   "fade": 0.6,
+   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment MILLHILL"
+  }
+ ],
+ "music": {
+  "track": 186,
+  "start": 20,
+  "bed": -27
+ },
+ "logos": [
+  {
+   "from": 38.07,
+   "to": 42.17,
+   "file": "wordmark-white.png",
+   "width": 240,
+   "y": 0.665,
+   "opacity": 0.75,
+   "fade": 0.8
+  }
+ ],
+ "outro": false
+}
