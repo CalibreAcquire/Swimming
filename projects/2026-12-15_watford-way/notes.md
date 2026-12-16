@@ -48,3 +48,8 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
 - On screen: COMING SOON, Watford Way, Mill Hill; five buildings, freehold; five shops, fully let, long-standing tenants; eight flats above (six one-bed, two four-bed); 7,185 sq ft over three floors; rear parking, planning granted for two studio flats. No door numbers, price, rent, yield, tenant names or "off-market". No text over a shopfront.
 - QA: both −14.2 LUFS, −1.4/−1.6 dBTP, music only; frames checked at every shot and the last frame (CTA fully readable to the end); safe zone clear (text between 0.66 and 0.80 of the height).
 - Still to do once Jake says they can go public: covers, Instagram captions (`publish/copy.md`), diary slots. YouTube listing video waits on Jake's talking head.
+
+## Jake, 16 Dec: "The lines around the chimney need work"
+- Outline retraced round all three stacks (corner chimney, the stack on the second gable, the party-wall stack with its sloped top) from 4-5x zooms; the right edge now runs down the far side of the party-wall stack and the white pier.
+- The take pans so the right-hand line left the frame after about 2 s: the opener is now IMG_3491's first 2 s at half speed (4 s), and the closing still is taken at 1.7 s with the line complete. The street close-up (front-sky) carries "ONE FREEHOLD PARADE / Five shops, eight flats above".
+- `exports/2026-12-15_watford-way_outline-reel_v3.mp4` (20.2 s): −14.2 LUFS, −1.6 dBTP, chimneys checked close up at 2.0 and 3.9 s, every shot and the last frame checked. Still held.

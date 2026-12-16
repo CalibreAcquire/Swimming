@@ -1,7 +1,7 @@
 """631-639 Watford Way, Mill Hill NW7: outline reel (15 Dec 2026). The whole parade outlined, from the corner suit
 shop to the betting shop (Jake, 15 Dec; the pharmacy next door is not in the sale): brand/outlines/
 631-639-watford-way-parade.json on IMG_3491 (plates blurred, edl/blur_plates.py), blue sky kept blue outside the line.
-Then three quick interiors, the rear yard and the outline held for the close. Same facts, style, music and rules as
+The first 2 s of the take at half speed (later the camera pans and the right-hand line leaves the frame), the street close-up, three quick interiors, the rear yard and the outline held for the close (frame at 1.7 s, line complete). Same facts, style, music and rules as
 edl/build_reel.py (no door numbers, price, rent, yield or tenant names; no text over another business's shopfront).
 Held until the off-market period ends. Run from the project folder; writes edl/outline_reel.json."""
 import importlib.util, json, os
@@ -13,7 +13,8 @@ _spec.loader.exec_module(M)
 FPS = M.FPS
 R = M.R
 shots = [  # (file, in, out, grade)
-    ("../../../brand/outlines/clips/631-639-watford-way-parade.mp4", 0.0, 6.0, M.LUX_EXT + "," + M.FALL),
+    ("../../../brand/outlines/clips/631-639-watford-way-parade.mp4", 0.0, 4.0, M.LUX_EXT + "," + M.FALL),
+    ("../work/front-sky_blur.mp4", 0.2, 2.8, M.LUX_EXT + "," + M.FALL),
     (R(3503), 1.0, 3.4, M.LUX_INT + "," + M.FALL),
     (R(3582), 1.0, 3.4, M.LUX_INT + "," + M.FALL),
     (R(3528), 1.0, 3.4, M.LUX_INT + "," + M.FALL),
@@ -36,13 +37,12 @@ def line(i, label, serif, j=None, y=0.77, t0=0.25):
                       "text": LABEL + label + r"\N" + SMALL + serif})
 
 
-text = [dict(N, **{"from": 1.6, "to": 3.6, "y": 0.72, "fade": 0.7, "text": LABEL + "COMING SOON"}),  # after the draw-on
-        dict(N, **{"from": 1.6, "to": 3.6, "y": 0.765, "fade": 0.7, "text": SERIF + "Watford Way, Mill Hill"}),
-        dict(N, **{"from": 3.9, "to": st[1] - 0.1, "y": 0.77, "fade": 0.5,
-                   "text": LABEL + r"ONE FREEHOLD PARADE\N" + SMALL + "Five shops, eight flats above"}),
-        line(1, "FIVE SHOPS · FULLY LET", "Long-standing tenants", 2),
-        line(3, "EIGHT FLATS ABOVE", "Six one-bed, two four-bed"),
-        line(4, "REAR PARKING · PLANNING GRANTED", "For two studio flats"),
+text = [dict(N, **{"from": 1.6, "to": st[1] - 0.1, "y": 0.72, "fade": 0.7, "text": LABEL + "COMING SOON"}),  # after the draw-on
+        dict(N, **{"from": 1.6, "to": st[1] - 0.1, "y": 0.765, "fade": 0.7, "text": SERIF + "Watford Way, Mill Hill"}),
+        line(1, "ONE FREEHOLD PARADE", "Five shops, eight flats above", t0=0.15),
+        line(2, "FIVE SHOPS · FULLY LET", "Long-standing tenants", 3),
+        line(4, "EIGHT FLATS ABOVE", "Six one-bed, two four-bed"),
+        line(5, "REAR PARKING · PLANNING GRANTED", "For two studio flats"),
         dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame
                    "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment MILLHILL"})]
 edl = dict(M.edl, shots=out, text=text,
