@@ -1,6 +1,6 @@
 """631-639 Watford Way, Mill Hill NW7: outline reel (15 Dec 2026). The whole parade outlined, from the corner suit
 shop to the betting shop (Jake, 15 Dec; the pharmacy next door is not in the sale): brand/outlines/
-631-639-watford-way-parade.json on IMG_3491 (plates blurred, edl/blur_plates.py), blue sky kept blue outside the line.
+631-639-watford-way-parade.json on IMG_3491 (plates blurred, scripts/blur_plates.py), blue sky kept blue outside the line.
 The first 2 s of the take at half speed (later the camera pans and the right-hand line leaves the frame), the street close-up, three quick interiors, the rear yard and the outline held for the close (frame at 1.7 s, line complete). Same facts, style, music and rules as
 edl/build_reel.py (no door numbers, price, rent, yield or tenant names; no text over another business's shopfront).
 Held until the off-market period ends. Run from the project folder; writes edl/outline_reel.json."""

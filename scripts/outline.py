@@ -25,7 +25,9 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
     "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12,
             "erase": [[x0, y0, x1, y1]], "close": 17,     # erase: boxes painted with sky (e.g. an aerial);
-            "dim": false},                            # the new sky stays blue outside the line (default; true darkens it);
+            "dim": false, "fill_above": 0.25},        # the new sky stays blue outside the line (default; true darkens it);
+                                                      # fill_above: also key every pale pixel above that row (0-1), for
+                                                      # cloud patches the flood fill misses (walking shots)
                                                       # close: px, thin lines across the sky (wires) painted over
                                                       # optional: blue sky over an overcast one
     "variants": [                                     # optional: several files from one track, e.g.
@@ -497,6 +499,12 @@ def render(spec_path):
             if i == 0:
                 plate = sky_plate(H, W, spec["sky"])
             m = sky_mask(fr[i]) if not spec["sky"].get("above") else sky_mask_trees(fr[i], spec["sky"]["above"])
+            if spec["sky"].get("fill_above"):  # also every bright, pale pixel above this row (0-1): patches the
+                hsv = cv2.cvtColor(fr[i], cv2.COLOR_BGR2HSV).astype(np.float32)  # flood fill missed (a gap of
+                hh = fr[i].shape[0]                                              # pale blue between clouds)
+                extra = np.clip((hsv[..., 2] - 150) / 30, 0, 1) * np.clip((80 - hsv[..., 1]) / 20, 0, 1)
+                extra *= np.clip((spec["sky"]["fill_above"] * hh - np.arange(hh)[:, None]) / (0.02 * hh), 0, 1)
+                m = np.maximum(m, cv2.GaussianBlur(extra.astype(np.float32), (0, 0), 1.5))
             if spec["sky"].get("close"):  # paint over thin things crossing the sky (an overhead wire)
                 kk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (spec["sky"]["close"],) * 2)
                 pk = spec["sky"]["close"]  # pad so a wire running off the frame edge closes too
