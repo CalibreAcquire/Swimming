@@ -54,9 +54,11 @@ def speech(file, a, b, caps, at=None):
 # ---- 1. the walk-up, title over it (music only)
 shot("../work/walk-up-sky.mp4", 0.3, 1.0, REAR)  # IMG_3589 from 9.8 s, blue sky  # walking up along the parade (no text: it would sit on the shop windows)
 t1 = t
-shot("../work/corner-sky.mp4", 0.05, 1.7, REAR)  # plate blurred, blue sky  # round the corner; title over the pavement
-text += [dict(M.N, **{"from": t1 + 0.1, "to": t - 0.1, "y": 0.72, "fade": 0.5, "text": M.LABEL + "COMING SOON"}),
-         dict(M.N, **{"from": t1 + 0.1, "to": t - 0.1, "y": 0.765, "fade": 0.5, "text": M.SERIF + "Watford Way, Mill Hill"})]
+shot("../work/corner-sky.mp4", 0.05, 1.7, REAR)  # plate blurred, blue sky
+TITLE_END = t  # round the corner; title over the pavement
+text += [dict(M.N, **{"from": t1 + 0.1, "to": TITLE_END - 0.1, "y": 0.72, "fade": 0.5, "text": M.LABEL + "COMING SOON"}),
+         dict(M.N, **{"from": t1 + 0.1, "to": TITLE_END - 0.1, "y": 0.765, "fade": 0.5, "text": M.SERIF + "Watford Way, Mill Hill"})]
+shot("../work/C0623_walkin.mp4", 0.3, 2.3, REAR)  # Kim's camera: Jake walking into the suit shop (no text: shopfront)
 # ---- 2. the question, then the shops: the outline being drawn, walking into the suit shop, the barber, the front
 d = speech("IMG_3597.mov", 2.0, 12.2, [(2.0, "Tell me about the commercial"), (3.55, "Now the commercial,"),
                                        (4.24, "we've got three of the units"), (5.78, "that are occupied by a clothing store,"),
@@ -81,11 +83,27 @@ d = speech("IMG_3597.mov", 37.66, 55.53, [
     (42.55, "of the commercial shop,"), (44.3, "and then add a brand new unit here as well"),
     (46.6, "Exactly, planning for two more units"), (47.81, "And potential to add residential"),
     (51.4, "in the loft, potentially?"), (52.87, "Yeah, it appears so,"), (54.23, "there's a precedent surrounding")])
-shot(RT, 0.06, 3.34, REAR, move="none")
-shot("../work/rear_blur_long.mp4", 0.3, 3.2, REAR)  # the rear and its extension (IMG_3520: its own sky is already blue, kept)
-shot(RT, 6.6, 3.6, REAR)
-shot(RT, 10.2, 4.1, REAR, zoom=1.12, focus=[0.5, 0.3])            # the loft question: in on the roofline
-shot(RT, 14.3, d - 3.34 - 3.2 - 3.6 - 4.1, REAR, move="none")
+# angle to angle every 1.5-3 s (Jake, 16 Dec: "I like it when we go from angle to angle"): the phone's wide angle
+# (RT, IMG_3597 from 37.6 s), Kim's closer camera (KIM, C0625 synced, IMG_3597 37.51 s at its 0) and the extension
+KIM = "../work/rear-talk-kim-sky.mp4"
+P = [  # (IMG_3597 time it starts, source, extra)
+    (37.66, "rt", {"move": "none"}),                               # "And then it's got planning consent"
+    (39.9, "kim", {}),                                             # "to convert the existing extension"
+    (42.55, "ext", {}),                                            # "of the commercial shop"
+    (44.3, "rt", {"zoom": 1.06, "focus": [0.45, 0.5]}),            # "and then add a brand new unit here" (pointing)
+    (46.6, "kim", {"move": "none"}),                               # "Exactly, planning for two more units"
+    (47.81, "rt", {"zoom": 1.12, "focus": [0.5, 0.3]}),            # "And potential to add residential" (roofline)
+    (51.4, "kim", {}),                                             # "in the loft, potentially?"
+    (52.87, "rt", {"move": "none"}),                               # "Yeah, it appears so, there's a precedent…"
+]
+for k, (a, src, kw) in enumerate(P):
+    b = P[k + 1][0] if k + 1 < len(P) else 55.53
+    if src == "rt":
+        shot(RT, a - 37.6, b - a, REAR, **kw)
+    elif src == "kim":
+        shot(KIM, a - 37.51, b - a, REAR, **kw)
+    else:
+        shot("../work/rear_blur_long.mp4", 0.3, b - a, REAR)      # the rear and its extension (own blue sky)
 # ---- 6. close: the outline held, CTA to the last frame
 close = t
 shot("../work/end_outline.png", 0.0, 3.6, RICH_X + "," + M.END_DARK, focus=[0.9, 0.4])

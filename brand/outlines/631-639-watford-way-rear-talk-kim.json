@@ -1,0 +1,42 @@
+{
+ "name": "631-639-watford-way-rear-talk-kim",
+ "source": "projects/2026-12-15_watford-way/work/C0625_long_blur.mp4",
+ "start": 0.0,
+ "end": 18.2,
+ "ref": 7.69,
+ "outline": false,
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.3,
+  "clouds": 0.12
+ },
+ "points": [
+  [
+   120,
+   800
+  ],
+  [
+   1060,
+   780
+  ],
+  [
+   1060,
+   1150
+  ],
+  [
+   120,
+   1150
+  ]
+ ],
+ "note": "Watford Way rear yard, Kim's camera (C0625, SDR) from 40.4 s = IMG_3597 37.51 s (synced by sound, +2.89 s), 18.2 s: Jake and Lee, a closer angle to cut with the phone's wide one. Blue sky over the blown-out white one; the track carries the plate blurs (scripts/blur_by_track.py). Tracking only, no line.",
+ "out": "projects/2026-12-15_watford-way/work/rear-talk-kim-sky.mp4"
+}

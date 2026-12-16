@@ -89,3 +89,12 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
   - `exports/2026-12-15_watford-way_outline-reel_v4.mp4` (20.2 s, −14.2 LUFS, −1.6 dBTP)
   - `exports/2026-12-15_watford-way_talk-reel_v6.mp4` (41.2 s, −14.1 LUFS, −1.9 dBTP)
 - Frames checked across all three: natural skin, blue skies, no blotches, plates blurred. All still held.
+
+## Kim's camera footage (16 Dec) and talking reel v7
+- Drive › 631-639 Watford Way › "Camera footage (Kim)": C0617 (walk along the parade, round the corner, 73 s), C0618 (round the corner, 10 s), C0619 (the front, static, 40 s), C0620 / C0623 (walking into the suit shop), C0625 (the rear-yard conversation from a second camera, 102 s). Sony 4K 50 fps, SDR (no tone mapping needed). In raw/kim/. Transcripts: transcript/kim.json (only chatter between takes; C0625's own sound is faint, the phone's IMG_3597 stays the sound).
+- C0625 synced to IMG_3597 by sound: C0625 = IMG_3597 + 2.89 s.
+- v7 (Jake: "I like it when we go from angle to angle"):
+  - The rear-yard conversation cuts between the phone's wide angle, Kim's angle (brand/outlines/631-639-watford-way-rear-talk-kim.json: plates blurred along the track, blue sky) and the extension, every 1.2–3.6 s.
+  - Kim's shot of Jake walking into the suit shop (C0623) follows the opening title. No text on it: it's a shopfront.
+- `exports/2026-12-15_watford-way_talk-reel_v7.mp4`: 43.5 s, −14.0 LUFS, −1.9 dBTP, 21 shots.
+- The car clips for Jake's personal reel (IMG_7148, IMG_7150–7153, IMG_7156 in the Drive inbox) are still private: waiting for Jake to turn link sharing on.

@@ -17,6 +17,13 @@
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
+   "file": "../work/C0623_walkin.mp4",
+   "in": 0.3,
+   "dur": 2.3,
+   "move": "push",
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
    "file": "../work/rear-talk-q-sky.mp4",
    "in": 0.0,
    "dur": 1.55,
@@ -86,28 +93,47 @@
   {
    "file": "../work/rear-talk-p-sky.mp4",
    "in": 0.06,
-   "dur": 3.34,
+   "dur": 2.24,
    "move": "none",
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/rear-talk-kim-sky.mp4",
+   "in": 2.39,
+   "dur": 2.65,
+   "move": "push",
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear_blur_long.mp4",
    "in": 0.3,
-   "dur": 3.2,
+   "dur": 1.75,
    "move": "push",
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-talk-p-sky.mp4",
-   "in": 6.6,
-   "dur": 3.6,
+   "in": 6.7,
+   "dur": 2.3,
    "move": "push",
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'",
+   "zoom": 1.06,
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "file": "../work/rear-talk-kim-sky.mp4",
+   "in": 9.09,
+   "dur": 1.21,
+   "move": "none",
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-talk-p-sky.mp4",
-   "in": 10.2,
-   "dur": 4.1,
+   "in": 10.21,
+   "dur": 3.59,
    "move": "push",
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'",
    "zoom": 1.12,
@@ -117,9 +143,16 @@
    ]
   },
   {
+   "file": "../work/rear-talk-kim-sky.mp4",
+   "in": 13.89,
+   "dur": 1.47,
+   "move": "push",
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
    "file": "../work/rear-talk-p-sky.mp4",
-   "in": 14.3,
-   "dur": 3.63,
+   "in": 15.27,
+   "dur": 2.66,
    "move": "none",
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
@@ -140,19 +173,19 @@
    "file": "../raw/IMG_3597.mov",
    "a": 2.0,
    "b": 12.2,
-   "at": 2.7
+   "at": 5.0
   },
   {
    "file": "../raw/IMG_3598.MOV",
    "a": 12.95,
    "b": 17.76,
-   "at": 13.8
+   "at": 16.1
   },
   {
    "file": "../raw/IMG_3597.mov",
    "a": 37.66,
    "b": 55.53,
-   "at": 19.7
+   "at": 22.0
   }
  ],
  "text": [
@@ -175,144 +208,144 @@
    "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}Watford Way, Mill Hill"
   },
   {
-   "from": 2.7,
-   "to": 4.21,
+   "from": 5.0,
+   "to": 6.51,
    "text": "Tell me about the commercial",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 4.25,
-   "to": 4.9,
+   "from": 6.55,
+   "to": 7.2,
    "text": "Now the commercial,",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 4.94,
-   "to": 6.44,
+   "from": 7.24,
+   "to": 8.74,
    "text": "we've got three of the units",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 6.48,
-   "to": 10.21,
+   "from": 8.78,
+   "to": 12.51,
    "text": "that are occupied by a clothing store,",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 10.25,
-   "to": 11.16,
+   "from": 12.55,
+   "to": 13.46,
    "text": "barbers,",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 11.2,
-   "to": 12.86,
+   "from": 13.5,
+   "to": 15.16,
    "text": "and then the bookmakers at the end",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 13.8,
-   "to": 14.85,
+   "from": 16.1,
+   "to": 17.15,
    "text": "Tenants are good,",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 14.89,
-   "to": 16.75,
+   "from": 17.19,
+   "to": 19.05,
    "text": "long-term tenants,",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 16.79,
-   "to": 18.57,
+   "from": 19.09,
+   "to": 20.87,
    "text": "paying close to the market rate",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 19.7,
-   "to": 22.0,
+   "from": 22.0,
+   "to": 24.3,
    "text": "And then it's got planning consent",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 22.04,
-   "to": 24.55,
+   "from": 24.34,
+   "to": 26.85,
    "text": "to convert the existing extension",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 24.59,
-   "to": 26.3,
+   "from": 26.89,
+   "to": 28.6,
    "text": "of the commercial shop,",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 26.34,
-   "to": 28.6,
+   "from": 28.64,
+   "to": 30.9,
    "text": "and then add a brand new unit here as well",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 28.64,
-   "to": 29.81,
+   "from": 30.94,
+   "to": 32.11,
    "text": "Exactly, planning for two more units",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 29.85,
-   "to": 33.4,
+   "from": 32.15,
+   "to": 35.7,
    "text": "And potential to add residential",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 33.44,
-   "to": 34.87,
+   "from": 35.74,
+   "to": 37.17,
    "text": "in the loft, potentially?",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 34.91,
-   "to": 36.23,
+   "from": 37.21,
+   "to": 38.53,
    "text": "Yeah, it appears so,",
    "y": 0.7,
    "size": 50,
    "fade": 0.1
   },
   {
-   "from": 36.27,
-   "to": 37.53,
+   "from": 38.57,
+   "to": 39.83,
    "text": "there's a precedent surrounding",
    "y": 0.7,
    "size": 50,
@@ -321,8 +354,8 @@
   {
    "halo": false,
    "shadow": 2,
-   "from": 38.27,
-   "to": 42.17,
+   "from": 40.57,
+   "to": 44.47,
    "y": 0.74,
    "fade": 0.6,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment MILLHILL"
@@ -335,8 +368,8 @@
  },
  "logos": [
   {
-   "from": 38.07,
-   "to": 42.17,
+   "from": 40.37,
+   "to": 44.47,
    "file": "wordmark-white.png",
    "width": 240,
    "y": 0.665,
