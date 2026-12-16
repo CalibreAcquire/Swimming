@@ -5,9 +5,39 @@
  "end": 5.0,
  "ref": 1.0,
  "outline": false,
- "grade": {"saturation": 0.9, "contrast": 0.97},
- "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12},
- "points": [[60, 520], [1020, 520], [1020, 1060], [60, 1060]],
- "note": "Watford Way front shot (15 Dec 2026 shoot): blue sky over the overcast one (listing rule, 8 Dec). Tracking only, no line. Points are just the facade, for the tracker.",
+ "sky": {
+  "top": [
+   74,
+   128,
+   196
+  ],
+  "horizon": [
+   176,
+   206,
+   236
+  ],
+  "span": 0.3,
+  "clouds": 0.12,
+  "v_min": 150
+ },
+ "points": [
+  [
+   60,
+   520
+  ],
+  [
+   1020,
+   520
+  ],
+  [
+   1020,
+   1060
+  ],
+  [
+   60,
+   1060
+  ]
+ ],
+ "note": "Watford Way front shot (15 Dec 2026 shoot): blue sky over the overcast one (listing rule, 8 Dec). Tracking only, no line. Points are just the facade, for the tracker. 16 Dec: no extra grade (the source proxy is tone-mapped from the iPhone's HDR, scripts/hdr.py; the old saturation 0.9 / contrast 0.97 made it paler).",
  "out": "projects/2026-12-15_watford-way/work/front-sky.mp4"
 }

@@ -5,10 +5,6 @@
  "end": 1.6,
  "ref": 0.5,
  "outline": false,
- "grade": {
-  "saturation": 0.9,
-  "contrast": 0.97
- },
  "sky": {
   "top": [
    74,
@@ -22,7 +18,8 @@
   ],
   "span": 0.3,
   "clouds": 0.12,
-  "fill_above": 0.25
+  "fill_above": 0.25,
+  "v_min": 150
  },
  "points": [
   [
@@ -42,6 +39,6 @@
    1000
   ]
  ],
- "note": "Watford Way rear yard, Jake and Lee talking (IMG_3597, segment q): blue sky over the overcast one; the track also carries the plate blurs (scripts/blur_by_track.py). Tracking only, no line.",
+ "note": "Watford Way rear yard, Jake and Lee talking (IMG_3597, segment q): blue sky over the overcast one; the track also carries the plate blurs (scripts/blur_by_track.py). Tracking only, no line. 16 Dec: no extra grade (the source proxy is tone-mapped from the iPhone's HDR, scripts/hdr.py; the old saturation 0.9 / contrast 0.97 made it paler).",
  "out": "projects/2026-12-15_watford-way/work/rear-talk-q-sky.mp4"
 }

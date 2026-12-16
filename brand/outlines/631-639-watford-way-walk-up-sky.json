@@ -5,10 +5,6 @@
  "end": 1.6,
  "ref": 0.5,
  "outline": false,
- "grade": {
-  "saturation": 0.9,
-  "contrast": 0.97
- },
  "sky": {
   "top": [
    74,
@@ -21,7 +17,8 @@
    236
   ],
   "span": 0.3,
-  "clouds": 0.12
+  "clouds": 0.12,
+  "v_min": 150
  },
  "points": [
   [
@@ -41,6 +38,6 @@
    1300
   ]
  ],
- "note": "Watford Way walk-up shot (Jake and Lee walking along the parade, 15 Dec shoot): blue sky over the overcast one (listing rule). Tracking only, no line. No fill_above here: it keyed the white letters of the shop sign.",
+ "note": "Watford Way walk-up shot (Jake and Lee walking along the parade, 15 Dec shoot): blue sky over the overcast one (listing rule). Tracking only, no line. No fill_above here: it keyed the white letters of the shop sign. 16 Dec: no extra grade (the source proxy is tone-mapped from the iPhone's HDR, scripts/hdr.py; the old saturation 0.9 / contrast 0.97 made it paler).",
  "out": "projects/2026-12-15_watford-way/work/walk-up-sky.mp4"
 }

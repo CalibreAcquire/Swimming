@@ -12,7 +12,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/front-sky_blur.mp4",
@@ -24,7 +24,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3503.MOV",
@@ -36,7 +36,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=contrast=1.02,curves=all='0/0 0.9/0.87 1/0.97',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3582.MOV",
@@ -48,7 +48,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=contrast=1.02,curves=all='0/0 0.9/0.87 1/0.97',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3528.MOV",
@@ -60,7 +60,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=contrast=1.02,curves=all='0/0 0.9/0.87 1/0.97',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-sky.mp4",
@@ -72,7 +72,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/end_outline.png",
@@ -84,7 +84,7 @@
     0.4
    ],
    "zoom": 1.0,
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'"
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'"
   }
  ],
  "audio": [],

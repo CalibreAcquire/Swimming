@@ -74,3 +74,18 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
 - v3 (16 Dec, Jake: "It looks a bit washed out" on the rear yard): the rear-yard shots get a richer grade (REAR: more contrast and colour, highlights pulled down, fall-off under the captions). `exports/2026-12-15_watford-way_talk-reel_v3.mp4`, 41.2 s, −14.1 LUFS, −1.9 dBTP.
 - v4 (16 Dec, Jake: "It still looks washed out - we look very pale, did you update the whole video?"): only the rear-yard shots had the new grade in v3. Now every shot: RICH_X outside, RICH_I inside (both in edl/build_talk_reel.py), no LUX grades left in this reel. Blue sky on the two walk-up shots (brand/outlines/631-639-watford-way-{walk-up,corner}-sky.json; no fill_above there, it keyed the shop sign's white letters). The plain rear shot (IMG_3520) keeps its own sky: it was already blue with clouds, and the replacement made it look paler. `exports/2026-12-15_watford-way_talk-reel_v4.mp4`, 41.2 s, −14.1 LUFS, −1.9 dBTP.
 - v5 (16 Dec, Jake: "It looks too heavily edited, please adjust the filters"): a natural grade on every shot: close to the camera's colour, contrast 1.03 outside / 1.02 inside, highlights held back a little, light fall-off (0.35) under the captions. `exports/2026-12-15_watford-way_talk-reel_v5.mp4`, 41.2 s, −14.1 LUFS, −1.9 dBTP. Captions checked for legibility on the pale concrete.
+
+## The real cause of "washed out" (16 Dec)
+- Jake, after v5: "We all still look white and washed out". The iPhone footage is HDR (HEVC 10-bit, BT.2020, HLG). It was being converted to SDR without tone mapping, which makes it pale and flat whatever the grade. Four rounds of grading had treated the symptom.
+- Fixed at the source:
+  - `scripts/hdr.py` (check, proxy) tone-maps HLG/PQ to SDR (zscale, hable, npl 203).
+  - `listing_edit.py` tone-maps every HDR shot it reads itself.
+  - Every working clip was rebuilt from the camera originals by `edl/make_sources.sh` (proxies, plate blurs, blue skies, the outline).
+  - The outline specs lost their extra desaturating grade.
+  - A tone-mapped sky is darker, so outline.py's sky threshold is now set per spec (`v_min` 150). Without it, dark blotches showed in the parade sky.
+- Grades: natural (contrast 1.02–1.03, highlights held back a little) in all three reels: `build_reel.py` overrides the house LUX grades, and the outline and talking reels follow.
+- New exports:
+  - `exports/2026-12-15_watford-way_reel_v3.mp4` (27.0 s, −14.2 LUFS, −1.4 dBTP)
+  - `exports/2026-12-15_watford-way_outline-reel_v4.mp4` (20.2 s, −14.2 LUFS, −1.6 dBTP)
+  - `exports/2026-12-15_watford-way_talk-reel_v6.mp4` (41.2 s, −14.1 LUFS, −1.9 dBTP)
+- Frames checked across all three: natural skin, blue skies, no blotches, plates blurred. All still held.

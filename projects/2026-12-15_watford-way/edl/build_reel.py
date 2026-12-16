@@ -11,6 +11,10 @@ Run from the project folder; writes edl/reel.json."""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../2026-12-06_72-camberwell-coming-soon/edl"))
 from build_reel import LUX_INT, LUX_EXT  # noqa: E402
+# 16 Dec: not the house LUX grades here. The iPhone shot HDR (now tone-mapped, scripts/hdr.py); on top of that the LUX
+# grades (lower saturation and contrast, lifted blacks) made it pale and washed out (Jake). A natural grade instead:
+LUX_EXT = "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+LUX_INT = "eq=contrast=1.02,curves=all='0/0 0.9/0.87 1/0.97'"
 FPS = 30
 FALL = ("geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'")
 END_DARK = ("geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'"

@@ -6,10 +6,6 @@
  "ref": 1.0,
  "draw_on": 1.5,
  "dim": 0.5,
- "grade": {
-  "saturation": 0.9,
-  "contrast": 0.97
- },
  "sky": {
   "top": [
    74,
@@ -22,7 +18,8 @@
    236
   ],
   "span": 0.3,
-  "clouds": 0.12
+  "clouds": 0.12,
+  "v_min": 150
  },
  "points": [
   [
@@ -118,6 +115,6 @@
    1150
   ]
  ],
- "note": "631-639 Watford Way, Mill Hill (15 Dec 2026 shoot: IMG_3491's first 2 s at half speed, work/IMG_3491_slow_blur.mp4, plates blurred by scripts/blur_plates.py; later in the take the camera pans and the right-hand party wall leaves the frame). Jake, 15 Dec: the sale runs from the corner suit shop to the betting shop; the pharmacy next door is not in it. Left: the corner wall under the hipped roof; round the corner chimney, the two front gables (round the stack on the second gable's right slope), then the main roof's back edge to the chimney stack on the party wall, round the whole stack (sloped top), and down the right edge of the white pier between the betting shop and the pharmacy. Base along the pavement behind the parked cars. Chimneys traced on 4-5x zooms of the reference frame (Jake, 16 Dec: 'the lines around the chimney need work').",
+ "note": "631-639 Watford Way, Mill Hill (15 Dec 2026 shoot: IMG_3491's first 2 s at half speed, work/IMG_3491_slow_blur.mp4, plates blurred by scripts/blur_plates.py; later in the take the camera pans and the right-hand party wall leaves the frame). Jake, 15 Dec: the sale runs from the corner suit shop to the betting shop; the pharmacy next door is not in it. Left: the corner wall under the hipped roof; round the corner chimney, the two front gables (round the stack on the second gable's right slope), then the main roof's back edge to the chimney stack on the party wall, round the whole stack (sloped top), and down the right edge of the white pier between the betting shop and the pharmacy. Base along the pavement behind the parked cars. Chimneys traced on 4-5x zooms of the reference frame (Jake, 16 Dec: 'the lines around the chimney need work'). 16 Dec: no extra grade (the source proxy is tone-mapped from the iPhone's HDR, scripts/hdr.py; the old saturation 0.9 / contrast 0.97 made it paler).",
  "out": "brand/outlines/clips/631-639-watford-way-parade.mp4"
 }

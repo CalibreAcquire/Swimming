@@ -25,7 +25,9 @@ Spec (one per outlined shot; keep it in brand/outlines/ so every future video ca
     "grade": {"saturation": 0.75, "contrast": 0.95},  # optional: tone the footage down (vivid camera colour)
     "sky": {"top": [74, 128, 196], "horizon": [176, 206, 236], "span": 0.3, "clouds": 0.12,
             "erase": [[x0, y0, x1, y1]], "close": 17,     # erase: boxes painted with sky (e.g. an aerial);
-            "dim": false, "fill_above": 0.25},        # the new sky stays blue outside the line (default; true darkens it);
+            "dim": false, "fill_above": 0.25,         # the new sky stays blue outside the line (default; true darkens it);
+            "v_min": 150},                            # v_min: brightness a pixel needs to count as sky (default 170;
+                                                      # lower it for a tone-mapped HDR sky, which comes out darker)
                                                       # fill_above: also key every pale pixel above that row (0-1), for
                                                       # cloud patches the flood fill misses (walking shots)
                                                       # close: px, thin lines across the sky (wires) painted over
@@ -344,7 +346,7 @@ def sky_mask_trees(img, above):
     return cv2.GaussianBlur((m * ramp).astype(np.float32), (0, 0), 1.2)
 
 
-def sky_mask(img, k=4, grad_max=6.0):
+def sky_mask(img, k=4, grad_max=6.0, v_min=170):
     """The sky: bright, colourless, smooth pixels joined to the top edge (flood fill stops at the roofline's
     hard edges, so pale parapets, chimneys and aerials stay). Worked out at 1/k size, feathered, 0-1."""
     h, w = img.shape[:2]
@@ -352,7 +354,7 @@ def sky_mask(img, k=4, grad_max=6.0):
     hsv = cv2.cvtColor(sm, cv2.COLOR_BGR2HSV)
     g = cv2.GaussianBlur(cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.0)
     grad = cv2.magnitude(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1))
-    ok = ((hsv[..., 2] > 170) & (hsv[..., 1] < 45) & (grad < grad_max * 4)).astype(np.uint8)
+    ok = ((hsv[..., 2] > v_min) & (hsv[..., 1] < 45) & (grad < grad_max * 4)).astype(np.uint8)
     n, lab = cv2.connectedComponents(ok, connectivity=4)
     keep = np.unique(lab[0][ok[0] > 0])
     m = np.isin(lab, keep[keep > 0]).astype(np.uint8) * 255
@@ -360,7 +362,7 @@ def sky_mask(img, k=4, grad_max=6.0):
     # the flood stops a pixel or two short of every edge (the gradient is high there): grow it back over
     # pixels that are still sky-coloured, so no grey rim is left round the roofline and chimneys
     # brighter than the sky's own darkest values, so thin poles and aerials (a touch darker) stay
-    floor = np.percentile(hsv[..., 2][m > 0], 5) if (m > 0).any() else 170
+    floor = np.percentile(hsv[..., 2][m > 0], 5) if (m > 0).any() else v_min
     skyish = ((hsv[..., 2] >= floor - 6) & (hsv[..., 1] < 50)).astype(np.uint8) * 255
     for _ in range(2):
         m = cv2.bitwise_or(m, cv2.bitwise_and(cv2.dilate(m, np.ones((3, 3), np.uint8)), skyish))
@@ -498,7 +500,8 @@ def render(spec_path):
         if spec.get("sky"):  # replace an overcast sky (Jake, 6 Dec: "add a blue sky")
             if i == 0:
                 plate = sky_plate(H, W, spec["sky"])
-            m = sky_mask(fr[i]) if not spec["sky"].get("above") else sky_mask_trees(fr[i], spec["sky"]["above"])
+            m = (sky_mask(fr[i], v_min=spec["sky"].get("v_min", 170)) if not spec["sky"].get("above")
+                 else sky_mask_trees(fr[i], spec["sky"]["above"]))  # v_min: lower for a darker (tone-mapped HDR) sky
             if spec["sky"].get("fill_above"):  # also every bright, pale pixel above this row (0-1): patches the
                 hsv = cv2.cvtColor(fr[i], cv2.COLOR_BGR2HSV).astype(np.float32)  # flood fill missed (a gap of
                 hh = fr[i].shape[0]                                              # pale blue between clouds)

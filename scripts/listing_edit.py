@@ -45,6 +45,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import voice  # noqa: E402
+from hdr import tonemap_filter  # noqa: E402  (iPhone HDR/HLG to SDR: without it the footage is pale and washed out)
 import calibre_edit as ce  # noqa: E402
 
 SR = 48000
@@ -110,7 +111,8 @@ def render_shot(edl, i, s, base, tmp, W, H, fps, draft):
     # jump, which reads as jitter (Jake, 4 Nov). At 3x the steps are a third of a pixel, so the push is smooth.
     SS = 3
     n = max(round(dur * fps) - 1, 1)
-    vf = (f"fps={fps},{grade},scale={W * SS}:{H * SS}:force_original_aspect_ratio=increase:flags=bicubic,"
+    tm = tonemap_filter(src)  # HDR (iPhone HLG) sources are tone-mapped to SDR before anything else
+    vf = (f"fps={fps},{tm}{grade},scale={W * SS}:{H * SS}:force_original_aspect_ratio=increase:flags=bicubic,"
           f"crop={W * SS}:{H * SS}:x='(iw-{W * SS})*{fx}':y='(ih-{H * SS})*{fy}',"
           f"zoompan=z='{z0}+({z1}-{z0})*min(on/{n},1)':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}'"
           f":d=1:s={W}x{H}:fps={fps},setsar=1,format=yuv420p")
@@ -150,7 +152,7 @@ def render_fit_shot(edl, i, s, base, tmp, W, H, fps, draft, z0, z1, fx, fy, grad
     dur = s["dur"]
     SS = 3
     n = max(round(dur * fps) - 1, 1)
-    fc = (f"[1:v]fps={fps},{grade},scale={pw * SS}:{ph * SS}:flags=bicubic,"
+    fc = (f"[1:v]fps={fps},{tonemap_filter(src)}{grade},scale={pw * SS}:{ph * SS}:flags=bicubic,"
           f"zoompan=z='{z0}+({z1}-{z0})*min(on/{n},1)':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}'"
           f":d=1:s={pw}x{ph}:fps={fps},format=rgba[v];[2:v]format=gray[m];[v][m]alphamerge[vm];"
           f"[0:v]fps={fps},format=rgba[b];[b][vm]overlay={px}:{py}:shortest=1,setsar=1,format=yuv420p[o]")
