@@ -36,6 +36,7 @@ EDL keys (times in OUTPUT seconds unless noted; paths relative to the EDL):
                 watermark hides while one is showing
   grade         ffmpeg filter for colour (default none: location footage keeps its own colour)
   outro         true (default): Jake's outro for the format, from brand/outros
+  watermark     false: no corner monogram (Jake's personal Instagram, 16 Dec 2026)
 """
 import json, os, shutil, subprocess, sys, tempfile
 
@@ -258,7 +259,7 @@ def render(edl_path, out, draft=False):
             cur = f"bv{k}"
         fc = (bchain + f"[{cur}]subtitles={ass}:fontsdir={ce.FONTS}[s];"
               f"[2:v]scale={wm}:-1,format=rgba,colorchannelmixer=aa=0.6[wm];"
-              f"[s][wm]overlay={W - wm - m}:{m}:enable='eq(0,{hide})'[l0];")
+              f"[s][wm]overlay={W - wm - m}:{m}:enable='{'0' if edl.get('watermark') is False else f'eq(0,{hide})'}'[l0];")
         ins = ["-i", video, "-i", audio, "-i", os.path.join(ce.LOGOS, "monogram-white.png")]
         for k, g in enumerate(logos):
             ins += ["-loop", "1", "-t", f"{total:.3f}", "-i", os.path.join(ce.LOGOS, g["file"])]

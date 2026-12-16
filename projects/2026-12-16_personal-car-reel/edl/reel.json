@@ -1,0 +1,138 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../work/7148.mp4",
+   "in": 0.2,
+   "dur": 1.2,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7148.mp4",
+   "in": 4.4,
+   "dur": 1.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7150.mp4",
+   "in": 3.3,
+   "dur": 1.8,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7151.mp4",
+   "in": 0.9,
+   "dur": 1.6,
+   "move": "push",
+   "focus": [
+    0.35,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7150.mp4",
+   "in": 9.0,
+   "dur": 1.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7151.mp4",
+   "in": 2.6,
+   "dur": 1.8,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7150.mp4",
+   "in": 11.0,
+   "dur": 1.8,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7152_blur.mp4",
+   "in": 2.6,
+   "dur": 2.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7153_blur.mp4",
+   "in": 14.0,
+   "dur": 2.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  },
+  {
+   "file": "../work/7156.mp4",
+   "in": 0.5,
+   "dur": 4.6,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+  }
+ ],
+ "audio": [],
+ "text": [],
+ "music": {
+  "track": 744,
+  "start": 30,
+  "bed": -17,
+  "master": true,
+  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"
+ },
+ "music_led": true,
+ "watermark": false,
+ "outro": false
+}
