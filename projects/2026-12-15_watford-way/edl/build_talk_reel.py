@@ -22,6 +22,10 @@ OUTLINE = "../../../brand/outlines/clips/631-639-watford-way-parade.mp4"
 shots, audio, text = [], [], []
 t = 0.0
 CAP_Y = 0.70
+# the rear yard under a white sky came out washed out with the house exterior grade (Jake, 16 Dec: "It looks a bit
+# washed out"): more contrast and colour, highlights pulled down, plus the fall-off under the captions
+REAR = ("eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,"
+        "curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9'," + M.FALL)
 
 
 def shot(file, src_in, dur, grade=M.LUX_INT, move="push", **kw):
@@ -52,7 +56,7 @@ text += [dict(M.N, **{"from": t1 + 0.1, "to": t - 0.1, "y": 0.72, "fade": 0.5, "
 d = speech("IMG_3597.mov", 2.0, 12.2, [(2.0, "Tell me about the commercial"), (3.55, "Now the commercial,"),
                                        (4.24, "we've got three of the units"), (5.78, "that are occupied by a clothing store,"),
                                        (9.55, "barbers,"), (10.5, "and then the bookmakers at the end")])
-shot("../work/rear-talk-q-sky.mp4", 0.0, 1.55, M.LUX_EXT, move="none")  # Jake and Lee in the rear yard (plates blurred, blue sky)
+shot("../work/rear-talk-q-sky.mp4", 0.0, 1.55, REAR, move="none")  # Jake and Lee in the rear yard (plates blurred, blue sky)
 shot(OUTLINE, 0.0, 4.0, M.LUX_EXT + "," + M.FALL, move="none")         # "Now the commercial…" over the whole parade
 shot(R(3507), 0.5, 2.0)                                                # walking into the suit shop
 shot(R(3582), 1.0, 0.95)                                               # the barber
@@ -72,11 +76,11 @@ d = speech("IMG_3597.mov", 37.66, 55.53, [
     (42.55, "of the commercial shop,"), (44.3, "and then add a brand new unit here as well"),
     (46.6, "Exactly, planning for two more units"), (47.81, "And potential to add residential"),
     (51.4, "in the loft, potentially?"), (52.87, "Yeah, it appears so,"), (54.23, "there's a precedent surrounding")])
-shot(RT, 0.06, 3.34, M.LUX_EXT, move="none")
-shot("../work/rear-sky-long.mp4", 0.3, 3.2, M.LUX_EXT + "," + M.FALL)  # the rear and its extension
-shot(RT, 6.6, 3.6, M.LUX_EXT)
-shot(RT, 10.2, 4.1, M.LUX_EXT, zoom=1.12, focus=[0.5, 0.3])            # the loft question: in on the roofline
-shot(RT, 14.3, d - 3.34 - 3.2 - 3.6 - 4.1, M.LUX_EXT, move="none")
+shot(RT, 0.06, 3.34, REAR, move="none")
+shot("../work/rear-sky-long.mp4", 0.3, 3.2, REAR)  # the rear and its extension
+shot(RT, 6.6, 3.6, REAR)
+shot(RT, 10.2, 4.1, REAR, zoom=1.12, focus=[0.5, 0.3])            # the loft question: in on the roofline
+shot(RT, 14.3, d - 3.34 - 3.2 - 3.6 - 4.1, REAR, move="none")
 # ---- 6. close: the outline held, CTA to the last frame
 close = t
 shot("../work/end_outline.png", 0.0, 3.6, M.LUX_EXT + "," + M.END_DARK, focus=[0.9, 0.4])

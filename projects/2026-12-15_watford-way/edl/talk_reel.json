@@ -21,7 +21,7 @@
    "in": 0.0,
    "dur": 1.55,
    "move": "none",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../../../brand/outlines/clips/631-639-watford-way-parade.mp4",
@@ -88,28 +88,28 @@
    "in": 0.06,
    "dur": 3.34,
    "move": "none",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-sky-long.mp4",
    "in": 0.3,
    "dur": 3.2,
    "move": "push",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-talk-p-sky.mp4",
    "in": 6.6,
    "dur": 3.6,
    "move": "push",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-talk-p-sky.mp4",
    "in": 10.2,
    "dur": 4.1,
    "move": "push",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'",
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'",
    "zoom": 1.12,
    "focus": [
     0.5,
@@ -121,7 +121,7 @@
    "in": 14.3,
    "dur": 3.63,
    "move": "none",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/end_outline.png",

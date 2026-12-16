@@ -71,3 +71,4 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
   - The outline, walking into the suit shop and a flat, the rear extension, the close.
 - Re-transcribed render: every word present, nothing clipped ("Now" checked on the raw). −14.1 LUFS, −1.9 dBTP.
 - Asked Jake for an opening line, a flats line over the walk-in, a closing CTA and a street-to-flat walk-in clip (see the hand-back).
+- v3 (16 Dec, Jake: "It looks a bit washed out" on the rear yard): the rear-yard shots get a richer grade (REAR: more contrast and colour, highlights pulled down, fall-off under the captions). `exports/2026-12-15_watford-way_talk-reel_v3.mp4`, 41.2 s, −14.1 LUFS, −1.9 dBTP.
