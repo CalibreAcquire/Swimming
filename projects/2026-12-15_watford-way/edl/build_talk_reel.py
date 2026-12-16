@@ -22,15 +22,14 @@ OUTLINE = "../../../brand/outlines/clips/631-639-watford-way-parade.mp4"
 shots, audio, text = [], [], []
 t = 0.0
 CAP_Y = 0.70
-# the rear yard under a white sky came out washed out with the house exterior grade (Jake, 16 Dec: "It looks a bit
-# washed out"): more contrast and colour, highlights pulled down, plus the fall-off under the captions
-# v4 (Jake: "It still looks washed out - we look very pale, did you update the whole video?"): every shot now,
-# indoors too (the house LUX grades lower saturation and contrast and lift the blacks: skin goes pale)
-RICH_X = ("eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,"
-          "curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9'")
-REAR = RICH_X + "," + M.FALL
-RICH_I = ("eq=saturation=1.0:contrast=1.06,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,"
-          "curves=all='0/0 0.3/0.27 0.6/0.56 0.85/0.8 1/0.95'," + M.FALL)
+# Grade history (16 Dec): the house LUX grades looked washed out and pale (Jake: "It looks a bit washed out",
+# "we look very pale"); v3/v4's richer grade was too much ("It looks too heavily edited"). v5: close to the camera's
+# own colour, a touch of contrast, highlights held back a little, and a light fall-off under the captions.
+LIGHT_FALL = "geq=lum='lum(X,Y)*(1-0.35*pow(max(0,(Y/H-0.55)/0.45),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+NAT_X = "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
+REAR = NAT_X + "," + LIGHT_FALL                                       # outdoors
+RICH_X = NAT_X                                                        # base under the closing darkening
+RICH_I = "eq=contrast=1.02,curves=all='0/0 0.9/0.87 1/0.97'," + LIGHT_FALL  # indoors
 
 
 def shot(file, src_in, dur, grade=None, move="push", **kw):
