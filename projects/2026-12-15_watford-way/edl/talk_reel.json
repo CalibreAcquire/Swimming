@@ -3,18 +3,18 @@
  "fps": 30,
  "shots": [
   {
-   "file": "../raw/IMG_3589.MOV",
-   "in": 9.8,
+   "file": "../work/walk-up-sky.mp4",
+   "in": 0.3,
    "dur": 1.0,
    "move": "push",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
-   "file": "../work/IMG_3590_blur.mp4",
+   "file": "../work/corner-sky.mp4",
    "in": 0.05,
    "dur": 1.7,
    "move": "push",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-talk-q-sky.mp4",
@@ -28,28 +28,28 @@
    "in": 0.0,
    "dur": 4.0,
    "move": "none",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3507.MOV",
    "in": 0.5,
    "dur": 2.0,
    "move": "push",
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.0:contrast=1.06,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0 0.3/0.27 0.6/0.56 0.85/0.8 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3582.MOV",
    "in": 1.0,
    "dur": 0.95,
    "move": "push",
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.0:contrast=1.06,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0 0.3/0.27 0.6/0.56 0.85/0.8 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/front-sky_blur.mp4",
    "in": 2.4,
    "dur": 1.7,
    "move": "push",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'",
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'",
    "focus": [
     0.8,
     0.5
@@ -60,28 +60,28 @@
    "in": 0.3,
    "dur": 2.0,
    "move": "push",
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.0:contrast=1.06,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0 0.3/0.27 0.6/0.56 0.85/0.8 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3530.MOV",
    "in": 1.0,
    "dur": 1.6,
    "move": "push",
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.0:contrast=1.06,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0 0.3/0.27 0.6/0.56 0.85/0.8 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3535.MOV",
    "in": 0.2,
    "dur": 1.6,
    "move": "push",
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.0:contrast=1.06,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0 0.3/0.27 0.6/0.56 0.85/0.8 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3553.MOV",
    "in": 1.0,
    "dur": 1.6,
    "move": "push",
-   "grade": "eq=saturation=0.72:contrast=0.92:gamma=1.03,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96'"
+   "grade": "eq=saturation=1.0:contrast=1.06,colorbalance=rs=0.015:bs=-0.01:rm=-0.02:bm=0.035:bh=0.01,curves=all='0/0 0.3/0.27 0.6/0.56 0.85/0.8 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/rear-talk-p-sky.mp4",
@@ -91,7 +91,7 @@
    "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
-   "file": "../work/rear-sky-long.mp4",
+   "file": "../work/rear_blur_long.mp4",
    "in": 0.3,
    "dur": 3.2,
    "move": "push",
@@ -128,7 +128,7 @@
    "in": 0.0,
    "dur": 3.6,
    "move": "push",
-   "grade": "eq=saturation=0.8:contrast=0.93:gamma=1.02,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0.035 0.25/0.25 0.75/0.74 1/0.96',geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'",
+   "grade": "eq=saturation=1.05:contrast=1.1,colorbalance=rs=0.015:bs=-0.01:rh=0.02:gh=0.005:bh=-0.02,curves=all='0/0 0.3/0.24 0.6/0.48 0.85/0.72 1/0.9',geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'",
    "focus": [
     0.9,
     0.4
