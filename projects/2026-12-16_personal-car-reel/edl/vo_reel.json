@@ -306,7 +306,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Heading"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Heading"
   },
   {
    "from": 0.7,
@@ -314,7 +314,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}to"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}to"
   },
   {
    "from": 0.98,
@@ -322,7 +322,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Mill"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Mill"
   },
   {
    "from": 1.42,
@@ -330,7 +330,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Hill"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Hill"
   },
   {
    "from": 1.58,
@@ -338,7 +338,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}this"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}this"
   },
   {
    "from": 1.78,
@@ -346,7 +346,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}morning"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}morning"
   },
   {
    "from": 2.06,
@@ -354,7 +354,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}to"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}to"
   },
   {
    "from": 2.34,
@@ -362,7 +362,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}film"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}film"
   },
   {
    "from": 2.68,
@@ -370,7 +370,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}a"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}a"
   },
   {
    "from": 2.76,
@@ -378,7 +378,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}new"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}new"
   },
   {
    "from": 2.86,
@@ -386,7 +386,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}instruction"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}instruction"
   },
   {
    "from": 5.65,
@@ -394,7 +394,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}a"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}a"
   },
   {
    "from": 5.83,
@@ -402,7 +402,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}freehold"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}freehold"
   },
   {
    "from": 6.15,
@@ -410,7 +410,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}parade"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}parade"
   },
   {
    "from": 6.53,
@@ -418,7 +418,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}on"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}on"
   },
   {
    "from": 6.89,
@@ -426,7 +426,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Watford"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Watford"
   },
   {
    "from": 7.31,
@@ -434,7 +434,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Way"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Way"
   },
   {
    "from": 7.67,
@@ -442,7 +442,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}five"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}five"
   },
   {
    "from": 7.97,
@@ -450,7 +450,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}shops"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}shops"
   },
   {
    "from": 8.25,
@@ -458,7 +458,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}with"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}with"
   },
   {
    "from": 8.59,
@@ -466,7 +466,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}eight"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}eight"
   },
   {
    "from": 8.87,
@@ -474,7 +474,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}flats"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}flats"
   },
   {
    "from": 9.09,
@@ -482,7 +482,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}above"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}above"
   },
   {
    "from": 9.97,
@@ -490,7 +490,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}The"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}The"
   },
   {
    "from": 10.14,
@@ -498,7 +498,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}owners"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}owners"
   },
   {
    "from": 10.31,
@@ -506,7 +506,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}bought"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}bought"
   },
   {
    "from": 10.53,
@@ -514,7 +514,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 10.67,
@@ -522,7 +522,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}first"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}first"
   },
   {
    "from": 10.91,
@@ -530,7 +530,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}shop"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}shop"
   },
   {
    "from": 11.13,
@@ -538,7 +538,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}in"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}in"
   },
   {
    "from": 11.27,
@@ -546,7 +546,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}1977"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}1977"
   },
   {
    "from": 12.9,
@@ -554,7 +554,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Now"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Now"
   },
   {
    "from": 13.14,
@@ -562,7 +562,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 13.24,
@@ -570,7 +570,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}betting"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}betting"
   },
   {
    "from": 13.42,
@@ -578,7 +578,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}shop"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}shop"
   },
   {
    "from": 14.17,
@@ -586,7 +586,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}and"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}and"
   },
   {
    "from": 14.37,
@@ -594,7 +594,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}over"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}over"
   },
   {
    "from": 14.49,
@@ -602,7 +602,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 14.59,
@@ -610,7 +610,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}years"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}years"
   },
   {
    "from": 14.81,
@@ -618,7 +618,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}they"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}they"
   },
   {
    "from": 14.99,
@@ -626,7 +626,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}bought"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}bought"
   },
   {
    "from": 15.13,
@@ -634,7 +634,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 15.29,
@@ -642,7 +642,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}neighbouring"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}neighbouring"
   },
   {
    "from": 15.67,
@@ -650,7 +650,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}units"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}units"
   },
   {
    "from": 15.89,
@@ -658,7 +658,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}all"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}all"
   },
   {
    "from": 16.35,
@@ -666,7 +666,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 16.45,
@@ -674,7 +674,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}way"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}way"
   },
   {
    "from": 16.57,
@@ -682,7 +682,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}along"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}along"
   },
   {
    "from": 16.71,
@@ -690,7 +690,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}to"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}to"
   },
   {
    "from": 16.93,
@@ -698,7 +698,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 17.01,
@@ -706,7 +706,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}corner"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}corner"
   },
   {
    "from": 17.97,
@@ -714,7 +714,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}six"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}six"
   },
   {
    "from": 18.23,
@@ -722,7 +722,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}one"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}one"
   },
   {
    "from": 18.43,
@@ -730,7 +730,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}bed"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}bed"
   },
   {
    "from": 18.59,
@@ -738,7 +738,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}flats"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}flats"
   },
   {
    "from": 18.87,
@@ -746,7 +746,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}and"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}and"
   },
   {
    "from": 19.23,
@@ -754,7 +754,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}two"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}two"
   },
   {
    "from": 19.39,
@@ -762,7 +762,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}four"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}four"
   },
   {
    "from": 19.67,
@@ -770,7 +770,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}beds"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}beds"
   },
   {
    "from": 20.44,
@@ -778,7 +778,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}all"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}all"
   },
   {
    "from": 20.66,
@@ -786,7 +786,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}let"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}let"
   },
   {
    "from": 20.82,
@@ -794,7 +794,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}to"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}to"
   },
   {
    "from": 20.98,
@@ -802,7 +802,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}long-standing"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}long-standing"
   },
   {
    "from": 21.54,
@@ -810,7 +810,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}tenants"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}tenants"
   },
   {
    "from": 22.52,
@@ -818,7 +818,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}a"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}a"
   },
   {
    "from": 22.62,
@@ -826,7 +826,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}freehold"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}freehold"
   },
   {
    "from": 22.88,
@@ -834,7 +834,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}investment"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}investment"
   },
   {
    "from": 23.16,
@@ -842,7 +842,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}with"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}with"
   },
   {
    "from": 23.6,
@@ -850,7 +850,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}parking"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}parking"
   },
   {
    "from": 23.92,
@@ -858,7 +858,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}at"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}at"
   },
   {
    "from": 24.12,
@@ -866,7 +866,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 24.16,
@@ -874,7 +874,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}back"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}back"
   },
   {
    "from": 24.83,
@@ -882,7 +882,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Planning"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Planning"
   },
   {
    "from": 25.15,
@@ -890,7 +890,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}consent"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}consent"
   },
   {
    "from": 25.41,
@@ -898,7 +898,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}for"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}for"
   },
   {
    "from": 25.67,
@@ -906,7 +906,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}two"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}two"
   },
   {
    "from": 25.81,
@@ -914,7 +914,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}residential"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}residential"
   },
   {
    "from": 26.17,
@@ -922,7 +922,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}flats"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}flats"
   },
   {
    "from": 26.59,
@@ -930,7 +930,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}at"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}at"
   },
   {
    "from": 26.81,
@@ -938,7 +938,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 26.83,
@@ -946,7 +946,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}rear"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}rear"
   },
   {
    "from": 27.35,
@@ -954,7 +954,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Scope"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Scope"
   },
   {
    "from": 27.79,
@@ -962,7 +962,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}for"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}for"
   },
   {
    "from": 27.87,
@@ -970,7 +970,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}more"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}more"
   },
   {
    "from": 28.07,
@@ -978,7 +978,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}in"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}in"
   },
   {
    "from": 28.23,
@@ -986,7 +986,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 28.35,
@@ -994,7 +994,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}loft"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}loft"
   },
   {
    "from": 28.69,
@@ -1002,7 +1002,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Subject"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Subject"
   },
   {
    "from": 28.99,
@@ -1010,7 +1010,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}to"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}to"
   },
   {
    "from": 29.09,
@@ -1018,7 +1018,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}planning"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}planning"
   },
   {
    "from": 30.12,
@@ -1026,7 +1026,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}It's"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}It's"
   },
   {
    "from": 30.34,
@@ -1034,7 +1034,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}available"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}available"
   },
   {
    "from": 30.52,
@@ -1042,7 +1042,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}before"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}before"
   },
   {
    "from": 30.9,
@@ -1050,7 +1050,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}its"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}its"
   },
   {
    "from": 31.12,
@@ -1058,7 +1058,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}full"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}full"
   },
   {
    "from": 31.26,
@@ -1066,7 +1066,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}public"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}public"
   },
   {
    "from": 31.52,
@@ -1074,7 +1074,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}launch"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}launch"
   },
   {
    "from": 32.04,
@@ -1082,7 +1082,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}Comment"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}Comment"
   },
   {
    "from": 32.38,
@@ -1090,7 +1090,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}MILLHILL"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}MILLHILL"
   },
   {
    "from": 32.72,
@@ -1098,7 +1098,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}and"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}and"
   },
   {
    "from": 32.98,
@@ -1106,7 +1106,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}I'll"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}I'll"
   },
   {
    "from": 33.12,
@@ -1114,7 +1114,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}send"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}send"
   },
   {
    "from": 33.26,
@@ -1122,7 +1122,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}you"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}you"
   },
   {
    "from": 33.38,
@@ -1130,7 +1130,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}the"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}the"
   },
   {
    "from": 33.48,
@@ -1138,7 +1138,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}full"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}full"
   },
   {
    "from": 33.6,
@@ -1146,7 +1146,7 @@
    "y": 0.66,
    "fade": 0.04,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}details"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}details"
   },
   {
    "from": 34.37,
@@ -1154,7 +1154,7 @@
    "y": 0.66,
    "fade": 0.3,
    "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs160}MILLHILL"
+   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}MILLHILL"
   }
  ],
  "music": {

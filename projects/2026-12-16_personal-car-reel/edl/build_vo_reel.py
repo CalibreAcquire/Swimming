@@ -14,7 +14,7 @@ END_DARK = ("eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',"
             "geq=lum='lum(X,Y)*(1-0.6*min(1,T/0.8)*min(1,max(0,(Y/H-0.5)/0.2)))':cb='cb(X,Y)':cr='cr(X,Y)'")
 # Jake, 17 Dec: style B, white Cormorant Garamond SemiBold italic, large, soft shadow ("I don't like the font or style"
 # of the Montserrat SemiBold version)
-CAP = r"{\fnCormorant Garamond SemiBold\i1\fs160}"  # with listing_edit's soft halo under it: legible over bright windows
+CAP = r"{\fnCormorant Garamond SemiBold\i1\fs118\fsp-2}"  # Jake, 17 Dec: "Smaller writing and text characters closer together" (was fs160, spacing 0)  # with listing_edit's soft halo under it: legible over bright windows
 words = [w for s in json.load(open("transcript/vo_phrases.json"))["segments"] for w in s["words"]]
 FIX = {"Yiannis": "The|owners", "brought": "bought", "led": "let", "come": "Comment"}  # whisper slips (checked by ear/large-v3)
 DROP = {"at"}  # "come at" = "Comment"
