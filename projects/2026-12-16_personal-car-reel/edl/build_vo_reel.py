@@ -12,6 +12,9 @@ LIGHT_FALL = "geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,
 NAT = "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'," + LIGHT_FALL
 END_DARK = ("eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',"
             "geq=lum='lum(X,Y)*(1-0.6*min(1,T/0.8)*min(1,max(0,(Y/H-0.5)/0.2)))':cb='cb(X,Y)':cr='cr(X,Y)'")
+# Jake, 17 Dec: style B, white Cormorant Garamond SemiBold italic, large, soft shadow ("I don't like the font or style"
+# of the Montserrat SemiBold version)
+CAP = r"{\fnCormorant Garamond SemiBold\i1\fs160}"  # with listing_edit's soft halo under it: legible over bright windows
 words = [w for s in json.load(open("transcript/vo_phrases.json"))["segments"] for w in s["words"]]
 FIX = {"Yiannis": "The|owners", "brought": "bought", "led": "let", "come": "Comment"}  # whisper slips (checked by ear/large-v3)
 DROP = {"at"}  # "come at" = "Comment"
@@ -44,7 +47,7 @@ for a, b, at in PIECES:
         nxt = ws[k + 1][1] if k + 1 < len(ws) else None
         end = nxt if nxt is not None and nxt - e < 0.4 else e + 0.15
         text.append({"from": round(at + s - a, 2), "to": round(at + min(end, b) - a, 2), "y": 0.66, "fade": 0.04,
-                     "halo": False, "shadow": 3, "text": r"{\fnMontserrat SemiBold\fs92}" + t})
+                     "halo": True, "text": CAP + t})
 R = lambda n: WW + f"raw/IMG_{n}.MOV"  # noqa: E731
 W = lambda f: WW + "work/" + f  # noqa: E731
 shots = [  # (file, in, dur, extra) -- back to back from 0
@@ -67,7 +70,8 @@ shots = [  # (file, in, dur, extra) -- back to back from 0
     (W("rear-talk-p-sky.mp4"), 8.6, 1.3, {"move": "none"}),  # "…at the rear"
     (W("rear-talk-p-sky.mp4"), 10.4, 1.3, {"zoom": 1.12, "focus": [0.5, 0.3]}),  # "scope for more in the loft"
     (W("front-sky_blur.mp4"), 0.4, 1.55, {"zoom": 1.15, "focus": [0.5, 0.15]}),  # "subject to planning": the roof
-    (W("C0623_walkin.mp4"), 0.3, 1.8, {}),                   # "It's available before its full public launch"
+    (W("C0623_walkin.mp4"), 0.3, 1.8, {"grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',"
+     "geq=lum='lum(X,Y)*(1-0.5*exp(-((Y/H-0.665)/0.05)*((Y/H-0.665)/0.05)))':cb='cb(X,Y)':cr='cr(X,Y)'"}),  # bright windows: soft dark band behind the word                   # "It's available before its full public launch"
     (W("end_outline.png"), 0.0, 5.0, {"focus": [0.9, 0.4], "grade": END_DARK}),  # "Comment MILLHILL…" held
 ]
 out = []
@@ -76,8 +80,15 @@ for f, a, d, kw in shots:
     s.update(kw)
     out.append(s)
 total = round(sum(s["dur"] for s in out), 2)
-text.append({"from": round(text[-1]["to"] + 0.3, 2), "to": total + 1.0, "y": 0.66, "fade": 0.3, "halo": False,
-             "shadow": 3, "text": r"{\fnMontserrat SemiBold\fs92}MILLHILL"})  # the keyword held to the last frame
+text.append({"from": round(text[-1]["to"] + 0.3, 2), "to": total + 1.0, "y": 0.66, "fade": 0.3, "halo": True,
+             "text": CAP + "MILLHILL"})  # the keyword held to the last frame
+st = 0.0
+bands = []
+for sh in out:  # shot over bright shop windows: a soft dark band behind the caption
+    if sh["file"].endswith("C0623_walkin.mp4"):
+        bands.append({"from": round(st, 2), "to": round(st + sh["dur"], 2), "y": 0.66, "height": 0.12, "strength": 0.55,
+                      "fade": 0.05})
+    st += sh["dur"]
 edl = {"format": "9x16", "fps": 30, "shots": out, "audio": audio, "text": text,
        "music": {"track": 744, "start": 30, "bed": -27}, "watermark": False, "outro": False}
 if __name__ == "__main__":

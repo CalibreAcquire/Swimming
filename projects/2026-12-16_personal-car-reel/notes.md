@@ -68,3 +68,5 @@ Jake: "I want one for my personal instagram too, use the clips of me getting int
   - The render was re-transcribed: every line is whole. The loft line reads as "and the lot" with the music under it; the raw reads "in the loft" cleanly.
   - −14.1 LUFS, −1.7 dBTP.
 - `exports/2026-12-17_personal-watford-way_reel_v1.mp4`: 36.9 s. Held with the Watford Way reels until the property goes public.
+- v2 (17 Dec, Jake: "I don't like the font or style"; picked B of four options): one-word captions in white Cormorant Garamond SemiBold italic 160 px with the soft halo; soft dark band behind the words on Kim's shop-window shot. `exports/2026-12-17_personal-watford-way_reel_v2.mp4`, 36.9 s, −14.1 LUFS, −1.7 dBTP.
+- Found: commas inside a geq expression in a shot grade (pow(a,b), max(a,b)) silently stop it working in listing_edit; LIGHT_FALL in this reel had no effect. Write geq without commas.
