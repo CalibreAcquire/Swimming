@@ -6,7 +6,7 @@ shots from that project's work/ (plates blurred, blue skies, tone-mapped) and ra
 No Calibre watermark or outro (personal account). Held with the Watford Way reels until the property goes public.
 Run from the project folder; writes edl/vo_reel.json."""
 import json
-VO = "../raw/vo/Co-op 6.m4a"
+VO = "../raw/vo/Co-op 10.m4a"  # Jake's re-record, 17 Dec ("I wasn't happy with the voiceover quality"); Co-op 7 was silent
 WW = "../../2026-12-15_watford-way/"
 LIGHT_FALL = "geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
 NAT = "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'," + LIGHT_FALL
@@ -15,12 +15,13 @@ END_DARK = ("eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',"
 # Jake, 17 Dec: style B, white Cormorant Garamond SemiBold italic, large, soft shadow ("I don't like the font or style"
 # of the Montserrat SemiBold version)
 CAP = r"{\fnCormorant Garamond SemiBold\i1\fs118\fsp-2}"  # Jake, 17 Dec: "Smaller writing and text characters closer together" (was fs160, spacing 0)  # with listing_edit's soft halo under it: legible over bright windows
-words = [w for s in json.load(open("transcript/vo_phrases.json"))["segments"] for w in s["words"]]
-FIX = {"Yiannis": "The|owners", "brought": "bought", "led": "let", "come": "Comment"}  # whisper slips (checked by ear/large-v3)
+words = [w for s in json.load(open("transcript/vo10_phrases.json"))["segments"] for w in s["words"]]
+FIX = {"Yiannis": "The|owners", "brought": "bought", "led": "let", "come": "Comment", "neighboring": "neighbouring",
+       "comment": "Comment"}  # whisper slips (checked by ear/large-v3)
 DROP = {"at"}  # "come at" = "Comment"
-PIECES = [  # (VO source a, b, output at): pauses tightened
-    (10.22, 13.25, 0.35), (13.9, 17.8, 5.6), (19.7, 22.4, 9.9), (22.6, 27.2, 12.85),  # 1977 runs to 22.3 s (21.75 clipped it to "1970")
-    (28.75, 32.8, 17.9), (37.22, 44.3, 22.45), (53.45, 57.6, 30.05)]
+PIECES = [  # (VO source a, b, output at): cut in the pauses (energy, 10 ms), pauses tightened; same output layout as v1-v3
+    (11.55, 14.9, 0.35), (15.0, 19.3, 5.6), (19.6, 22.3, 10.05),  # 1977 sounds to about 22.3 s
+    (22.35, 26.95, 12.85), (29.35, 33.5, 17.9), (35.8, 43.3, 22.45), (47.6, 51.6, 30.15)]
 audio, text = [], []
 for a, b, at in PIECES:
     audio.append({"file": VO, "a": a, "b": b, "at": at})
@@ -31,7 +32,7 @@ for a, b, at in PIECES:
         t = w["w"].strip().strip(".,?!").replace(" -", "-")
         if t in DROP and ws and ws[-1][0] == "Comment":
             continue
-        if t == "Hill" and ws and ws[-1][0] == "Mill" and a > 50:  # the keyword
+        if t == "Hill" and ws and ws[-1][0] == "Mill" and a > 45:  # the keyword
             ws[-1] = ("MILLHILL", ws[-1][1], w["e"])
             continue
         if t.startswith("-") and ws:  # "long -standing"
