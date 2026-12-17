@@ -44,3 +44,8 @@ Jake: "I want one for my personal instagram too, use the clips of me getting int
 - Jake: "I still put my hand on the door handle twice". In v2 the wide shot ended as his hand reached the handle, the close showed it again, and the wide picked up with his hand still on it.
 - Now his hand goes to the handle once, in the close shot (7151 0.95–1.75 s). The wide shot picks up as the door swings open and he steps in (7150 10.6–12.5 s). The close shot then has him seated as the door swings shut (7151 4.8–5.7 s); the clip where he reaches into the door again (3.5–4.6 s) is out.
 - `exports/2026-12-16_personal-car_reel_v3.mp4`: 15.0 s, −14.1 LUFS, −1.2 dBTP.
+
+## Voiceover version (17 Dec)
+- Script: publish/voiceover_script.md (Jake liked it; the history and investment lines are his, in the same tone).
+- Captions: one word at a time as he speaks (Jake, 17 Dec), not sentences.
+- His recording: "Co-op 6.m4a" in the Drive inbox (1Rw3y15FefEGxYaIztiX4mpAqPSMcmpPh), private. Waiting for link sharing.
