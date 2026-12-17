@@ -1,0 +1,1274 @@
+{
+ "format": "9x16",
+ "fps": 30,
+ "shots": [
+  {
+   "file": "../work/7148.mp4",
+   "in": 4.5,
+   "dur": 1.6,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/7151.mp4",
+   "in": 0.95,
+   "dur": 0.8,
+   "move": "push",
+   "focus": [
+    0.35,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/7150.mp4",
+   "in": 10.6,
+   "dur": 1.9,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/7151.mp4",
+   "in": 4.8,
+   "dur": 0.9,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/7152_blur.mp4",
+   "in": 2.6,
+   "dur": 1.4,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../work/7156.mp4",
+   "in": 0.5,
+   "dur": 1.07,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../../brand/outlines/clips/631-639-watford-way-parade.mp4",
+   "in": 0.0,
+   "dur": 3.0,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/front-sky_blur.mp4",
+   "in": 2.0,
+   "dur": 3.15,
+   "move": "push",
+   "focus": [
+    0.9,
+    0.45
+   ],
+   "zoom": 1.2,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/walk-up-sky.mp4",
+   "in": 0.0,
+   "dur": 1.6,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/corner-sky.mp4",
+   "in": 0.05,
+   "dur": 1.75,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/raw/IMG_3524.MOV",
+   "in": 0.3,
+   "dur": 1.5,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/raw/IMG_3530.MOV",
+   "in": 1.0,
+   "dur": 1.3,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/raw/IMG_3535.MOV",
+   "in": 0.2,
+   "dur": 1.2,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/raw/IMG_3503.MOV",
+   "in": 1.0,
+   "dur": 1.25,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/rear_blur_long.mp4",
+   "in": 0.3,
+   "dur": 1.95,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/rear-talk-kim-sky.mp4",
+   "in": 6.4,
+   "dur": 1.6,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/rear-talk-p-sky.mp4",
+   "in": 8.6,
+   "dur": 1.3,
+   "move": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/rear-talk-p-sky.mp4",
+   "in": 10.4,
+   "dur": 1.3,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "zoom": 1.12,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/front-sky_blur.mp4",
+   "in": 0.4,
+   "dur": 1.55,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.15
+   ],
+   "zoom": 1.15,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/C0623_walkin.mp4",
+   "in": 0.3,
+   "dur": 1.8,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  },
+  {
+   "file": "../../2026-12-15_watford-way/work/end_outline.png",
+   "in": 0.0,
+   "dur": 5.0,
+   "move": "push",
+   "focus": [
+    0.9,
+    0.4
+   ],
+   "zoom": 1.0,
+   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.6*min(1,T/0.8)*min(1,max(0,(Y/H-0.5)/0.2)))':cb='cb(X,Y)':cr='cr(X,Y)'"
+  }
+ ],
+ "audio": [
+  {
+   "file": "../raw/vo/Co-op 6.m4a",
+   "a": 10.22,
+   "b": 13.25,
+   "at": 0.35
+  },
+  {
+   "file": "../raw/vo/Co-op 6.m4a",
+   "a": 13.9,
+   "b": 17.8,
+   "at": 5.6
+  },
+  {
+   "file": "../raw/vo/Co-op 6.m4a",
+   "a": 19.7,
+   "b": 22.4,
+   "at": 9.9
+  },
+  {
+   "file": "../raw/vo/Co-op 6.m4a",
+   "a": 22.6,
+   "b": 27.2,
+   "at": 12.85
+  },
+  {
+   "file": "../raw/vo/Co-op 6.m4a",
+   "a": 28.75,
+   "b": 32.8,
+   "at": 17.9
+  },
+  {
+   "file": "../raw/vo/Co-op 6.m4a",
+   "a": 37.22,
+   "b": 44.3,
+   "at": 22.45
+  },
+  {
+   "file": "../raw/vo/Co-op 6.m4a",
+   "a": 53.45,
+   "b": 57.6,
+   "at": 30.05
+  }
+ ],
+ "text": [
+  {
+   "from": 0.4,
+   "to": 0.7,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Heading"
+  },
+  {
+   "from": 0.7,
+   "to": 0.98,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}to"
+  },
+  {
+   "from": 0.98,
+   "to": 1.42,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Mill"
+  },
+  {
+   "from": 1.42,
+   "to": 1.58,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Hill"
+  },
+  {
+   "from": 1.58,
+   "to": 1.78,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}this"
+  },
+  {
+   "from": 1.78,
+   "to": 2.06,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}morning"
+  },
+  {
+   "from": 2.06,
+   "to": 2.34,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}to"
+  },
+  {
+   "from": 2.34,
+   "to": 2.68,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}film"
+  },
+  {
+   "from": 2.68,
+   "to": 2.76,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}a"
+  },
+  {
+   "from": 2.76,
+   "to": 2.86,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}new"
+  },
+  {
+   "from": 2.86,
+   "to": 3.31,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}instruction"
+  },
+  {
+   "from": 5.65,
+   "to": 5.83,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}a"
+  },
+  {
+   "from": 5.83,
+   "to": 6.15,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}freehold"
+  },
+  {
+   "from": 6.15,
+   "to": 6.53,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}parade"
+  },
+  {
+   "from": 6.53,
+   "to": 6.89,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}on"
+  },
+  {
+   "from": 6.89,
+   "to": 7.31,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Watford"
+  },
+  {
+   "from": 7.31,
+   "to": 7.67,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Way"
+  },
+  {
+   "from": 7.67,
+   "to": 7.97,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}five"
+  },
+  {
+   "from": 7.97,
+   "to": 8.25,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}shops"
+  },
+  {
+   "from": 8.25,
+   "to": 8.59,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}with"
+  },
+  {
+   "from": 8.59,
+   "to": 8.87,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}eight"
+  },
+  {
+   "from": 8.87,
+   "to": 9.09,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}flats"
+  },
+  {
+   "from": 9.09,
+   "to": 9.5,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}above"
+  },
+  {
+   "from": 9.97,
+   "to": 10.14,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}The"
+  },
+  {
+   "from": 10.14,
+   "to": 10.31,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}owners"
+  },
+  {
+   "from": 10.31,
+   "to": 10.53,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}bought"
+  },
+  {
+   "from": 10.53,
+   "to": 10.67,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 10.67,
+   "to": 10.91,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}first"
+  },
+  {
+   "from": 10.91,
+   "to": 11.13,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}shop"
+  },
+  {
+   "from": 11.13,
+   "to": 11.27,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}in"
+  },
+  {
+   "from": 11.27,
+   "to": 11.9,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}1977"
+  },
+  {
+   "from": 12.9,
+   "to": 13.14,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Now"
+  },
+  {
+   "from": 13.14,
+   "to": 13.24,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 13.24,
+   "to": 13.42,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}betting"
+  },
+  {
+   "from": 13.42,
+   "to": 13.77,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}shop"
+  },
+  {
+   "from": 14.17,
+   "to": 14.37,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}and"
+  },
+  {
+   "from": 14.37,
+   "to": 14.49,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}over"
+  },
+  {
+   "from": 14.49,
+   "to": 14.59,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 14.59,
+   "to": 14.81,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}years"
+  },
+  {
+   "from": 14.81,
+   "to": 14.99,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}they"
+  },
+  {
+   "from": 14.99,
+   "to": 15.13,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}bought"
+  },
+  {
+   "from": 15.13,
+   "to": 15.29,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 15.29,
+   "to": 15.67,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}neighbouring"
+  },
+  {
+   "from": 15.67,
+   "to": 15.89,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}units"
+  },
+  {
+   "from": 15.89,
+   "to": 16.35,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}all"
+  },
+  {
+   "from": 16.35,
+   "to": 16.45,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 16.45,
+   "to": 16.57,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}way"
+  },
+  {
+   "from": 16.57,
+   "to": 16.71,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}along"
+  },
+  {
+   "from": 16.71,
+   "to": 16.93,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}to"
+  },
+  {
+   "from": 16.93,
+   "to": 17.01,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 17.01,
+   "to": 17.4,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}corner"
+  },
+  {
+   "from": 17.97,
+   "to": 18.23,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}six"
+  },
+  {
+   "from": 18.23,
+   "to": 18.43,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}one"
+  },
+  {
+   "from": 18.43,
+   "to": 18.59,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}bed"
+  },
+  {
+   "from": 18.59,
+   "to": 18.87,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}flats"
+  },
+  {
+   "from": 18.87,
+   "to": 19.23,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}and"
+  },
+  {
+   "from": 19.23,
+   "to": 19.39,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}two"
+  },
+  {
+   "from": 19.39,
+   "to": 19.67,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}four"
+  },
+  {
+   "from": 19.67,
+   "to": 20.06,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}beds"
+  },
+  {
+   "from": 20.44,
+   "to": 20.66,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}all"
+  },
+  {
+   "from": 20.66,
+   "to": 20.82,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}let"
+  },
+  {
+   "from": 20.82,
+   "to": 20.98,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}to"
+  },
+  {
+   "from": 20.98,
+   "to": 21.54,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}long-standing"
+  },
+  {
+   "from": 21.54,
+   "to": 21.91,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}tenants"
+  },
+  {
+   "from": 22.52,
+   "to": 22.62,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}a"
+  },
+  {
+   "from": 22.62,
+   "to": 22.88,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}freehold"
+  },
+  {
+   "from": 22.88,
+   "to": 23.16,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}investment"
+  },
+  {
+   "from": 23.16,
+   "to": 23.6,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}with"
+  },
+  {
+   "from": 23.6,
+   "to": 23.92,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}parking"
+  },
+  {
+   "from": 23.92,
+   "to": 24.12,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}at"
+  },
+  {
+   "from": 24.12,
+   "to": 24.16,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 24.16,
+   "to": 24.55,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}back"
+  },
+  {
+   "from": 24.83,
+   "to": 25.15,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Planning"
+  },
+  {
+   "from": 25.15,
+   "to": 25.41,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}consent"
+  },
+  {
+   "from": 25.41,
+   "to": 25.67,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}for"
+  },
+  {
+   "from": 25.67,
+   "to": 25.81,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}two"
+  },
+  {
+   "from": 25.81,
+   "to": 26.17,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}residential"
+  },
+  {
+   "from": 26.17,
+   "to": 26.59,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}flats"
+  },
+  {
+   "from": 26.59,
+   "to": 26.81,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}at"
+  },
+  {
+   "from": 26.81,
+   "to": 26.83,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 26.83,
+   "to": 27.35,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}rear"
+  },
+  {
+   "from": 27.35,
+   "to": 27.79,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Scope"
+  },
+  {
+   "from": 27.79,
+   "to": 27.87,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}for"
+  },
+  {
+   "from": 27.87,
+   "to": 28.07,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}more"
+  },
+  {
+   "from": 28.07,
+   "to": 28.23,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}in"
+  },
+  {
+   "from": 28.23,
+   "to": 28.35,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 28.35,
+   "to": 28.69,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}loft"
+  },
+  {
+   "from": 28.69,
+   "to": 28.99,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Subject"
+  },
+  {
+   "from": 28.99,
+   "to": 29.09,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}to"
+  },
+  {
+   "from": 29.09,
+   "to": 29.5,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}planning"
+  },
+  {
+   "from": 30.12,
+   "to": 30.34,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}It's"
+  },
+  {
+   "from": 30.34,
+   "to": 30.52,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}available"
+  },
+  {
+   "from": 30.52,
+   "to": 30.9,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}before"
+  },
+  {
+   "from": 30.9,
+   "to": 31.12,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}its"
+  },
+  {
+   "from": 31.12,
+   "to": 31.26,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}full"
+  },
+  {
+   "from": 31.26,
+   "to": 31.52,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}public"
+  },
+  {
+   "from": 31.52,
+   "to": 32.04,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}launch"
+  },
+  {
+   "from": 32.04,
+   "to": 32.38,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}Comment"
+  },
+  {
+   "from": 32.38,
+   "to": 32.72,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}MILLHILL"
+  },
+  {
+   "from": 32.72,
+   "to": 32.98,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}and"
+  },
+  {
+   "from": 32.98,
+   "to": 33.12,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}I'll"
+  },
+  {
+   "from": 33.12,
+   "to": 33.26,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}send"
+  },
+  {
+   "from": 33.26,
+   "to": 33.38,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}you"
+  },
+  {
+   "from": 33.38,
+   "to": 33.48,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}the"
+  },
+  {
+   "from": 33.48,
+   "to": 33.6,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}full"
+  },
+  {
+   "from": 33.6,
+   "to": 34.07,
+   "y": 0.66,
+   "fade": 0.04,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}details"
+  },
+  {
+   "from": 34.37,
+   "to": 37.92,
+   "y": 0.66,
+   "fade": 0.3,
+   "halo": false,
+   "shadow": 3,
+   "text": "{\\fnMontserrat SemiBold\\fs92}MILLHILL"
+  }
+ ],
+ "music": {
+  "track": 744,
+  "start": 30,
+  "bed": -27
+ },
+ "watermark": false,
+ "outro": false
+}

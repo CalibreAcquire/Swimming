@@ -49,3 +49,22 @@ Jake: "I want one for my personal instagram too, use the clips of me getting int
 - Script: publish/voiceover_script.md (Jake liked it; the history and investment lines are his, in the same tone).
 - Captions: one word at a time as he speaks (Jake, 17 Dec), not sentences.
 - His recording: "Co-op 6.m4a" in the Drive inbox (1Rw3y15FefEGxYaIztiX4mpAqPSMcmpPh), private. Waiting for link sharing.
+
+## Voiceover reel v1 (17 Dec)
+- Voice: raw/vo/Co-op 6.m4a (Jake's single take of publish/voiceover_script.md). Link-shared via a one-off Make scenario, downloaded, link sharing switched off again, scenarios deleted (standing permission, now in CLAUDE.md).
+- `edl/build_vo_reel.py`: the approved car sequence (walk past, handle, door, seated, pulling out, the road) into Watford Way:
+  - outline on "five shops"
+  - the betting-shop end on "1977"
+  - walk-up and corner on "all the way along to the corner"
+  - flat walk-in and suit shop on the flats and tenants
+  - rear, Kim's angle and the phone angle on the planning and loft lines
+  - Kim's walk-in on "available before its full public launch"
+  - the outline held with "MILLHILL" to the last frame
+- The close is from his second read (53.5 s; the first trailed off at "the full").
+- One word on screen at a time (Montserrat SemiBold 92, y 0.66). Whisper fixes: "Yiannis" → "The owners", "brought" → "bought", "led" → "let", "come at" → "Comment".
+- Music House 02 (744) at −27 under the voice. No watermark, no outro.
+- QA:
+  - "1977" was clipped to "1970" at the first cut; the piece now runs to 22.4 s.
+  - The render was re-transcribed: every line is whole. The loft line reads as "and the lot" with the music under it; the raw reads "in the loft" cleanly.
+  - −14.1 LUFS, −1.7 dBTP.
+- `exports/2026-12-17_personal-watford-way_reel_v1.mp4`: 36.9 s. Held with the Watford Way reels until the property goes public.

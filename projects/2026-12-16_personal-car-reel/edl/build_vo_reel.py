@@ -1,0 +1,86 @@
+"""Jake's personal Instagram reel with his voiceover (17 Dec 2026): the approved car sequence (build_reel.py v3) into
+631-639 Watford Way. Voice: raw/vo/Co-op 6.m4a, one full take of publish/voiceover_script.md (the close from his second
+read at 53.5 s). Word timings: transcript/vo_phrases.json (large-v3). Captions one word at a time (Jake, 17 Dec), each
+held until the next word starts, cleared in pauses. Picture cut to the lines, angle to angle every 0.8-2 s. Watford Way
+shots from that project's work/ (plates blurred, blue skies, tone-mapped) and raw/ (interiors; listing_edit tone-maps).
+No Calibre watermark or outro (personal account). Held with the Watford Way reels until the property goes public.
+Run from the project folder; writes edl/vo_reel.json."""
+import json
+VO = "../raw/vo/Co-op 6.m4a"
+WW = "../../2026-12-15_watford-way/"
+LIGHT_FALL = "geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+NAT = "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'," + LIGHT_FALL
+END_DARK = ("eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',"
+            "geq=lum='lum(X,Y)*(1-0.6*min(1,T/0.8)*min(1,max(0,(Y/H-0.5)/0.2)))':cb='cb(X,Y)':cr='cr(X,Y)'")
+words = [w for s in json.load(open("transcript/vo_phrases.json"))["segments"] for w in s["words"]]
+FIX = {"Yiannis": "The|owners", "brought": "bought", "led": "let", "come": "Comment"}  # whisper slips (checked by ear/large-v3)
+DROP = {"at"}  # "come at" = "Comment"
+PIECES = [  # (VO source a, b, output at): pauses tightened
+    (10.22, 13.25, 0.35), (13.9, 17.8, 5.6), (19.7, 22.4, 9.9), (22.6, 27.2, 12.85),  # 1977 runs to 22.3 s (21.75 clipped it to "1970")
+    (28.75, 32.8, 17.9), (37.22, 44.3, 22.45), (53.45, 57.6, 30.05)]
+audio, text = [], []
+for a, b, at in PIECES:
+    audio.append({"file": VO, "a": a, "b": b, "at": at})
+    ws = []
+    for w in words:
+        if not (a - 0.05 <= w["s"] < b):
+            continue
+        t = w["w"].strip().strip(".,?!").replace(" -", "-")
+        if t in DROP and ws and ws[-1][0] == "Comment":
+            continue
+        if t == "Hill" and ws and ws[-1][0] == "Mill" and a > 50:  # the keyword
+            ws[-1] = ("MILLHILL", ws[-1][1], w["e"])
+            continue
+        if t.startswith("-") and ws:  # "long -standing"
+            ws[-1] = (ws[-1][0] + t, ws[-1][1], w["e"])
+            continue
+        parts = FIX.get(t, t).split("|")
+        if len(parts) == 2:
+            mid = (w["s"] + w["e"]) / 2
+            ws += [(parts[0], w["s"], mid), (parts[1], mid, w["e"])]
+        else:
+            ws.append((parts[0], w["s"], w["e"]))
+    for k, (t, s, e) in enumerate(ws):
+        nxt = ws[k + 1][1] if k + 1 < len(ws) else None
+        end = nxt if nxt is not None and nxt - e < 0.4 else e + 0.15
+        text.append({"from": round(at + s - a, 2), "to": round(at + min(end, b) - a, 2), "y": 0.66, "fade": 0.04,
+                     "halo": False, "shadow": 3, "text": r"{\fnMontserrat SemiBold\fs92}" + t})
+R = lambda n: WW + f"raw/IMG_{n}.MOV"  # noqa: E731
+W = lambda f: WW + "work/" + f  # noqa: E731
+shots = [  # (file, in, dur, extra) -- back to back from 0
+    ("../work/7148.mp4", 4.5, 1.6, {"move": "none"}),        # "Heading to Mill Hill": the walk past
+    ("../work/7151.mp4", 0.95, 0.8, {"focus": [0.35, 0.5]}),  # hand to the handle
+    ("../work/7150.mp4", 10.6, 1.9, {"move": "none"}),       # the door opens, in
+    ("../work/7151.mp4", 4.8, 0.9, {}),                      # seated, door shut
+    ("../work/7152_blur.mp4", 2.6, 1.4, {"move": "none"}),   # pulling out
+    ("../work/7156.mp4", 0.5, 1.07, {}),                     # "A freehold parade on Watford Way": the road (outline on "five")
+    ("../../../brand/outlines/clips/631-639-watford-way-parade.mp4", 0.0, 3.0, {"move": "none"}),  # "five shops…"
+    (W("front-sky_blur.mp4"), 2.0, 3.15, {"zoom": 1.2, "focus": [0.9, 0.45]}),  # "the first shop… the betting shop"
+    (W("walk-up-sky.mp4"), 0.0, 1.6, {}),                    # "over the years… neighbouring units"
+    (W("corner-sky.mp4"), 0.05, 1.75, {}),                   # "…all the way along to the corner"
+    (R(3524), 0.3, 1.5, {}),                                 # "six one-bed flats": into a flat
+    (R(3530), 1.0, 1.3, {}),                                 # "and two four-beds": the landing
+    (R(3535), 0.2, 1.2, {}),                                 # bedroom
+    (R(3503), 1.0, 1.25, {}),                                # "all let to long-standing tenants": the suit shop
+    (W("rear_blur_long.mp4"), 0.3, 1.95, {}),                # "a freehold investment, with parking at the back"
+    (W("rear-talk-kim-sky.mp4"), 6.4, 1.6, {}),              # "planning consent for two residential flats" (pointing)
+    (W("rear-talk-p-sky.mp4"), 8.6, 1.3, {"move": "none"}),  # "…at the rear"
+    (W("rear-talk-p-sky.mp4"), 10.4, 1.3, {"zoom": 1.12, "focus": [0.5, 0.3]}),  # "scope for more in the loft"
+    (W("front-sky_blur.mp4"), 0.4, 1.55, {"zoom": 1.15, "focus": [0.5, 0.15]}),  # "subject to planning": the roof
+    (W("C0623_walkin.mp4"), 0.3, 1.8, {}),                   # "It's available before its full public launch"
+    (W("end_outline.png"), 0.0, 5.0, {"focus": [0.9, 0.4], "grade": END_DARK}),  # "Comment MILLHILL…" held
+]
+out = []
+for f, a, d, kw in shots:
+    s = {"file": f, "in": a, "dur": d, "move": "push", "focus": [0.5, 0.5], "zoom": 1.0, "grade": NAT}
+    s.update(kw)
+    out.append(s)
+total = round(sum(s["dur"] for s in out), 2)
+text.append({"from": round(text[-1]["to"] + 0.3, 2), "to": total + 1.0, "y": 0.66, "fade": 0.3, "halo": False,
+             "shadow": 3, "text": r"{\fnMontserrat SemiBold\fs92}MILLHILL"})  # the keyword held to the last frame
+edl = {"format": "9x16", "fps": 30, "shots": out, "audio": audio, "text": text,
+       "music": {"track": 744, "start": 30, "bed": -27}, "watermark": False, "outro": False}
+if __name__ == "__main__":
+    json.dump(edl, open("edl/vo_reel.json", "w"), indent=1, ensure_ascii=False)
+    print(len(out), "shots,", total, "s;", len(text), "words;", "VO ends", PIECES[-1][2] + PIECES[-1][1] - PIECES[-1][0])
+    print(" ".join(t["text"].split("}")[1] for t in text))
