@@ -30,3 +30,12 @@ Jake: "I want one for my personal instagram too, use the clips of me getting int
   - 7153: `scripts/blur_plates.py --adapt`.
   - Frames checked across both.
 - `exports/2026-12-16_personal-car_reel_v1.mp4`: 21.2 s, −14.0 LUFS, −1.2 dBTP.
+
+## v2 (17 Dec)
+- Jake: "I walk in front of the camera at the start. The clip of me walking past it should be the only intentional clip. I open the car door too many times, it doesn't flow."
+- Removed:
+  - the opening shot of his coat passing the lens (7148 0–1.5 s)
+  - the walk with the bag (7150 3.3 s, a separate take)
+  - the close shot of him walking in front of the camera at the door (7151 2.2–3.0 s)
+- Now: walk past across the garden → to the driver's door (wide) → hand to the handle (close) → the door opens and he steps in (wide, the only opening) → getting in (close, door already open) → pulling out → away → the road.
+- `exports/2026-12-16_personal-car_reel_v2.mp4`: 16.6 s, −14.1 LUFS, −1.2 dBTP. Every cut checked at its first and last frame.

@@ -7,13 +7,14 @@ Natural grade (as Watford Way). Run from the project folder; writes edl/reel.jso
 import json
 NAT = "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'"
 shots = [  # (file, in, dur, extra)
-    ("7148.mp4", 0.2, 1.2, {}),                                    # the coat passing close: out of the house
-    ("7148.mp4", 4.4, 1.6, {"move": "none"}),                      # across the garden
-    ("7150.mp4", 3.3, 1.8, {}),                                    # to the car with the bag
-    ("7151.mp4", 0.9, 1.6, {"focus": [0.35, 0.5]}),                # hand to the handle
-    ("7150.mp4", 9.0, 1.6, {"move": "none"}),                      # the door opens (wide)
-    ("7151.mp4", 2.6, 1.8, {}),                                    # stepping in
-    ("7150.mp4", 11.0, 1.8, {}),                                   # in, door open
+    # v2 (Jake, 17 Dec: "I walk in front of the camera at the start. The clip of me walking past it should be the only
+    # intentional clip. I open the car door too many times, it doesn't flow"): no shot where he walks up to or past the
+    # lens setting it up (7148 0-1.5 s, 7151 2.2-3.0 s); the door opens once, the action matched across two angles.
+    ("7148.mp4", 4.5, 1.6, {"move": "none"}),                      # walking past, across the garden
+    ("7150.mp4", 8.3, 1.3, {}),                                    # to the driver's door (wide)
+    ("7151.mp4", 1.2, 0.85, {"focus": [0.35, 0.5]}),               # hand to the handle (close)
+    ("7150.mp4", 10.2, 1.5, {"move": "none"}),                     # the door opens, he steps in (wide): the one opening
+    ("7151.mp4", 3.55, 1.6, {}),                                   # getting in (close, door already open)
     ("7152_blur.mp4", 2.6, 2.6, {"move": "none"}),                 # pulling out of the drive, up to the camera
     ("7153_blur.mp4", 14.0, 2.6, {"move": "none"}),                # and away (rear)
     ("7156.mp4", 0.5, 4.6, {}),                                    # the road, into the sun
