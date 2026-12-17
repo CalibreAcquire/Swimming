@@ -39,3 +39,8 @@ Jake: "I want one for my personal instagram too, use the clips of me getting int
   - the close shot of him walking in front of the camera at the door (7151 2.2–3.0 s)
 - Now: walk past across the garden → to the driver's door (wide) → hand to the handle (close) → the door opens and he steps in (wide, the only opening) → getting in (close, door already open) → pulling out → away → the road.
 - `exports/2026-12-16_personal-car_reel_v2.mp4`: 16.6 s, −14.1 LUFS, −1.2 dBTP. Every cut checked at its first and last frame.
+
+## v3 (17 Dec)
+- Jake: "I still put my hand on the door handle twice". In v2 the wide shot ended as his hand reached the handle, the close showed it again, and the wide picked up with his hand still on it.
+- Now his hand goes to the handle once, in the close shot (7151 0.95–1.75 s). The wide shot picks up as the door swings open and he steps in (7150 10.6–12.5 s). The close shot then has him seated as the door swings shut (7151 4.8–5.7 s); the clip where he reaches into the door again (3.5–4.6 s) is out.
+- `exports/2026-12-16_personal-car_reel_v3.mp4`: 15.0 s, −14.1 LUFS, −1.2 dBTP.

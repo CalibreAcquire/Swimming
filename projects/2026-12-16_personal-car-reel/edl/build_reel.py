@@ -11,10 +11,12 @@ shots = [  # (file, in, dur, extra)
     # intentional clip. I open the car door too many times, it doesn't flow"): no shot where he walks up to or past the
     # lens setting it up (7148 0-1.5 s, 7151 2.2-3.0 s); the door opens once, the action matched across two angles.
     ("7148.mp4", 4.5, 1.6, {"move": "none"}),                      # walking past, across the garden
-    ("7150.mp4", 8.3, 1.3, {}),                                    # to the driver's door (wide)
-    ("7151.mp4", 1.2, 0.85, {"focus": [0.35, 0.5]}),               # hand to the handle (close)
-    ("7150.mp4", 10.2, 1.5, {"move": "none"}),                     # the door opens, he steps in (wide): the one opening
-    ("7151.mp4", 3.55, 1.6, {}),                                   # getting in (close, door already open)
+    # v3 (Jake: "I still put my hand on the door handle twice"): the hand goes to the handle once, in the close angle;
+    # the wide picks up as the door swings open (his hand already off the handle)
+    ("7151.mp4", 0.95, 0.8, {"focus": [0.35, 0.5]}),               # arrives at the car, hand to the handle (close)
+    ("7150.mp4", 10.6, 1.9, {"move": "none"}),                     # the door swings open, he steps in (wide)
+    ("7151.mp4", 4.8, 0.9, {}),                                    # seated, the door swinging shut (close; no hand
+                                                                   # reaching for the door again, as at 3.5-4.6 s)
     ("7152_blur.mp4", 2.6, 2.6, {"move": "none"}),                 # pulling out of the drive, up to the camera
     ("7153_blur.mp4", 14.0, 2.6, {"move": "none"}),                # and away (rear)
     ("7156.mp4", 0.5, 4.6, {}),                                    # the road, into the sun
