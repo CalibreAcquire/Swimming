@@ -40,7 +40,7 @@ property listing video instead of fitness".
   whip-pan moves between rooms, a drone shot if possible, the same "anchor" view repeated at the start, middle and end.
 - **Edit**: shots 1–3 s (median about 1.75 s), alternate wide / mid / close, a whip or motion-blur cut every few shots,
   speed ramps or slow motion on one or two moments, letterboxed landscape picture inside the 9:16 frame (or full-bleed 9:16).
-- **Grade**: filmic and moody, deep blacks, warm brick and teal shadows. This is a deliberate look for Video 2 only:
+- **Grade**: `scripts/looks.py` `dark_b` (the brand dark aesthetic, 27 Dec 2026): deep blacks, warm brick and teal shadows. This is a deliberate look for Video 2 only:
   keep skin natural and do not let it go pale (Jake's 16 Dec notes on washed-out footage still apply; tone-map iPhone HDR first).
 - **Sound**: music-led (a cinematic, building track from brand/music), optionally a short voiceover from Jake carrying
   the story in a few lines. No captions in the picture unless there is a voiceover (then the personal-reel one-word style).

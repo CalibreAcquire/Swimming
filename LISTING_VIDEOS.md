@@ -11,7 +11,7 @@ Reference clips: Drive › YouTube › Style References (one subfolder per type)
 | Shot length | 0.8–2.6 s | 1–3 s (median ~1.75 s) | 0.4–1 s (hero up to ~1.8 s) |
 | Sound | Jake's voiceover + music bed (House 02, 744) | cinematic music; optional short voiceover | one punchy track, cut on the beat |
 | Text | one word at a time with his voice (white Cormorant Garamond SemiBold italic, 118 px, tight spacing, soft halo) | none during the montage; name + CTA on the last shot | none until the closing title + CTA |
-| Grade | natural (contrast 1.02–1.03, highlights held) | filmic and moody (deep blacks, warm brick, teal shadows), skin kept natural | clean, soft, neutral or warm-neutral |
+| Grade | natural on the property; `dark_b` on the hero exterior/outline and Jake's lifestyle shots | `dark_b` throughout (deep blacks, bright practicals, warm highlights, cool shadows), skin natural | `dark_b` beauty shots, clean and high-contrast |
 | Where | Jake's personal Instagram (no Calibre watermark, no outro) | Calibre Instagram (+ YouTube Short) | paid Story/Reel ad and organic post |
 | Template | `projects/2026-12-16_personal-car-reel/edl/build_vo_reel.py` | `reference/style-02-narrative-analysis.md` | `reference/style-03-advert-analysis.md` |
 
@@ -33,6 +33,13 @@ Reference clips: Drive › YouTube › Style References (one subfolder per type)
 ## Video 3: Advert (eyewear-ad style)
 - Hero view first, 5–8 quick beauty shots, a short cut to black, hero view again with the name and one CTA line.
 - One consistent, clean palette; even light; built to be watched twice.
+
+## The look (Jake, 27 Dec 2026)
+The dark aesthetic is the brand signature (`reference/look-dark-analysis.md`, `scripts/looks.py` `dark_b`): brand moments,
+Video 2 and Video 3. Shots that show the property itself (interiors, condition, the units) stay natural and bright so
+buyers can see what they're buying. Ask for footage shot for the look: the hero exterior at dusk with the windows and
+street lights on, interiors with lamps on for the mood shots (plus a daylight pass for the information shots), close-ups
+of hands and details.
 
 ## Same rules for all three
 Listing content rules: no "off-market" (use "available before full public launch"), no price, rent or yield on

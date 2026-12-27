@@ -132,7 +132,8 @@ Place graphics wherever the script calls for them (graphic cues appear in grey b
 
 ### Step 7: Colour
 
-* Neutral and natural. Correct white balance and exposure so shots match within a scene. No stylised grades or filters.
+* Neutral and natural for anything that shows the property or a person speaking: correct white balance and exposure so shots match within a scene.
+* The dark aesthetic is the brand signature (Jake, 27 Dec 2026): `scripts/looks.py` `dark_b` on brand moments (hero exteriors at dusk, the outline shot, openings and closings), on all of Video 2 (narrative) and Video 3 (advert), and on Jake's lifestyle shots. Property information shots (interiors, condition, the units themselves) stay natural (`looks.py` `natural`) so buyers can see what they're buying. Reference: `reference/look-dark-analysis.md`.
 
 ### Step 8: Captions
 
