@@ -167,6 +167,7 @@ Run this every time and record the results in `notes.md`:
 
 * Video style: `VIDEO_STYLE.md`, the style Jake chose: luxurious, engaging, authentic, professional.
 * Colours: black, white and grey; #FFDE59 only for key words in captions over footage, never on cards.
+* Property identity (Jake, 27 Dec 2026): each listing also gets one accent colour taken from its building (brick, stone, render), used only on the hairline and the area label of its name lockup (title card, reel cover, carousel cover), never elsewhere. Spec per listing in `brand/identities/<slug>.json`, rendered by `scripts/property_identity.py`; Watford Way: brick #B05C42.
 * Fonts: Montserrat (captions, body text), Cormorant Garamond (serif emphasis, card headlines), EB Garamond (alternate serif).
 * Logos: used lightly. Small "C." monogram watermark on footage and on cards.
 
@@ -253,6 +254,8 @@ Keep it short. Jake will reply with corrections; apply them, export a new versio
   * `blur_by_track.py <in.mp4> <track.json> <out.mp4> x0,y0,x1,y1[@t] … [--soft]` (16 Dec 2026): plates carried by an outline.py track (the facade's homography), so the blur holds while people walk in front of the cars or the camera follows them; `--soft` is a feathered Gaussian blur that barely shows on a coat or hair. Track a facade-only spec ("outline": false) on the proxy first, blur, then point the spec at the blurred clip for the sky render.
   * outline.py sky `fill_above` (0-1 row, 16 Dec 2026): also replaces every bright, pale pixel above that row, for gaps of pale blue between clouds that the flood fill leaves as white smears (walking shots).
   * `hdr.py check|proxy` (16 Dec 2026): iPhone footage is HDR (HLG, BT.2020); without tone mapping it comes out pale and washed out. `check` lists each file's transfer; `proxy <in> <out> [--ss] [--t] [--speed]` makes a tone-mapped 1080x1920 30 fps SDR proxy (use it for every outline/blur/sky proxy). listing_edit.py tone-maps HDR shots automatically (`tonemap_filter`). calibre_edit.py does not yet: check studio footage with `hdr.py check` first.
+  * `property_identity.py <brand/identities/slug.json> <out_dir> [--compare]` (27 Dec 2026): the listing's title card, reel cover and carousel cover from its hero frame (the outline at dusk, `looks.py` dark_b), name lockup (status, street in Cormorant italic, accent hairline, area label; no door numbers) and keyword.
+  * `looks.py`: named grades (natural, dark_a, dark_b).
   * `voice.py`: voice chain and music ducking. Preset `full` (default): WPE dereverb, late-reverb suppression, fuller EQ, de-ess, gentle compression, then plain gain plus limiter (never loudnorm's dynamic mode, it brings the echo back). Dereverb runs in 20 s blocks (whole-file runs out of memory).
 * **Disk:** a stopped or killed render leaves its temp folder behind (`/tmp/calibre_*`, `/tmp/listing_*`, up to 2 GB each). When no render is running, clear them before a big batch; the disk filled on 4 Nov 2026.
 * **Music:** `brand/music/library.json` lists approved Mixkit tracks (free licence, commercial use, no attribution); files download into `brand/music/cache/`.

@@ -41,6 +41,15 @@ buyers can see what they're buying. Ask for footage shot for the look: the hero 
 street lights on, interiors with lamps on for the mood shots (plus a daylight pass for the information shots), close-ups
 of hands and details.
 
+## The property's identity (Jake, 27 Dec 2026: "Go with the brick version")
+Calibre stays the brand; each listing gets a light identity used across all three videos, the covers and the carousel:
+- a hero image: its outlined building at dusk (`brand/outlines/<slug>-dusk.json`, dark_b);
+- a name lockup: status label, the street in Cormorant Garamond italic, a hairline, the area label (never door numbers);
+- its comment keyword;
+- one accent colour from the building (brick, stone, render), only on the hairline and the area label.
+Write `brand/identities/<slug>.json` and run `scripts/property_identity.py` at the start of each listing; the video
+title cards and closing shots use the same lockup.
+
 ## Same rules for all three
 Listing content rules: no "off-market" (use "available before full public launch"), no price, rent or yield on
 Instagram, no tenant names, no other companies named on screen or in the caption, plates and door numbers blurred,

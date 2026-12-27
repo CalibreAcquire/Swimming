@@ -1,20 +1,25 @@
-"""631-639 Watford Way: property identity mock-ups (27 Dec 2026, Jake agreed: Calibre-led branding with a light identity
-per property: a name lockup, a hero image (the outlined building at dusk) and its keyword; optional single accent colour
-taken from the building).
+"""Property identity (Jake, 27 Dec 2026): Calibre-led branding with a light identity per listing.
+Each listing gets: a hero image (its outlined building at dusk, dark_b grade), a name lockup (status label, the street
+in Cormorant Garamond italic, a hairline, the area label; never the door numbers) and its comment keyword, plus ONE
+accent colour taken from the building (its brick, stone or render), used only on the hairline and the area label.
+Jake chose the accent version for 631-639 Watford Way ("Go with the brick version").
 
-Usage: make_identity.py <hero.png> <out_dir>
-Writes, for accent "none" and "brick": title card (1080x1920 video frame), reel cover (1080x1920) and carousel cover
-(1080x1350), plus a comparison sheet."""
+Spec: brand/identities/<slug>.json
+  {"status": "COMING SOON", "street": "Watford Way", "area": "MILL HILL", "keyword": "MILLHILL",
+   "accent": [176, 92, 66], "accent_name": "brick", "hero": "<path to the hero frame, 1080x1920>"}
+
+Usage: property_identity.py <spec.json> <out_dir> [--compare]
+Writes title-card.png (1080x1920 video frame), reel-cover.png (1080x1920) and carousel-cover.png (1080x1350);
+--compare also writes the white (no accent) versions for comparison."""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../brand/fonts")
-LOGOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../brand/logos")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+FONTS = os.path.join(ROOT, "brand/fonts")
+LOGOS = os.path.join(ROOT, "brand/logos")
 F = lambda name, size: ImageFont.truetype(os.path.join(FONTS, name), size)  # noqa: E731
 WHITE = (255, 255, 255)
-BRICK = (176, 92, 66)  # Watford Way's brick, lifted a little to read on black
-
-P = {"area": "MILL HILL", "num": "631–639", "street": "Watford Way", "keyword": "MILLHILL", "status": "COMING SOON"}
+P = {}  # the spec being drawn (set in make)
 
 
 def spaced(d, xy, text, font, fill, spacing, anchor="mm"):
@@ -42,7 +47,7 @@ def fall(img, top, strength=0.85):
 def lockup(img, cy, accent, scale=1.0, label=True, keyword=False, status=True):
     d = ImageDraw.Draw(img)
     W = img.size[0]
-    acc = BRICK if accent == "brick" else WHITE
+    acc = WHITE if accent is None else tuple(accent)
     y = cy
     if status:
         spaced(d, (W / 2, y), P["status"], F("Montserrat-600.ttf", int(30 * scale)), WHITE, int(9 * scale))
@@ -80,18 +85,19 @@ def monogram(img, margin=48, size=70, opacity=0.6):
     img.paste(m, (img.size[0] - size - margin, margin), m)
 
 
-def make(hero, out, accent):
-    H = Image.open(hero).convert("RGB")
+def make(spec, out, accent, suffix=""):
+    P.clear(); P.update(spec)
+    H = Image.open(spec["hero"]).convert("RGB")
     # 1. title card: the video frame with the lockup in the lower third (where reel titles sit), monogram top right
     t = fall(H.copy(), 0.55, 0.8)
     lockup(t, int(1920 * 0.70), accent, scale=0.9)
     monogram(t)
-    t.save(f"{out}/title-card_{accent}.png")
+    t.save(f"{out}/title-card{suffix}.png")
     # 2. reel cover: hero building, lockup, keyword, wordmark
     c = fall(H.copy(), 0.48, 0.92)
     y = lockup(c, int(1920 * 0.64), accent, scale=1.0, keyword=True)
     wordmark(c, min(1920 * 0.93, y + 120))
-    c.save(f"{out}/reel-cover_{accent}.png")
+    c.save(f"{out}/reel-cover{suffix}.png")
     # 3. carousel cover (4:5): crop round the building, lockup at the bottom, wordmark
     w, h = H.size
     ch = int(w * 1350 / 1080)
@@ -100,12 +106,15 @@ def make(hero, out, accent):
     k = fall(k, 0.5, 0.92)
     y = lockup(k, int(1350 * 0.69), accent, scale=0.82, status=True)
     wordmark(k, min(1350 * 0.94, y + 80), width=200)
-    k.save(f"{out}/carousel-cover_{accent}.png")
+    k.save(f"{out}/carousel-cover{suffix}.png")
 
 
 if __name__ == "__main__":
-    hero, out = sys.argv[1], sys.argv[2]
+    import json
+    spec = json.load(open(sys.argv[1]))
+    out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
-    for a in ("none", "brick"):
-        make(hero, out, a)
+    make(spec, out, spec.get("accent"))
+    if "--compare" in sys.argv:
+        make(spec, out, None, "_white")
     print("written to", out)

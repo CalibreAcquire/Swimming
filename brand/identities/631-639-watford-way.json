@@ -1,0 +1,10 @@
+{
+ "status": "COMING SOON",
+ "street": "Watford Way",
+ "area": "MILL HILL",
+ "keyword": "MILLHILL",
+ "accent": [176, 92, 66],
+ "accent_name": "brick (Jake's choice, 27 Dec 2026)",
+ "hero": "projects/2026-12-15_watford-way/graphics/identity/hero.png",
+ "hero_source": "brand/outlines/631-639-watford-way-parade-dusk.json at 1.7 s, scripts/looks.py dark_b"
+}

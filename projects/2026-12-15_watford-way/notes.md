@@ -105,3 +105,4 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
 - Hero image: the parade outline at dusk (`brand/outlines/631-639-watford-way-parade-dusk.json`, dark_b grade).
 - Lockup: COMING SOON / *Watford Way* / hairline / MILL HILL. No door numbers on screen.
 - Files in `graphics/identity/`. Waiting for Jake to choose.
+- Jake chose the brick version. Template moved to `scripts/property_identity.py`; spec `brand/identities/631-639-watford-way.json`; final files `graphics/identity/{title-card,reel-cover,carousel-cover}.png` (hero frame `graphics/identity/hero.png`).
