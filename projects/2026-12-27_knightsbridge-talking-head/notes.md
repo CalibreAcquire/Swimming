@@ -35,3 +35,24 @@ Drawn from scratch in the outline style: no footage, maps or anyone else's image
 ## Open
 - Jake's talking head: not filmed yet.
 - Edit plan: talking head cut against Kim's B-roll and these cards; dark_b on B-roll; Jake natural.
+
+## Photoreal renders (27 Dec, Jake: "Can you make more realistic renders?")
+- `scripts/street3d.py` builds a generic white-stucco terrace street at dusk in Blender (pip `bpy` 5.3, Cycles on the CPU):
+  - porticos, rusticated ground floor, balconies, sash windows with rooms behind (some lit), cornice, mansard, chimneys
+  - railings, lamps both sides, a wet road, the terrace repeated opposite and across the end
+  - not any real building
+- Full 3D animation would take about a day on this machine, so: 1260x2240 stills (`edl/render_stills.sh`, 40 samples, about 5 min each; the windows shot as five stills, 0 to 4 rooms lit). `edl/make_renders.py` then adds slow camera moves, a glow on the lights, vignette and grain, and lays the make_graphics cards and lockups on top.
+- Output in `graphics/renders/`:
+  - 01_title (street, lockup)
+  - 02_four-flats (four rooms light up)
+  - 03_location
+  - 04_below-market-value (railings)
+  - 05_proof-of-funds (door)
+  - 06_facade (no text)
+  - 07_close (lockup + Comment KNIGHTSBRIDGE)
+  - Each texted clip also has `_clean` (no text) for cutting under Jake's voice.
+  - `preview.mp4` (32.5 s) and `sheet.jpg`
+- Fixes on the way:
+  - rooms behind neighbouring windows overlapped and boxed each other's lights in: rooms are now 2 m wide and kept within their floor
+  - rustication grooves no longer cross the doors
+  - the value card moved off the facade: its text sat on lit windows
