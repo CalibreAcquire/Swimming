@@ -1,0 +1,120 @@
+{
+ "name": "631-639-watford-way-parade-dusk",
+ "source": "projects/2026-12-15_watford-way/work/IMG_3491_slow_blur.mp4",
+ "start": 0.0,
+ "end": 4.0,
+ "ref": 1.0,
+ "draw_on": 0.0,
+ "dim": 0.6,
+ "sky": {
+  "top": [
+   22,
+   30,
+   58
+  ],
+  "horizon": [
+   150,
+   104,
+   92
+  ],
+  "span": 0.42,
+  "clouds": 0.06,
+  "v_min": 150
+ },
+ "points": [
+  [
+   86,
+   1092
+  ],
+  [
+   86,
+   812
+  ],
+  [
+   175,
+   702
+  ],
+  [
+   225,
+   698
+  ],
+  [
+   226,
+   642
+  ],
+  [
+   239,
+   635
+  ],
+  [
+   263,
+   643
+  ],
+  [
+   261,
+   671
+  ],
+  [
+   336,
+   628
+  ],
+  [
+   368,
+   543
+  ],
+  [
+   410,
+   605
+  ],
+  [
+   468,
+   485
+  ],
+  [
+   481,
+   491
+  ],
+  [
+   490,
+   489
+  ],
+  [
+   510,
+   502
+  ],
+  [
+   510,
+   542
+  ],
+  [
+   520,
+   542
+  ],
+  [
+   983,
+   305
+  ],
+  [
+   981,
+   177
+  ],
+  [
+   1031,
+   147
+  ],
+  [
+   1047,
+   140
+  ],
+  [
+   1056,
+   245
+  ],
+  [
+   1046,
+   1150
+  ]
+ ],
+ "note": "Identity mock-up (27 Dec 2026): the parade outline with a dusk sky (deep navy to warm horizon), line drawn from the start, for the property's hero image.",
+ "out": "brand/outlines/clips/631-639-watford-way-parade-dusk.mp4"
+}

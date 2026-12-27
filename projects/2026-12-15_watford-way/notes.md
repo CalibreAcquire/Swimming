@@ -98,3 +98,10 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
   - Kim's shot of Jake walking into the suit shop (C0623) follows the opening title. No text on it: it's a shopfront.
 - `exports/2026-12-15_watford-way_talk-reel_v7.mp4`: 43.5 s, −14.0 LUFS, −1.9 dBTP, 21 shots.
 - The car clips for Jake's personal reel (IMG_7148, IMG_7150–7153, IMG_7156 in the Drive inbox) are still private: waiting for Jake to turn link sharing on.
+
+## Property identity mock-ups (27 Dec)
+- Jake agreed: Calibre-led branding with a light identity per property (a name lockup, a hero image, its keyword; optional accent colour from the building).
+- `edl/make_identity.py` builds a title card, a reel cover and a carousel cover, each in two versions: white, or brick accent (#B05C42 on the hairline and the area label).
+- Hero image: the parade outline at dusk (`brand/outlines/631-639-watford-way-parade-dusk.json`, dark_b grade).
+- Lockup: COMING SOON / *Watford Way* / hairline / MILL HILL. No door numbers on screen.
+- Files in `graphics/identity/`. Waiting for Jake to choose.
