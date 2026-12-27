@@ -23,8 +23,12 @@ RNG = np.random.default_rng(3)
 
 
 def load(name):
+    return load_path(os.path.join(SRC, name + ".png"))
+
+
+def load_path(path):
     """A render with a soft glow added round its brightest parts (lamps, lit windows), as a lens would."""
-    a = np.asarray(Image.open(os.path.join(SRC, name + ".png")).convert("RGB"), np.float32)
+    a = np.asarray(Image.open(path).convert("RGB"), np.float32)
     lum = a.mean(axis=2, keepdims=True)
     hi = np.clip((lum - 170) / 85, 0, 1) * a
     glow = np.asarray(Image.fromarray(hi.astype(np.uint8)).filter(ImageFilter.GaussianBlur(28)), np.float32)
@@ -78,9 +82,42 @@ CLIPS = [
 ]
 
 
+ANIM_DIR = os.path.join(HERE, "../work/anim")
+# Full 3D animation (Jake, 27 Dec: "A day is fine"; edl/render_anim.sh): when a shot's frames are all rendered, the clip
+# uses them (the camera moves in 3D) instead of the 2D move on the still.
+ANIM = {"01_title": "street", "02_four-flats": "windows", "03_location": "close", "04_below-market-value": "railings",
+        "05_proof-of-funds": "portico", "06_facade": "facade", "07_close": "end"}
+
+
+def anim_frames(name, secs):
+    shot = ANIM.get(name)
+    d = os.path.join(ANIM_DIR, shot or "-")
+    n = int(secs * FPS)
+    paths = [os.path.join(d, f"{shot}_{k:04d}.png") for k in range(1, n + 1)]
+    if shot and all(os.path.exists(p) and os.path.getsize(p) > 0 for p in paths):
+        return paths
+    return None
+
+
 def frames(spec, text=True):
     name, src, secs, z0, z1, c0, c1, txt, t0, fall = spec
     n = int(secs * FPS)
+    paths = anim_frames(name, secs) if "--stills" not in sys.argv else None
+    if paths:
+        lay = None
+        if text and txt:
+            lay = (G.lockup_layer(txt[1], txt[2]) if txt[0] == "lockup" else G.card_layer(txt[1], txt[2], cy=txt[3]))
+        for i, p in enumerate(paths):
+            arr = load_path(p)
+            if arr.shape[:2] != (H, W):
+                arr = np.asarray(Image.fromarray(arr.astype(np.uint8)).resize((W, H), Image.LANCZOS), np.float32)
+            img = finish(arr, fall if (text and txt) else 0)
+            if lay is not None:
+                G.text_in(img, lay, i / FPS, t0, 0.8)
+            if txt is None or txt[1] != "close":
+                G.monogram(img)
+            yield img
+        return
     if src == "windows":  # the four rooms light up in turn: cross-fade between the five renders
         stills = [load(f"windows_{k}") for k in range(5)]
     else:
@@ -119,7 +156,7 @@ def write(name, it):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    want = sys.argv[1:]
+    want = [a for a in sys.argv[1:] if not a.startswith("--")]
     for spec in CLIPS:
         if want and not any(w in spec[0] for w in want):
             continue

@@ -56,3 +56,24 @@ Drawn from scratch in the outline style: no footage, maps or anyone else's image
   - rooms behind neighbouring windows overlapped and boxed each other's lights in: rooms are now 2 m wide and kept within their floor
   - rustication grooves no longer cross the doors
   - the value card moved off the facade: its text sat on lit windows
+
+## Music options (27 Dec, Jake: "Any music?")
+- Three versions of the renders preview, music only, in `exports/` (`edl/music_options.py`), all −14.1 LUFS:
+  - A: Vastness (184, from 30 s)
+  - B: Hazy After Hours (132, from 20 s)
+  - C: Sleepy Cat (135, from 50 s)
+- Waiting for Jake's pick.
+
+## Full 3D animation (27 Dec, Jake: "A day is fine")
+- `edl/render_anim.sh`: every shot animated in 3D at 1080x1920, 30 fps, 20 samples (adaptive, denoised), about 80 s a frame; 990 frames ≈ 22 h.
+- Started about 21:30 UTC, 27 Dec. Frames go to `work/anim/<shot>/`, progress to `work/anim/progress.log`.
+- Resumable: rerun the script and it skips frames already rendered.
+- Shots:
+  - street (5 s, a dolly down the pavement)
+  - windows (4.5 s, push in while four rooms light up)
+  - portico (4.5 s)
+  - railings (4.5 s, tracking)
+  - facade (4.5 s, tilt up)
+  - close (5 s)
+  - end (5 s, a rising crane)
+- `make_renders.py` uses a shot's animated frames once all are there, otherwise the still with a 2D move (`--stills` forces the stills).

@@ -441,7 +441,8 @@ SHOTS = {  # name: (seconds, lens, fstop, focus m, from_a, to_a, from_b, to_b)
                  (4 * HW + 9, -1.4, 1.25)),
     "facade": (4.5, 22, None, 0, (4 * HW + 3.3, -9.5, 1.2), (4 * HW + 3.3, 0, 10.5), (4 * HW + 3.3, -9.5, 1.2),
                (4 * HW + 3.3, 0, 13)),
-    "close": (5.0, 30, 5.6, 20, (-6, -10.5, 2.2), (28, 1, 8.5), (-5.6, -10.4, 2.25), (28, 1, 8.6)),
+    "close": (5.0, 30, 5.6, 20, (-6, -10.5, 2.2), (28, 1, 8.5), (-4.6, -10.1, 2.35), (28, 1, 8.6)),
+    "end": (5.0, 26, 8.0, 22, (-5, -10.8, 1.8), (30, -2, 5.5), (-7.5, -11.5, 5.0), (30, -2, 4.2)),  # rising crane
 }
 
 
@@ -460,7 +461,7 @@ def lights_on_sequence(n):
             continue
         on = 18 + k * 14
         L.data.energy = 0; L.data.keyframe_insert("energy", frame=on)
-        L.data.energy = 650; L.data.keyframe_insert("energy", frame=on + 8)
+        L.data.energy = 520; L.data.keyframe_insert("energy", frame=on + 8)
         L.data.energy = 0; L.data.keyframe_insert("energy", frame=1)
 
 
@@ -485,6 +486,8 @@ def setup(res, samples):
         pass
     sc.view_settings.exposure = 0.0
     sc.render.image_settings.file_format = "PNG"
+    sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+    sc.render.use_overwrite = False; sc.render.use_placeholder = True  # resumable: frames already done are skipped
 
 
 def main():
