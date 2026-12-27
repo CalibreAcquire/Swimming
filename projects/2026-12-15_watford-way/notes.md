@@ -106,3 +106,20 @@ Jake, 15 Dec: "I've just added lots of video clips to drive, put them into the n
 - Lockup: COMING SOON / *Watford Way* / hairline / MILL HILL. No door numbers on screen.
 - Files in `graphics/identity/`. Waiting for Jake to choose.
 - Jake chose the brick version. Template moved to `scripts/property_identity.py`; spec `brand/identities/631-639-watford-way.json`; final files `graphics/identity/{title-card,reel-cover,carousel-cover}.png` (hero frame `graphics/identity/hero.png`).
+
+## Dark look + identity applied (27 Dec, Jake: "Apply the dark look and identity to the Watford Way reels")
+- Fresh container: all footage re-downloaded from Drive (folders link-shared then unshared via one-off Make scenarios), every working clip rebuilt by `edl/make_sources.sh` + new `edl/make_sources2.sh` (Kim's angles, dusk heroes, Jake's car clips).
+- Brand moments in the dark look:
+  - the front at dusk (new `brand/outlines/631-639-watford-way-front-dusk.json`, `looks.py` new `dusk` grade: exposure down, cool shadows, lit shopfronts kept)
+  - the outline at dusk (`parade-dusk`, `dark_b`)
+  - the car sequence and road in the personal reel (`dark_b`)
+  - the talk reel's opening walk-up (`dark_b`; its blue daytime sky stays)
+- Property and conversation shots stay natural.
+- The identity lockup (brick accent) replaces the opening titles and the closing CTA. It's a transparent overlay from `scripts/property_identity.py` (`lockup_open.png`, `lockup_close.png`), with the Calibre wordmark above it on the Calibre reels. The personal reel has no wordmark.
+- Exports:
+  - `exports/2026-12-15_watford-way_reel_v4.mp4` (27.0 s)
+  - `exports/2026-12-15_watford-way_outline-reel_v5.mp4` (20.2 s)
+  - `exports/2026-12-15_watford-way_talk-reel_v8.mp4` (43.5 s)
+  - `../2026-12-16_personal-car-reel/exports/2026-12-17_personal-watford-way_reel_v5.mp4` (36.9 s)
+  - All −14.0 to −14.2 LUFS, ≤ −1.4 dBTP, no caption overlaps. All held.
+- Found: a geq darkening factor that goes below 0 wraps to white (a white strip on the personal reel's last frame); keep factors ≥ 0.

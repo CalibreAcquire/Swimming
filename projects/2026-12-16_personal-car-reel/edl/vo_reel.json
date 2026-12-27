@@ -12,7 +12,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.4*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/7151.mp4",
@@ -24,7 +24,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.4*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/7150.mp4",
@@ -36,7 +36,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.4*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/7151.mp4",
@@ -48,7 +48,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.4*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/7152_blur.mp4",
@@ -60,7 +60,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.4*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../work/7156.mp4",
@@ -72,10 +72,10 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.4*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
-   "file": "../../../brand/outlines/clips/631-639-watford-way-parade.mp4",
+   "file": "../../../brand/outlines/clips/631-639-watford-way-parade-dusk.mp4",
    "in": 0.0,
    "dur": 3.0,
    "move": "none",
@@ -84,7 +84,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.4*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../../2026-12-15_watford-way/work/front-sky_blur.mp4",
@@ -243,7 +243,7 @@
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.5*exp(-((Y/H-0.665)/0.05)*((Y/H-0.665)/0.05)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
-   "file": "../../2026-12-15_watford-way/work/end_outline.png",
+   "file": "../../2026-12-15_watford-way/work/end_outline_dusk.png",
    "in": 0.0,
    "dur": 5.0,
    "move": "push",
@@ -252,7 +252,7 @@
     0.4
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.6*min(1,T/0.8)*min(1,max(0,(Y/H-0.5)/0.2)))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.10/0.04 0.25/0.13 0.50/0.35 0.70/0.58 0.85/0.80 1/1',colorbalance=rs=-0.02:bs=0.02:rh=0.02:gh=0.01:bh=-0.02,eq=saturation=0.92,vignette=angle=PI/5:mode=forward,geq=lum='lum(X,Y)*(1-0.7*(abs(Y/H-0.5)+(Y/H-0.5))*(abs(Y/H-0.5)+(Y/H-0.5)))':cb='cb(X,Y)':cr='cr(X,Y)'"
   }
  ],
  "audio": [
@@ -1131,14 +1131,6 @@
    "fade": 0.04,
    "halo": true,
    "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}details"
-  },
-  {
-   "from": 34.33,
-   "to": 37.92,
-   "y": 0.66,
-   "fade": 0.3,
-   "halo": true,
-   "text": "{\\fnCormorant Garamond SemiBold\\i1\\fs118\\fsp-2}MILLHILL"
   }
  ],
  "music": {
@@ -1146,6 +1138,16 @@
   "start": 30,
   "bed": -27
  },
+ "logos": [
+  {
+   "from": 34.33,
+   "to": 37.92,
+   "file": "/home/user/Swimming/projects/2026-12-15_watford-way/graphics/identity/lockup_close.png",
+   "width": 1080,
+   "y": 0.7,
+   "fade": 0.5
+  }
+ ],
  "watermark": false,
  "outro": false
 }

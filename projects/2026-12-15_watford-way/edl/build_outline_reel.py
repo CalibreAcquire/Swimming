@@ -13,13 +13,13 @@ _spec.loader.exec_module(M)
 FPS = M.FPS
 R = M.R
 shots = [  # (file, in, out, grade)
-    ("../../../brand/outlines/clips/631-639-watford-way-parade.mp4", 0.0, 4.0, M.LUX_EXT + "," + M.FALL),
-    ("../work/front-sky_blur.mp4", 0.2, 2.8, M.LUX_EXT + "," + M.FALL),
+    ("../../../brand/outlines/clips/631-639-watford-way-parade-dusk.mp4", 0.0, 4.0, M.DARK + "," + M.FALL),  # dusk, dark look
+    ("../work/front-dusk_blur.mp4", 0.2, 2.8, M.DUSK + "," + M.FALL),
     (R(3503), 1.0, 3.4, M.LUX_INT + "," + M.FALL),
     (R(3582), 1.0, 3.4, M.LUX_INT + "," + M.FALL),
     (R(3528), 1.0, 3.4, M.LUX_INT + "," + M.FALL),
     ("../work/rear-sky.mp4", 0.2, 3.0, M.LUX_EXT + "," + M.FALL),
-    ("../work/end_outline.png", 0.0, 3.6, M.LUX_EXT + "," + M.END_DARK),
+    ("../work/end_outline_dusk.png", 0.0, 3.6, M.DARK + "," + M.END_DARK),
 ]
 out = [{"file": f, "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none", "focus": [0.5, 0.5],
         "zoom": 1.0, "grade": g} for f, a, b, g in shots]
@@ -37,17 +37,17 @@ def line(i, label, serif, j=None, y=0.77, t0=0.25):
                       "text": LABEL + label + r"\N" + SMALL + serif})
 
 
-text = [dict(N, **{"from": 1.6, "to": st[1] - 0.1, "y": 0.72, "fade": 0.7, "text": LABEL + "COMING SOON"}),  # after the draw-on
-        dict(N, **{"from": 1.6, "to": st[1] - 0.1, "y": 0.765, "fade": 0.7, "text": SERIF + "Watford Way, Mill Hill"}),
+text = [
         line(1, "ONE FREEHOLD PARADE", "Five shops, eight flats above", t0=0.15),
         line(2, "FIVE SHOPS · FULLY LET", "Long-standing tenants", 3),
         line(4, "EIGHT FLATS ABOVE", "Six one-bed, two four-bed"),
         line(5, "REAR PARKING · PLANNING GRANTED", "For two studio flats"),
-        dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame
-                   "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment MILLHILL"})]
+        ]
 edl = dict(M.edl, shots=out, text=text,
-           logos=[{"from": close + 0.5, "to": total + 1.0, "file": "wordmark-white.png", "width": 240, "y": 0.665,
-                   "opacity": 0.75, "fade": 0.8}])
+           logos=[{"from": 1.6, "to": st[1] - 0.1, "file": M.LOCK_OPEN, "width": 1080, "y": 0.74, "fade": 0.6},  # after the draw-on
+                  {"from": close + 0.5, "to": total + 1.0, "file": "wordmark-white.png", "width": 220, "y": 0.62,
+                   "opacity": 0.75, "fade": 0.8},
+                  {"from": close + 0.8, "to": total + 1.0, "file": M.LOCK_CLOSE, "width": 1080, "y": 0.76, "fade": 0.6}])
 if __name__ == "__main__":
     json.dump(edl, open("edl/outline_reel.json", "w"), indent=1, ensure_ascii=False)
     print(f"{len(out)} shots, {total:.2f} s")

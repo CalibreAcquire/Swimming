@@ -21,8 +21,17 @@ END_DARK = ("geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)
             ":cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'"
             ":cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'")  # eases in over 0.8 s
 R = lambda n: f"../raw/IMG_{n}.MOV"  # noqa: E731
+# 27 Dec 2026 (Jake: "Apply the dark look and identity to the Watford Way reels"): the brand dark look (scripts/looks.py
+# dark_b) on the brand moments (the opening exterior, now at dusk, and the close); the property shots stay natural.
+# The identity lockup (scripts/property_identity.py, brick accent) replaces the opening title and the closing CTA.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts"))
+from looks import LOOKS  # noqa: E402
+DARK = LOOKS["dark_b"]
+DUSK = LOOKS["dusk"]  # the front, turned to dusk under its dusk sky
+ID = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../graphics/identity")
+LOCK_OPEN, LOCK_CLOSE = os.path.join(ID, "lockup_open.png"), os.path.join(ID, "lockup_close.png")
 shots = [  # (file, in, out, grade, note)
-    ("../work/front-sky_blur.mp4", 0.2, 4.2, LUX_EXT + "," + FALL, "front of the parade, blue sky; title"),
+    ("../work/front-dusk_blur.mp4", 0.2, 4.2, DUSK + "," + FALL, "front of the parade at dusk; identity lockup"),
     (R(3503), 1.0, 3.6, LUX_INT + "," + FALL, "suit shop"),
     (R(3582), 1.0, 3.6, LUX_INT + "," + FALL, "barber"),
     (R(3528), 1.0, 3.6, LUX_INT + "," + FALL, "four-bed flat, living room"),
@@ -31,7 +40,7 @@ shots = [  # (file, in, out, grade, note)
     (R(3553), 1.0, 3.4, LUX_INT + "," + FALL, "one-bed flat, living room"),
     (R(3561), 1.0, 3.0, LUX_INT + "," + FALL, "bathroom"),
     ("../work/rear-sky.mp4", 0.2, 3.0, LUX_EXT + "," + FALL, "rear yard: parking and the studio planning"),
-    ("../work/end_front.png", 0.0, 3.4, LUX_EXT + "," + END_DARK, "close: the front held; CTA"),
+    ("../work/end_front_dusk.png", 0.0, 3.4, DUSK + "," + END_DARK, "close: the front at dusk held; lockup + CTA"),
 ]
 out = [{"file": f, "in": a, "dur": round(round((b - a) * FPS) / FPS, 4), "move": "none", "focus": [0.5, 0.5],
         "zoom": 1.0, "grade": g} for f, a, b, g, _ in shots]
@@ -52,21 +61,21 @@ def line(i, label, serif, j=None, y=0.77):  # over shot i (to the end of shot j)
                       "text": LABEL + label + r"\N" + SMALL + serif})
 
 
-text = [dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.72, "fade": 0.8, "text": LABEL + "COMING SOON"}),
-        dict(N, **{"from": 0.3, "to": st[1] - 0.1, "y": 0.765, "fade": 0.8, "text": SERIF + "Watford Way, Mill Hill"}),
+text = [
         line(1, "FIVE BUILDINGS · FREEHOLD", "Shops with flats above"),
         line(2, "FIVE SHOPS · FULLY LET", "Long-standing tenants"),
         line(3, "EIGHT FLATS ABOVE", "Six one-bed, two four-bed", 5),
         line(6, "7,185 SQ FT", "Over three floors", 7),
         line(8, "REAR PARKING · PLANNING GRANTED", "For two studio flats"),
-        dict(N, **{"from": close + 0.7, "to": total + 1.0, "y": 0.74, "fade": 0.6,  # held to the last frame
-                   "text": LABEL + r"FOR DETAILS\N" + SMALL + "Comment MILLHILL"})]
+        ]
 edl = {"format": "9x16", "fps": FPS, "shots": out, "audio": [],
        "music": {"track": 186, "start": 20, "bed": -17, "master": True,
                  "filter": "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=200:release=1200"},
        "music_led": True, "text": text,
-       "logos": [{"from": close + 0.5, "to": total + 1.0, "file": "wordmark-white.png", "width": 240, "y": 0.665,
-                  "opacity": 0.75, "fade": 0.8}],
+       "logos": [{"from": 0.3, "to": st[1] - 0.1, "file": LOCK_OPEN, "width": 1080, "y": 0.74, "fade": 0.6},
+                 {"from": close + 0.5, "to": total + 1.0, "file": "wordmark-white.png", "width": 220, "y": 0.62,
+                  "opacity": 0.75, "fade": 0.8},
+                 {"from": close + 0.8, "to": total + 1.0, "file": LOCK_CLOSE, "width": 1080, "y": 0.76, "fade": 0.6}],
        "outro": False}  # no outro on property videos
 if __name__ == "__main__":
     json.dump(edl, open("edl/reel.json", "w"), indent=1, ensure_ascii=False)

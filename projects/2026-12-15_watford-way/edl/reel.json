@@ -3,7 +3,7 @@
  "fps": 30,
  "shots": [
   {
-   "file": "../work/front-sky_blur.mp4",
+   "file": "../work/front-dusk_blur.mp4",
    "in": 0.2,
    "dur": 4.0,
    "move": "none",
@@ -12,7 +12,7 @@
     0.5
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
+   "grade": "curves=all='0/0 0.15/0.03 0.35/0.11 0.55/0.24 0.75/0.45 0.9/0.72 1/1',colorbalance=rs=-0.05:gs=-0.01:bs=0.07:rm=-0.02:bm=0.04:rh=0.03:bh=-0.02,eq=saturation=0.85,vignette=angle=PI/4.5:mode=forward,geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
    "file": "../raw/IMG_3503.MOV",
@@ -111,7 +111,7 @@
    "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.62*pow(max(0,(Y/H-0.52)/0.48),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
   },
   {
-   "file": "../work/end_front.png",
+   "file": "../work/end_front_dusk.png",
    "in": 0.0,
    "dur": 3.4,
    "move": "push",
@@ -120,7 +120,7 @@
     0.4
    ],
    "zoom": 1.0,
-   "grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'"
+   "grade": "curves=all='0/0 0.15/0.03 0.35/0.11 0.55/0.24 0.75/0.45 0.9/0.72 1/1',colorbalance=rs=-0.05:gs=-0.01:bs=0.07:rm=-0.02:bm=0.04:rh=0.03:bh=-0.02,eq=saturation=0.85,vignette=angle=PI/4.5:mode=forward,geq=lum='lum(X,Y)*(1-0.80*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cb='128+(cb(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))':cr='128+(cr(X,Y)-128)*(1-0.5*min(1,T/0.8)*min(1,max(0,(Y/H-0.50)/0.18)))'"
   }
  ],
  "audio": [],
@@ -133,24 +133,6 @@
  },
  "music_led": true,
  "text": [
-  {
-   "halo": false,
-   "shadow": 2,
-   "from": 0.3,
-   "to": 3.9,
-   "y": 0.72,
-   "fade": 0.8,
-   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}COMING SOON"
-  },
-  {
-   "halo": false,
-   "shadow": 2,
-   "from": 0.3,
-   "to": 3.9,
-   "y": 0.765,
-   "fade": 0.8,
-   "text": "{\\fnCormorant Garamond Medium\\fs104\\fsp0}Watford Way, Mill Hill"
-  },
   {
    "halo": false,
    "shadow": 2,
@@ -195,26 +177,33 @@
    "y": 0.77,
    "fade": 0.5,
    "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}REAR PARKING · PLANNING GRANTED\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}For two studio flats"
-  },
-  {
-   "halo": false,
-   "shadow": 2,
-   "from": 24.3,
-   "to": 28.0,
-   "y": 0.74,
-   "fade": 0.6,
-   "text": "{\\fnMontserrat SemiBold\\fs40\\fsp6}FOR DETAILS\\N{\\fnCormorant Garamond Medium\\fs84\\fsp0}Comment MILLHILL"
   }
  ],
  "logos": [
   {
+   "from": 0.3,
+   "to": 3.9,
+   "file": "/home/user/Swimming/projects/2026-12-15_watford-way/edl/../graphics/identity/lockup_open.png",
+   "width": 1080,
+   "y": 0.74,
+   "fade": 0.6
+  },
+  {
    "from": 24.1,
    "to": 28.0,
    "file": "wordmark-white.png",
-   "width": 240,
-   "y": 0.665,
+   "width": 220,
+   "y": 0.62,
    "opacity": 0.75,
    "fade": 0.8
+  },
+  {
+   "from": 24.400000000000002,
+   "to": 28.0,
+   "file": "/home/user/Swimming/projects/2026-12-15_watford-way/edl/../graphics/identity/lockup_close.png",
+   "width": 1080,
+   "y": 0.76,
+   "fade": 0.6
   }
  ],
  "outro": false

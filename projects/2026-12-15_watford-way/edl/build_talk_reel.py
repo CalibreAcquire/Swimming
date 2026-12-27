@@ -18,7 +18,11 @@ M = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(M)
 
 R = M.R
-OUTLINE = "../../../brand/outlines/clips/631-639-watford-way-parade.mp4"
+OUTLINE = "../../../brand/outlines/clips/631-639-watford-way-parade-dusk.mp4"  # dusk hero (27 Dec 2026)
+# 27 Dec 2026 (Jake: "Apply the dark look and identity to the Watford Way reels"): dark_b on the brand moments (the
+# opening walk-up, the outline, the close); the property and the conversation stay natural. Identity lockup on the
+# opening title and the close.
+DARK = M.DARK
 shots, audio, text = [], [], []
 t = 0.0
 CAP_Y = 0.70
@@ -52,19 +56,18 @@ def speech(file, a, b, caps, at=None):
 
 
 # ---- 1. the walk-up, title over it (music only)
-shot("../work/walk-up-sky.mp4", 0.3, 1.0, REAR)  # IMG_3589 from 9.8 s, blue sky  # walking up along the parade (no text: it would sit on the shop windows)
+shot("../work/walk-up-sky.mp4", 0.3, 1.0, DARK + "," + LIGHT_FALL)  # IMG_3589 from 9.8 s, blue sky  # walking up along the parade (no text: it would sit on the shop windows)
 t1 = t
-shot("../work/corner-sky.mp4", 0.05, 1.7, REAR)  # plate blurred, blue sky
+shot("../work/corner-sky.mp4", 0.05, 1.7, DARK + "," + LIGHT_FALL)  # plate blurred, blue sky
 TITLE_END = t  # round the corner; title over the pavement
-text += [dict(M.N, **{"from": t1 + 0.1, "to": TITLE_END - 0.1, "y": 0.72, "fade": 0.5, "text": M.LABEL + "COMING SOON"}),
-         dict(M.N, **{"from": t1 + 0.1, "to": TITLE_END - 0.1, "y": 0.765, "fade": 0.5, "text": M.SERIF + "Watford Way, Mill Hill"})]
+LOGOS = [{"from": t1 + 0.1, "to": TITLE_END - 0.1, "file": M.LOCK_OPEN, "width": 1080, "y": 0.74, "fade": 0.4}]
 shot("../work/C0623_walkin.mp4", 0.3, 2.3, REAR)  # Kim's camera: Jake walking into the suit shop (no text: shopfront)
 # ---- 2. the question, then the shops: the outline being drawn, walking into the suit shop, the barber, the front
 d = speech("IMG_3597.mov", 2.0, 12.2, [(2.0, "Tell me about the commercial"), (3.55, "Now the commercial,"),
                                        (4.24, "we've got three of the units"), (5.78, "that are occupied by a clothing store,"),
                                        (9.55, "barbers,"), (10.5, "and then the bookmakers at the end")])
 shot("../work/rear-talk-q-sky.mp4", 0.0, 1.55, REAR, move="none")  # Jake and Lee in the rear yard (plates blurred, blue sky)
-shot(OUTLINE, 0.0, 4.0, REAR, move="none")         # "Now the commercial…" over the whole parade
+shot(OUTLINE, 0.0, 4.0, DARK + "," + LIGHT_FALL, move="none")         # "Now the commercial…" over the whole parade
 shot(R(3507), 0.5, 2.0)                                                # walking into the suit shop
 shot(R(3582), 1.0, 0.95)                                               # the barber
 shot("../work/front-sky_blur.mp4", 2.4, d - 1.55 - 4.0 - 2.0 - 0.95, REAR, focus=[0.8, 0.5])
@@ -106,13 +109,12 @@ for k, (a, src, kw) in enumerate(P):
         shot("../work/rear_blur_long.mp4", 0.3, b - a, REAR)      # the rear and its extension (own blue sky)
 # ---- 6. close: the outline held, CTA to the last frame
 close = t
-shot("../work/end_outline.png", 0.0, 3.6, RICH_X + "," + M.END_DARK, focus=[0.9, 0.4])
-text.append(dict(M.N, **{"from": close + 0.7, "to": t + 1.0, "y": 0.74, "fade": 0.6,
-                         "text": M.LABEL + r"FOR DETAILS\N" + M.SMALL + "Comment MILLHILL"}))
+shot("../work/end_outline_dusk.png", 0.0, 3.6, DARK + "," + M.END_DARK, focus=[0.9, 0.4])
 edl = {"format": "9x16", "fps": 30, "shots": shots, "audio": audio, "text": text,
        "music": {"track": 186, "start": 20, "bed": -27},
-       "logos": [{"from": close + 0.5, "to": t + 1.0, "file": "wordmark-white.png", "width": 240, "y": 0.665,
-                  "opacity": 0.75, "fade": 0.8}],
+       "logos": LOGOS + [{"from": close + 0.5, "to": t + 1.0, "file": "wordmark-white.png", "width": 220, "y": 0.62,
+                          "opacity": 0.75, "fade": 0.8},
+                         {"from": close + 0.8, "to": t + 1.0, "file": M.LOCK_CLOSE, "width": 1080, "y": 0.76, "fade": 0.6}],
        "outro": False}
 if __name__ == "__main__":
     json.dump(edl, open("edl/talk_reel.json", "w"), indent=1, ensure_ascii=False)

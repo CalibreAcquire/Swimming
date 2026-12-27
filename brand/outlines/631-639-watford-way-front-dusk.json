@@ -1,0 +1,43 @@
+{
+ "name": "631-639-watford-way-front-dusk",
+ "source": "projects/2026-12-15_watford-way/work/IMG_3494_1080.mp4",
+ "start": 0.0,
+ "end": 5.0,
+ "ref": 1.0,
+ "outline": false,
+ "sky": {
+  "top": [
+   22,
+   30,
+   58
+  ],
+  "horizon": [
+   150,
+   104,
+   92
+  ],
+  "span": 0.42,
+  "clouds": 0.06,
+  "v_min": 150
+ },
+ "points": [
+  [
+   60,
+   520
+  ],
+  [
+   1020,
+   520
+  ],
+  [
+   1020,
+   1060
+  ],
+  [
+   60,
+   1060
+  ]
+ ],
+ "note": "Front of the parade with a dusk sky (27 Dec 2026, brand dark look on hero exteriors); same track as front-sky.",
+ "out": "projects/2026-12-15_watford-way/work/front-dusk.mp4"
+}

@@ -10,6 +10,19 @@ VO = "../raw/vo/Co-op 10.m4a"  # Jake's re-record, 17 Dec ("I wasn't happy with 
 WW = "../../2026-12-15_watford-way/"
 LIGHT_FALL = "geq=lum='lum(X,Y)*(1-0.4*pow(max(0,(Y/H-0.5)/0.5),1.5))':cb='cb(X,Y)':cr='cr(X,Y)'"
 NAT = "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95'," + LIGHT_FALL
+# 27 Dec 2026 (Jake: "Apply the dark look and identity to the Watford Way reels"): dark_b on the car sequence (his
+# lifestyle shots), the outline (now at dusk) and the close; the property shots stay natural. The identity lockup
+# (brick accent, scripts/property_identity.py) replaces the held MILLHILL word at the end. No Calibre wordmark (personal).
+import sys, os  # noqa: E401
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts"))
+from looks import LOOKS  # noqa: E402
+# fall-off written without functions of two arguments ((|d|+d) = 2*max(0, d)): pow/max inside a shot's geq silently
+# failed here on 17 Dec
+RAMP = "(abs(Y/H-0.5)+(Y/H-0.5))"
+DARK = LOOKS["dark_b"] + f",geq=lum='lum(X,Y)*(1-0.4*{RAMP}*{RAMP})':cb='cb(X,Y)':cr='cr(X,Y)'"
+DARK_END = LOOKS["dark_b"] + f",geq=lum='lum(X,Y)*(1-0.7*{RAMP}*{RAMP})':cb='cb(X,Y)':cr='cr(X,Y)'"
+LOCK_CLOSE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                          "../../2026-12-15_watford-way/graphics/identity/lockup_close.png"))
 END_DARK = ("eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',"
             "geq=lum='lum(X,Y)*(1-0.6*min(1,T/0.8)*min(1,max(0,(Y/H-0.5)/0.2)))':cb='cb(X,Y)':cr='cr(X,Y)'")
 # Jake, 17 Dec: style B, white Cormorant Garamond SemiBold italic, large, soft shadow ("I don't like the font or style"
@@ -52,13 +65,13 @@ for a, b, at in PIECES:
 R = lambda n: WW + f"raw/IMG_{n}.MOV"  # noqa: E731
 W = lambda f: WW + "work/" + f  # noqa: E731
 shots = [  # (file, in, dur, extra) -- back to back from 0
-    ("../work/7148.mp4", 4.5, 1.6, {"move": "none"}),        # "Heading to Mill Hill": the walk past
-    ("../work/7151.mp4", 0.95, 0.8, {"focus": [0.35, 0.5]}),  # hand to the handle
-    ("../work/7150.mp4", 10.6, 1.9, {"move": "none"}),       # the door opens, in
-    ("../work/7151.mp4", 4.8, 0.9, {}),                      # seated, door shut
-    ("../work/7152_blur.mp4", 2.6, 1.4, {"move": "none"}),   # pulling out
-    ("../work/7156.mp4", 0.5, 1.07, {}),                     # "A freehold parade on Watford Way": the road (outline on "five")
-    ("../../../brand/outlines/clips/631-639-watford-way-parade.mp4", 0.0, 3.0, {"move": "none"}),  # "five shops…"
+    ("../work/7148.mp4", 4.5, 1.6, {"move": "none", "grade": DARK}),        # "Heading to Mill Hill": the walk past
+    ("../work/7151.mp4", 0.95, 0.8, {"focus": [0.35, 0.5], "grade": DARK}),  # hand to the handle
+    ("../work/7150.mp4", 10.6, 1.9, {"move": "none", "grade": DARK}),       # the door opens, in
+    ("../work/7151.mp4", 4.8, 0.9, {"grade": DARK}),                      # seated, door shut
+    ("../work/7152_blur.mp4", 2.6, 1.4, {"move": "none", "grade": DARK}),   # pulling out
+    ("../work/7156.mp4", 0.5, 1.07, {"grade": DARK}),                     # "A freehold parade on Watford Way": the road (outline on "five")
+    ("../../../brand/outlines/clips/631-639-watford-way-parade-dusk.mp4", 0.0, 3.0, {"move": "none", "grade": DARK}),  # "five shops…"
     (W("front-sky_blur.mp4"), 2.0, 3.15, {"zoom": 1.2, "focus": [0.9, 0.45]}),  # "the first shop… the betting shop"
     (W("walk-up-sky.mp4"), 0.0, 1.6, {}),                    # "over the years… neighbouring units"
     (W("corner-sky.mp4"), 0.05, 1.75, {}),                   # "…all the way along to the corner"
@@ -73,7 +86,7 @@ shots = [  # (file, in, dur, extra) -- back to back from 0
     (W("front-sky_blur.mp4"), 0.4, 1.55, {"zoom": 1.15, "focus": [0.5, 0.15]}),  # "subject to planning": the roof
     (W("C0623_walkin.mp4"), 0.3, 1.8, {"grade": "eq=contrast=1.03,curves=all='0/0 0.85/0.81 1/0.95',"
      "geq=lum='lum(X,Y)*(1-0.5*exp(-((Y/H-0.665)/0.05)*((Y/H-0.665)/0.05)))':cb='cb(X,Y)':cr='cr(X,Y)'"}),  # bright windows: soft dark band behind the word                   # "It's available before its full public launch"
-    (W("end_outline.png"), 0.0, 5.0, {"focus": [0.9, 0.4], "grade": END_DARK}),  # "Comment MILLHILL…" held
+    (W("end_outline_dusk.png"), 0.0, 5.0, {"focus": [0.9, 0.4], "grade": DARK_END}),  # "Comment MILLHILL…" held
 ]
 out = []
 for f, a, d, kw in shots:
@@ -81,8 +94,8 @@ for f, a, d, kw in shots:
     s.update(kw)
     out.append(s)
 total = round(sum(s["dur"] for s in out), 2)
-text.append({"from": round(text[-1]["to"] + 0.3, 2), "to": total + 1.0, "y": 0.66, "fade": 0.3, "halo": True,
-             "text": CAP + "MILLHILL"})  # the keyword held to the last frame
+LOGOS = [{"from": round(text[-1]["to"] + 0.3, 2), "to": total + 1.0, "file": LOCK_CLOSE, "width": 1080, "y": 0.70,
+          "fade": 0.5}]  # the identity lockup with "Comment MILLHILL", held to the last frame
 st = 0.0
 bands = []
 for sh in out:  # shot over bright shop windows: a soft dark band behind the caption
@@ -91,7 +104,7 @@ for sh in out:  # shot over bright shop windows: a soft dark band behind the cap
                       "fade": 0.05})
     st += sh["dur"]
 edl = {"format": "9x16", "fps": 30, "shots": out, "audio": audio, "text": text,
-       "music": {"track": 744, "start": 30, "bed": -27}, "watermark": False, "outro": False}
+       "music": {"track": 744, "start": 30, "bed": -27}, "logos": LOGOS, "watermark": False, "outro": False}
 if __name__ == "__main__":
     json.dump(edl, open("edl/vo_reel.json", "w"), indent=1, ensure_ascii=False)
     print(len(out), "shots,", total, "s;", len(text), "words;", "VO ends", PIECES[-1][2] + PIECES[-1][1] - PIECES[-1][0])

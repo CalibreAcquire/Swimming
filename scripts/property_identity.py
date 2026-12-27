@@ -9,7 +9,8 @@ Spec: brand/identities/<slug>.json
    "accent": [176, 92, 66], "accent_name": "brick", "hero": "<path to the hero frame, 1080x1920>"}
 
 Usage: property_identity.py <spec.json> <out_dir> [--compare]
-Writes title-card.png (1080x1920 video frame), reel-cover.png (1080x1920) and carousel-cover.png (1080x1350);
+Writes title-card.png (1080x1920 video frame), reel-cover.png (1080x1920), carousel-cover.png (1080x1350) and the
+lockup alone as transparent overlays for video titles and closes (lockup_open.png, lockup_close.png);
 --compare also writes the white (no accent) versions for comparison."""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -109,12 +110,36 @@ def make(spec, out, accent, suffix=""):
     k.save(f"{out}/carousel-cover{suffix}.png")
 
 
+def lockup_png(spec, path, kind="open", scale=0.9):
+    """The name lockup alone on a transparent 1080-wide canvas, with a soft dark halo, for laying over video
+    (listing_edit "logos" entry with an absolute "file"). kind "open": status / street / hairline / area;
+    "close": street / hairline / area / Comment KEYWORD."""
+    P.clear(); P.update(spec)
+    W, H = 1080, int(560 * scale) + 40
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    txt = Image.new("RGB", (W, H), (0, 0, 0))
+    y0 = int(50 * scale)
+    lockup(txt, y0, spec.get("accent"), scale=scale, keyword=(kind == "close"), status=(kind == "open"))
+    # alpha from the drawn text; colour from the drawing (white or accent)
+    lum = txt.convert("L")
+    alpha = lum.point(lambda v: 255 if v > 18 else int(v * 14))
+    halo = alpha.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.55))
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shadow.putalpha(halo)
+    fg = txt.convert("RGBA"); fg.putalpha(alpha)
+    img = Image.alpha_composite(shadow, fg)
+    bbox = img.getbbox()
+    img.crop((0, max(0, bbox[1] - 30), W, min(H, bbox[3] + 30))).save(path)
+    return path
+
+
 if __name__ == "__main__":
     import json
     spec = json.load(open(sys.argv[1]))
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     make(spec, out, spec.get("accent"))
+    lockup_png(spec, f"{out}/lockup_open.png", "open")
+    lockup_png(spec, f"{out}/lockup_close.png", "close")
     if "--compare" in sys.argv:
         make(spec, out, None, "_white")
     print("written to", out)
