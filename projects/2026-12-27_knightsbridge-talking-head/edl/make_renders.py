@@ -70,19 +70,21 @@ CLIPS = [
     ("01_title", "street", 5.0, 1.0, 1.1, (0.5, 0.5), (0.56, 0.47), ("lockup", "open", 0.665), 1.4, 0.45),
     ("02_four-flats", "windows", 4.5, 1.0, 1.06, (0.5, 0.45), (0.5, 0.42),
      ("card", "FOUR FLATS", "Sold together,\nas one purchase", 0.665), 2.4, 0.42),
-    ("03_location", "close", 4.5, 1.1, 1.1, (0.44, 0.5), (0.56, 0.5),
-     ("card", "LOCATION", "Prime Central London", 0.70), 1.6, 0.48),
+    ("03_location", "close", 3.0, 1.1, 1.1, (0.44, 0.5), (0.56, 0.5),
+     ("card", "LOCATION", "Prime Central London", 0.70), 0.5, 0.48),
     # on the railings (dark, soft): over the facade the text sat on lit windows and was hard to read
-    ("04_below-market-value", "railings", 4.5, 1.0, 1.08, (0.42, 0.5), (0.55, 0.5),
-     ("card", "BELOW MARKET VALUE", "For a buyer who\ncan move quickly", 0.66), 1.6, 0.42),
-    ("05_proof-of-funds", "portico", 4.5, 1.0, 1.12, (0.5, 0.5), (0.52, 0.5),
-     ("card", "DETAILS ON PROOF OF FUNDS", "Shared privately,\nwith serious buyers", 0.70), 1.6, 0.5),
-    ("06_facade", "facade", 4.5, 1.12, 1.12, (0.5, 0.62), (0.5, 0.38), None, 0, 0),  # a tilt up the facade
-    ("07_close", "street", 5.0, 1.12, 1.18, (0.56, 0.47), (0.58, 0.46), ("lockup", "close", 0.70), 0.3, 0.45),
+    ("04_below-market-value", "railings", 3.0, 1.0, 1.08, (0.42, 0.5), (0.55, 0.5),
+     ("card", "BELOW MARKET VALUE", "For a buyer who\ncan move quickly", 0.66), 0.5, 0.42),
+    ("05_proof-of-funds", "portico", 3.0, 1.0, 1.12, (0.5, 0.5), (0.52, 0.5),
+     ("card", "DETAILS ON PROOF OF FUNDS", "Shared privately,\nwith serious buyers", 0.70), 0.5, 0.5),
+    ("06_facade", "facade", 3.0, 1.12, 1.12, (0.5, 0.62), (0.5, 0.38), None, 0, 0),  # a tilt up the facade
+    ("07_close", "street", 3.0, 1.12, 1.18, (0.56, 0.47), (0.58, 0.46), ("lockup", "close", 0.70), 0.3, 0.45),
 ]
 
 
 ANIM_DIR = os.path.join(HERE, "../work/anim")
+# 28 Dec: the last five shots cut to 3 s each (Jake chose shorter shots and parallel rendering to finish sooner);
+# their cards come in at 0.5 s.
 # Full 3D animation (Jake, 27 Dec: "A day is fine"; edl/render_anim.sh): when a shot's frames are all rendered, the clip
 # uses them (the camera moves in 3D) instead of the 2D move on the still.
 ANIM = {"01_title": "street", "02_four-flats": "windows", "03_location": "close", "04_below-market-value": "railings",
