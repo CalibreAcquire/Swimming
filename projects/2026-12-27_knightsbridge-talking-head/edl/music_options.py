@@ -9,6 +9,7 @@ import voice  # noqa: E402
 
 VIDEO = os.path.join(HERE, "../graphics/renders/preview.mp4")
 OUT = os.path.join(HERE, "../exports")
+VERSION = int(sys.argv[1]) if len(sys.argv) > 1 else 1  # v2: the fully animated 3D shots (28 Dec)
 OPTIONS = [("A", 184, 30.0, "Vastness: slow, spacious, cinematic"),
            ("B", 132, 20.0, "Hazy After Hours: late-night electronica"),
            ("C", 135, 50.0, "Sleepy Cat: chilled downtempo")]
@@ -26,7 +27,7 @@ if __name__ == "__main__":
         src = voice.music_file(tid)
         lufs = voice.integrated_lufs(src, start, d)
         gain = -14.0 - lufs
-        out = os.path.join(OUT, f"2026-12-27_knightsbridge-renders_music-{tag}_v1.mp4")
+        out = os.path.join(OUT, f"2026-12-27_knightsbridge-renders_music-{tag}_v{VERSION}.mp4")
         af = (f"atrim=start={start}:duration={d},asetpts=PTS-STARTPTS,volume={gain:.2f}dB,"
               f"afade=t=in:d=0.3,afade=t=out:st={d - 2.0:.2f}:d=2.0,alimiter=limit=0.84:level=false,"
               "aresample=48000")

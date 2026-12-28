@@ -77,3 +77,13 @@ Drawn from scratch in the outline style: no footage, maps or anyone else's image
   - close (5 s)
   - end (5 s, a rising crane)
 - `make_renders.py` uses a shot's animated frames once all are there, otherwise the still with a 2D move (`--stills` forces the stills).
+
+## Full 3D animation done (28 Dec)
+- The machine paused overnight while the session was idle (5 frames in 3 h). After that the turn was kept running.
+- Jake chose to finish sooner:
+  - the last five shots were cut to 3 s, with their cards coming in at 0.5 s
+  - those five were split across four extra cloud sessions (`edl/render_shot_remote.sh`; each pushed its frames as a high-quality mp4 to branch anim-<shot>) plus this machine (portico, and railings frames 68-90)
+- All seven clips are animated in 3D in `graphics/renders/` (with `_clean` versions).
+- Preview with music, all −14.1/−14.2 LUFS: `exports/2026-12-27_knightsbridge-renders_music-A|B|C_v2.mp4` (24.5 s).
+- Music pick is still open (recommended A, Vastness).
+- Branches anim-close, anim-end, anim-facade and anim-railings on origin hold only those intermediate mp4s. They can be deleted.
