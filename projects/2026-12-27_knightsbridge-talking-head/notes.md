@@ -85,5 +85,5 @@ Drawn from scratch in the outline style: no footage, maps or anyone else's image
   - those five were split across four extra cloud sessions (`edl/render_shot_remote.sh`; each pushed its frames as a high-quality mp4 to branch anim-<shot>) plus this machine (portico, and railings frames 68-90)
 - All seven clips are animated in 3D in `graphics/renders/` (with `_clean` versions).
 - Preview with music, all −14.1/−14.2 LUFS: `exports/2026-12-27_knightsbridge-renders_music-A|B|C_v2.mp4` (24.5 s).
-- Music pick is still open (recommended A, Vastness).
-- Branches anim-close, anim-end, anim-facade and anim-railings on origin hold only those intermediate mp4s. They can be deleted.
+- Music: A, Vastness (184, from 30 s), Jake's choice on 28 Dec. Use it for the final edit with his talking head (bed at −27 LUFS under his voice).
+- Branches anim-close, anim-end, anim-facade and anim-railings on origin hold only those intermediate mp4s. Jake OK'd deleting them (28 Dec), but the session's git proxy refuses branch deletion (HTTP 403), so he deletes them on GitHub.
